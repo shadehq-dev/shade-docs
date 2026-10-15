@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 /**
  * What the docs site changes in a page's Markdown before parsing. The files themselves stay as they are, so they
  * read the same on GitHub.
- * `file` is the page's path relative to the docs folder, e.g. `decisions/index.md`.
+ * `file` is the page's path relative to `content/`, e.g. `2.guide/index.md`.
  */
 export function prepareDocsMarkdown(markdown: string, file: string): string {
   return absoluteDocsLinks(headingAsTitle(markdown), file)
@@ -22,24 +22,21 @@ export function headingAsTitle(markdown: string): string {
   return `---\ntitle: ${JSON.stringify(match[1]!.trim())}\ndescription: ""\n---\n\n${text.slice(match[0].length).replace(/^\s+/, '')}`
 }
 
-/** Folders in `docs/` that are not published (content.config.ts): links to them lose their target on the site. */
-export const unpublishedFolders = ['decisions', 'archive']
-
 /**
  * Relative Markdown links between docs pages (`[Media](../2.pages-and-design/3.media.md)`) work on GitHub, but on
  * the site a folder's index page lives at `/guide` (no trailing slash), where the browser would resolve that link
  * wrongly. This turns every relative `.md` link into the page's absolute path on the site: the number prefixes that
  * order the sidebar are dropped, as Nuxt Content does (`2.guide/1.content/3.versions.md` is `/guide/content/versions`),
  * and an `index.md` becomes its folder. Anchors are kept; absolute paths, other schemes and non-Markdown links are
- * left. A link to an unpublished page (a decision record) keeps only its text.
+ * left. A link that leaves `content/` (to a page that is not published, such as a decision record) keeps only its
+ * text.
  */
 export function absoluteDocsLinks(markdown: string, file: string): string {
   const dir = posix.dirname(file.replaceAll('\\', '/'))
   return markdown.replace(/\[([^\]]*)\]\(([^)\s#]+\.md)(#[^)\s]*)?\)/g, (match, text: string, target: string, anchor = '') => {
     if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('/')) return match
     const resolved = posix.normalize(posix.join(dir, target)).replace(/\.md$/, '')
-    if (resolved.startsWith('..')) return match
-    if (unpublishedFolders.includes(resolved.split('/')[0]!)) return text
+    if (resolved.startsWith('..')) return text
     const path = resolved.split('/').map(part => part.replace(/^\d+\./, '')).join('/')
     return `[${text}](/${path === 'index' ? '' : path.replace(/\/index$/, '')}${anchor})`
   })

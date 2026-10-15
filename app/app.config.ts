@@ -9,7 +9,7 @@ export default defineAppConfig({
   header: {
     title: 'SHADE docs'
   },
-  // The top-level folders of docs/ (Getting started, Guide, Developers, Project) as tabs under the header.
+  // The top-level folders of content/ (Getting started, Guide, Developers, Project) as tabs under the header.
   navigation: {
     sub: 'header'
   },

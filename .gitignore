@@ -1,0 +1,20 @@
+node_modules
+.env
+.env.*
+
+# Nuxt / Nitro
+.nuxt
+.output
+.data
+.nitro
+.cache
+
+# Misc
+# Claude Code's local files
+.claude/
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# nuxt generate links dist to .output/public
+dist

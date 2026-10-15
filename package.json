@@ -2,15 +2,25 @@
   "name": "@shadecms/docs",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "nuxt dev --port 3100",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "test": "vitest run",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@nuxt/content": "3.16.1",
     "docus": "5.14.0",
     "nuxt": "^4.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.2"
   }
 }

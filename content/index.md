@@ -3,7 +3,7 @@ title: Home
 description: What SHADE can do, how it is built and how to run it.
 ---
 
-<!-- The docs site's home page (apps/docs). It uses Nuxt UI components; the other pages are plain Markdown. -->
+<!-- The docs site's home page. It uses Nuxt UI components; the other pages are plain Markdown. -->
 
 ::u-page-hero
 #title
@@ -14,7 +14,7 @@ Self-Hostable Adaptive Data Engine: a self-hosted, block-based CMS. Content is e
 by a fully static Astro site. Each client gets their own instance and owns it outright: no licence keys, no external
 services, and any competent developer can take it over.
 
-These pages are written in the repository's `docs/` folder, next to the code, and published from `main`.
+These pages are written in the `shade-docs` repository, changed together with the code, and published from `main`.
 
 #links
   :::u-button

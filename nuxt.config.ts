@@ -1,9 +1,9 @@
 import { prepareDocsMarkdown } from './markdown'
 
 /**
- * SHADE's documentation site: Docus (Nuxt + Nuxt UI + Nuxt Content) over the Markdown in the repository's `docs/`
- * folder (see content.config.ts). A static build (`pnpm --filter @shadecms/docs generate`) served by Cloudflare
- * Pages behind Cloudflare Access; docs/3.developers/4.docs-site.md describes the setup.
+ * SHADE's documentation site: Docus (Nuxt + Nuxt UI + Nuxt Content) over the Markdown in `content/` (see
+ * content.config.ts). A static build (`pnpm generate`) served by Cloudflare Pages behind Cloudflare Access;
+ * content/3.developers/4.docs-site.md describes the setup.
  */
 export default defineNuxtConfig({
   extends: ['docus'],
@@ -12,7 +12,7 @@ export default defineNuxtConfig({
     url: 'https://shade-docs.rg-digital.dev'
   },
   hooks: {
-    // Titles out of the body, relative links absolute (markdown.ts). The id is `<collection>/<path in docs/>`.
+    // Titles out of the body, relative links absolute (markdown.ts). The id is `<collection>/<path in content/>`.
     'content:file:beforeParse'(ctx) {
       if (!ctx.file.id.endsWith('.md')) return
       ctx.file.body = prepareDocsMarkdown(ctx.file.body, ctx.file.id.slice(ctx.file.id.indexOf('/') + 1))

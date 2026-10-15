@@ -28,14 +28,14 @@ describe('absoluteDocsLinks', () => {
       .toBe('[issues](/project/known-issues#bugs)')
   })
 
-  it('keeps only the text of links to unpublished pages', () => {
-    expect(absoluteDocsLinks('decision [0012](../../decisions/0012-foundation-services.md)', '2.guide/5.services/1.email.md'))
+  it('keeps only the text of links that leave content/', () => {
+    expect(absoluteDocsLinks('decision [0012](../../../docs/decisions/0012-foundation-services.md)', '2.guide/5.services/1.email.md'))
       .toBe('decision 0012')
-    expect(absoluteDocsLinks('[old](archive/todo/01-auth.md)', 'index.md')).toBe('old')
+    expect(absoluteDocsLinks('[readme](../../README.md)', '3.developers/1.architecture.md')).toBe('readme')
   })
 
-  it('leaves absolute paths, other schemes, other files and links outside the docs alone', () => {
-    const text = '[a](/project/roadmap) [b](https://example.com/x.md) [c](image.png) [d](../../README.md) [e](#top)'
+  it('leaves absolute paths, other schemes and other files alone', () => {
+    const text = '[a](/project/roadmap) [b](https://example.com/x.md) [c](image.png) [e](#top)'
     expect(absoluteDocsLinks(text, '3.developers/1.architecture.md')).toBe(text)
   })
 })

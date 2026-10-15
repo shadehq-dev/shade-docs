@@ -1,0 +1,11 @@
+# Settings only: this repository is one package, the docs site.
+onlyBuiltDependencies:
+  - esbuild
+  - '@parcel/watcher'
+  - '@tailwindcss/oxide'
+  - vue-demi
+
+ignoredBuiltDependencies:
+  - better-sqlite3
+  - unrs-resolver
+  - sharp

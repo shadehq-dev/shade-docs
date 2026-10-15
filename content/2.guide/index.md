@@ -10,7 +10,7 @@ Everything SHADE can do, feature by feature. Every page follows the same outline
 - *Open points*: known gaps and inconsistencies. [Known issues](../4.project/2.known-issues.md) collects them in
   one list.
 
-The pages are written from the code and updated in the same pull request as the feature.
+The pages are written from the code and updated in a pull request paired with the feature's.
 
 ## Layers
 
