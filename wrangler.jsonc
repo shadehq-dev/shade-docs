@@ -3,6 +3,8 @@
 {
   "name": "shade-docs",
   "compatibility_date": "2026-10-01",
+  // No per-version preview addresses: preview builds are off, and each would be another way into the site.
+  "preview_urls": false,
   "assets": {
     "directory": "./.output/public",
     "not_found_handling": "404-page"
