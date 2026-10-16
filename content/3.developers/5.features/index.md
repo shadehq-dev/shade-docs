@@ -52,7 +52,6 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Forms](5.services/2.forms.md) | The form builder and its submissions |
 | [Payments](5.services/3.payments.md) | Mollie checkout and refunds |
 | [Scheduling](5.services/4.scheduling.md) | Calendars and free time slots |
-| [Analytics](5.services/5.analytics.md) | Cookie-free page view counts |
 
 ## Plugins
 
@@ -61,6 +60,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Plugins](6.plugins/1.managing.md) | Switching plugins on and off, settings, the guided turn-off, uninstall |
 | [Appointments](6.plugins/2.appointments.md) | Visitors book a time |
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders |
+| [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts |
 
 ## AI
 
