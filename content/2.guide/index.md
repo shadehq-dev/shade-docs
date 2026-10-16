@@ -70,7 +70,6 @@ Every feature belongs to one of three layers:
 | [Forms](5.services/2.forms.md) | The form builder and its submissions | Foundation service |
 | [Payments](5.services/3.payments.md) | Mollie checkout and refunds | Foundation service |
 | [Scheduling](5.services/4.scheduling.md) | Calendars and free time slots | Foundation service |
-| [Analytics](5.services/5.analytics.md) | Cookie-free page view counts | Foundation service |
 
 ## Plugins
 
@@ -79,6 +78,7 @@ Every feature belongs to one of three layers:
 | [Plugins](6.plugins/1.managing.md) | Switching plugins on and off, settings, the guided turn-off, uninstall | Core |
 | [Appointments](6.plugins/2.appointments.md) | Visitors book a time | Plugin |
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Plugin |
+| [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
 
 ## AI
 
