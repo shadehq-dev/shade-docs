@@ -12,6 +12,14 @@ Everything SHADE can do, feature by feature. Every page follows the same outline
 
 The pages are written from the code and updated in a pull request paired with the feature's.
 
+## The sidebar
+
+The admin's sidebar holds the content screens at the top and the **Admin** screens (theme, users, roles, API tokens,
+plugins, email, payments, visitors, personal data, audit log, settings) in a group at the bottom. Plugins' own screens
+are under **Extensions**. Groups open and close; the browser remembers which are open. Until someone changes that, the
+content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
+shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
+
 ## Layers
 
 Every feature belongs to one of three layers:
