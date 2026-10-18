@@ -15,7 +15,7 @@ The pages are written from the code and updated in a pull request paired with th
 ## The sidebar
 
 The admin's sidebar holds the content screens at the top and the **Admin** screens (theme, users, roles, API tokens,
-plugins, email, payments, visitors, personal data, audit log, settings) in a group at the bottom. Plugins' own screens
+plugins, email, payments, visitors, personal data, audit log, errors, settings) in a group at the bottom. Plugins' own screens
 are under **Extensions**. Groups open and close; the browser remembers which are open. Until someone changes that, the
 content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
 shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
@@ -65,6 +65,7 @@ Every feature belongs to one of three layers:
 | [Signing in](4.users-and-security/2.sign-in.md) | Passwords, two-factor, passkeys | Core |
 | [API tokens](4.users-and-security/3.api-tokens.md) | Tokens for site builds and AI clients | Core |
 | [Audit log](4.users-and-security/4.audit.md) | Who changed what, when | Core |
+| [Errors and security alerts](4.users-and-security/9.errors.md) | The error log, errors from sites, alert emails to admins | Core |
 | [Request protection](4.users-and-security/5.protection.md) | Rate limits, idempotency, webhook signatures | Core |
 | [Personal data](4.users-and-security/6.privacy.md) | One person's data: look up, export, delete | Core |
 | [Data retention](4.users-and-security/7.retention.md) | Personal data deleted after a period per kind | Core |
