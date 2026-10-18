@@ -39,6 +39,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Signing in](4.users-and-security/2.sign-in.md) | Passwords, two-factor, passkeys |
 | [API tokens](4.users-and-security/3.api-tokens.md) | Tokens for site builds and AI clients |
 | [Audit log](4.users-and-security/4.audit.md) | Who changed what, when |
+| [Errors and security alerts](4.users-and-security/9.errors.md) | The error log, errors from sites, alert emails to admins |
 | [Request protection](4.users-and-security/5.protection.md) | Rate limits, idempotency, webhook signatures |
 | [Personal data](4.users-and-security/6.privacy.md) | One person's data: look up, export, delete |
 | [Data retention](4.users-and-security/7.retention.md) | Personal data deleted after a period per kind |
