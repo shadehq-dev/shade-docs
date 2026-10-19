@@ -1,0 +1,28 @@
+name: Docs problem
+description: Something in the documentation is wrong, unclear, out of date or broken.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. **Is it a security vulnerability?** Then don't open an issue: report it privately, as SECURITY.md describes.
+        A bug in SHADE itself (not in its docs) belongs in [shadecms/shade](https://github.com/shadecms/shade/issues).
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page's path in `content/`, or its address on the docs site.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What the page says, and what is wrong or unclear about it.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: What it should say instead, if you know.
