@@ -10,8 +10,10 @@ description: What SHADE can do, how it is built and how to run it.
 SHADE
 
 #description
-Self-Hostable Adaptive Data Engine: a self-hosted, block-based CMS. Content is edited in a Nuxt admin app and rendered
-by a fully static Astro site. Each client gets their own instance and owns it outright: no licence keys, no external
+Self-Hostable Adaptive Data Engine: a self-hosted engine for client systems. Accounts, permissions, the admin, the API,
+the audit log and security are built in; each project adds a plugin and a frontend. Website editing is one optional
+plugin: pages are edited in the admin and rendered by a
+fully static Astro site. Each client gets their own instance and owns it outright: no licence keys, no external
 services, and any competent developer can take it over.
 
 These pages are written in the `shade-docs` repository, changed together with the code, and published from `main`.
