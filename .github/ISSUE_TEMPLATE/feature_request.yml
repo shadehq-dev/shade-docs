@@ -1,0 +1,20 @@
+name: Docs request
+description: A page or an explanation the documentation is missing.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A request for a feature in SHADE itself belongs in [shadecms/shade](https://github.com/shadecms/shade/issues).
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing
+      description: What you were trying to do or understand, and where you looked.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: A new page, a section on an existing page, an example.
