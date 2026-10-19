@@ -1,6 +1,6 @@
 # shade-docs
 
-The documentation of [SHADE](https://github.com/shadecms/shade), the self-hosted, headless CMS and platform for client
+The documentation of [SHADE](https://github.com/shadecms/shade), the self-hosted engine for client
 systems, and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
 are built into a docs site (for now published behind Cloudflare Access, not yet open to everyone).
 
