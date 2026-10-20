@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/shadecms/shade-docs/security/policy
+    url: https://github.com/shadehq-dev/shade-docs/security/policy
     about: Never in a public issue. Report it privately, as SECURITY.md describes.
   - name: A bug or feature request for SHADE itself
-    url: https://github.com/shadecms/shade/issues
+    url: https://github.com/shadehq-dev/shade/issues
     about: Issues about SHADE's code belong in the shade repository.
