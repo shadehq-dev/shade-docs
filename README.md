@@ -1,6 +1,6 @@
 # shade-docs
 
-The documentation of [SHADE](https://github.com/shadecms/shade), which runs underneath client systems,
+The documentation of [SHADE](https://github.com/shadehq-dev/shade), which runs underneath client systems,
 and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
 are built into a docs site (for now published behind Cloudflare Access, not yet open to everyone).
 
@@ -43,5 +43,5 @@ Issues about the docs are welcome; pull requests from outside are not accepted y
 
 ## Licence
 
-The documentation follows SHADE's licence: see `LICENSE.md` in the [`shade`](https://github.com/shadecms/shade)
+The documentation follows SHADE's licence: see `LICENSE.md` in the [`shade`](https://github.com/shadehq-dev/shade)
 repository. "SHADE" is a trademark of RG Digital.

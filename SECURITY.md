@@ -6,8 +6,8 @@ Please report security vulnerabilities **privately**, never in a public issue, d
 
 Use GitHub's private vulnerability reporting: open the **Security** tab of the repository the issue is in and choose
 **Report a vulnerability**. For SHADE itself that is
-[`shadecms/shade`](https://github.com/shadecms/shade/security/advisories/new); for this repository (the documentation
-and its site) `https://github.com/shadecms/shade-docs/security/advisories/new`. Only the maintainers see the report.
+[`shadehq-dev/shade`](https://github.com/shadehq-dev/shade/security/advisories/new); for this repository (the documentation
+and its site) `https://github.com/shadehq-dev/shade-docs/security/advisories/new`. Only the maintainers see the report.
 
 Please include what is affected, how to reproduce it, and what an attacker could do with it, as you see it. We will
 acknowledge the report, keep you informed while we look into it, and agree with you when the details are published.
@@ -17,7 +17,7 @@ acknowledge the report, keep you informed while we look into it, and agree with 
 In scope for this repository: SHADE's code here, which is the documentation site (its configuration and
 `markdown.ts`), and documentation that would lead someone to set SHADE up insecurely.
 
-Vulnerabilities in SHADE's own code are in scope of [`shadecms/shade`](https://github.com/shadecms/shade/blob/main/SECURITY.md):
+Vulnerabilities in SHADE's own code are in scope of [`shadehq-dev/shade`](https://github.com/shadehq-dev/shade/blob/main/SECURITY.md):
 report them there. Third-party dependencies that SHADE does not make worse are best reported upstream.
 
 ## Status

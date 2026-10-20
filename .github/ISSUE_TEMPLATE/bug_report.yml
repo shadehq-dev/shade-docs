@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting it. **Is it a security vulnerability?** Then don't open an issue: report it privately, as SECURITY.md describes.
-        A bug in SHADE itself (not in its docs) belongs in [shadecms/shade](https://github.com/shadecms/shade/issues).
+        A bug in SHADE itself (not in its docs) belongs in [shadehq-dev/shade](https://github.com/shadehq-dev/shade/issues).
   - type: input
     id: page
     attributes:

@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   extends: ['docus'],
   site: {
     name: 'SHADE',
-    url: 'https://shade-docs.rg-digital.dev'
+    url: 'https://docs.shadehq.dev'
   },
   hooks: {
     // Titles out of the body, relative links absolute (markdown.ts). The id is `<collection>/<path in content/>`.
@@ -19,7 +19,7 @@ export default defineNuxtConfig({
     }
   },
   // Private documentation behind Cloudflare Access: no indexing, no MCP endpoint, no generated share images.
-  llms: { domain: 'https://shade-docs.rg-digital.dev', title: 'SHADE', description: 'SHADE documentation' },
+  llms: { domain: 'https://docs.shadehq.dev', title: 'SHADE', description: 'SHADE documentation' },
   mcp: { enabled: false },
   ogImage: { enabled: false },
   // Always plain static files. On Cloudflare's build (WORKERS_CI) Nitro would otherwise pick its Workers preset,

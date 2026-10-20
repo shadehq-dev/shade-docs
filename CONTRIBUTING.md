@@ -6,7 +6,7 @@ Thank you for your interest in SHADE.
 
 Please open an issue when a page is wrong, unclear, out of date or missing, or a link or example doesn't work. Choose
 the template that fits (**Docs problem** or **Docs request**). Bugs and feature requests for SHADE itself belong in
-[`shadecms/shade`](https://github.com/shadecms/shade/issues).
+[`shadehq-dev/shade`](https://github.com/shadehq-dev/shade/issues).
 
 ## Pull requests: not accepted yet
 
