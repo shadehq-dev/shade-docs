@@ -15,7 +15,7 @@ permissions:
 jobs:
   security:
     name: Secrets in this repository's history
-    # Decision 0071, point 4: gitleaks over every commit of this repository (the image pinned by digest, as SHADE's
+    # Decision 0019: gitleaks over every commit of this repository (the image pinned by digest, as SHADE's
     # scripts/security-scan.mjs pins it). The runner's own user, so git inside the container trusts the checkout.
     runs-on: ubuntu-latest
     timeout-minutes: 10
