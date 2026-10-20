@@ -38,22 +38,25 @@ Every feature belongs to one of three layers:
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring | Core |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English | Core |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages: the List block and its sources | Core |
-| [Redirects](1.content/6.redirects.md) | Old addresses that lead to new ones | Core |
 
-## Pages and design
+## The website (plugin)
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [Pages and the visual editor](2.pages-and-design/1.pages.md) | Building pages from blocks with a live preview | Core |
-| [Header and footer](2.pages-and-design/2.layout.md) | Navigation and footer, edited with the pages | Core |
-| [Media](2.pages-and-design/3.media.md) | Images and documents, variants, focal point, storage | Core |
-| [Theme and site settings](2.pages-and-design/4.theme.md) | Colours, fonts, site name, SEO defaults, languages | Core |
+| [Website](6.plugins/6.website/1.website.md) | The website plugin: installing it, its settings, what it adds | Plugin |
+| [Pages and posts](6.plugins/6.website/2.pages.md) | Building pages from blocks; posts with pages of their own | Plugin |
+| [Header and footer](6.plugins/6.website/3.header-and-footer.md) | Navigation and footer | Plugin |
+| [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes, web fonts and custom CSS | Plugin |
+| [Redirects](6.plugins/6.website/5.redirects.md) | Old addresses that lead to new ones | Plugin |
+| [Deploys](6.plugins/6.website/6.deploys.md) | Rebuilding the site, and its deploy log | Plugin |
 
 ## Website and publishing
 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO | Core |
+| [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
+| [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Deploys after publishing, previews of drafts | Core |
 | [Visitor accounts](3.website-and-publishing/3.visitors.md) | Visitors signing in, personal pages | Foundation service |
 

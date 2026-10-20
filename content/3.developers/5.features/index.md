@@ -7,21 +7,18 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 
 | Feature | What |
 | --- | --- |
-| [Collections and entries](1.content/1.collections.md) | Content types (pages, posts, plugin collections), their lists and the entry editor |
+| [Collections and entries](1.content/1.collections.md) | Content types (forms, plugin collections), their lists and the entry editor |
 | [Field types](1.content/2.fields.md) | The 17 kinds of field a collection is made of |
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages: the List block and its sources |
-| [Redirects](1.content/6.redirects.md) | Old addresses that lead to new ones |
+| [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage |
 
-## Pages and design
+## The website (plugin)
 
 | Feature | What |
 | --- | --- |
-| [Pages and the visual editor](2.pages-and-design/1.pages.md) | Building pages from blocks with a live preview |
-| [Header and footer](2.pages-and-design/2.layout.md) | Navigation and footer, edited with the pages |
-| [Media](2.pages-and-design/3.media.md) | Images and documents, variants, focal point, storage |
-| [Theme and site settings](2.pages-and-design/4.theme.md) | Colours, fonts, site name, SEO defaults, languages |
+| [Website plugin](6.plugins/6.website/1.website.md) | Pages, navigation, footer, posts, theme, styles, redirects, deploys: its code, its slots in SHADE, its tests |
 
 ## Website and publishing
 
