@@ -7,7 +7,14 @@ export default defineAppConfig({
     titleTemplate: '%s · SHADE docs'
   },
   header: {
-    title: 'SHADE docs'
+    title: 'SHADE docs',
+    // The brand's logo files (shade-brand): ink on light, white on dark; the favicon is the flat mark.
+    logo: {
+      light: '/shade-logo-ink.svg',
+      dark: '/shade-logo-white.svg',
+      alt: 'SHADE',
+      favicon: '/favicon.svg'
+    }
   },
   // The top-level folders of content/ (Getting started, Guide, Developers, Project) as tabs under the header.
   navigation: {

@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="public/shade-logo-white.svg"><img src="public/shade-logo-ink.svg" alt="SHADE" height="40"></picture>
+
 # shade-docs
 
 The documentation of [SHADE](https://github.com/shadehq-dev/shade), which runs underneath client systems,

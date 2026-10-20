@@ -7,6 +7,8 @@ import { prepareDocsMarkdown } from './markdown'
  */
 export default defineNuxtConfig({
   extends: ['docus'],
+  // The flat mark as favicon, ink or white with the browser's colour scheme (Docus adds /favicon.ico as the fallback).
+  app: { head: { link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }] } },
   site: {
     name: 'SHADE',
     url: 'https://docs.shadehq.dev'
