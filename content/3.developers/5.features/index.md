@@ -18,7 +18,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 
 | Feature | What |
 | --- | --- |
-| [Website plugin](6.plugins/6.website/1.website.md) | Pages, navigation, footer, posts, theme, styles, redirects, deploys: its code, its slots in SHADE, its tests |
+| [Website plugin](6.plugins/6.website/1.website.md) | Pages, navigation, footer, posts, theme, styles, redirects, deploys: its code, its manifest parts in SHADE, its tests |
 
 ## Website and publishing
 
