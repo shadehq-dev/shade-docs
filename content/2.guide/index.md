@@ -58,13 +58,13 @@ Every feature belongs to one of three layers:
 | [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
 | [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Deploys after publishing, previews of drafts | Core |
-| [Visitor accounts](3.website-and-publishing/3.visitors.md) | Visitors signing in, personal pages | Foundation service |
+| [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages | Foundation service |
 
 ## Users, security and privacy
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [Users and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do | Core |
+| [Team and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do | Core |
 | [Signing in](4.users-and-security/2.sign-in.md) | Passwords, two-factor, passkeys | Core |
 | [API tokens](4.users-and-security/3.api-tokens.md) | Tokens for site builds and AI clients | Core |
 | [Audit log](4.users-and-security/4.audit.md) | Who changed what, when | Core |

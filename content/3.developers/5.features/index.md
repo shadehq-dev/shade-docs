@@ -26,13 +26,13 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | --- | --- |
 | [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Deploys after publishing, previews of drafts |
-| [Visitor accounts](3.website-and-publishing/3.visitors.md) | Visitors signing in, personal pages |
+| [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages |
 
 ## Users, security and privacy
 
 | Feature | What |
 | --- | --- |
-| [Users and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do |
+| [Team and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do |
 | [Signing in](4.users-and-security/2.sign-in.md) | Passwords, two-factor, passkeys |
 | [API tokens](4.users-and-security/3.api-tokens.md) | Tokens for site builds and AI clients |
 | [Audit log](4.users-and-security/4.audit.md) | Who changed what, when |
