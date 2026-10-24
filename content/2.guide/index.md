@@ -48,7 +48,7 @@ Every feature belongs to one of three layers:
 | [Header and footer](6.plugins/6.website/3.header-and-footer.md) | Navigation and footer | Plugin |
 | [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes, web fonts and custom CSS | Plugin |
 | [Redirects](6.plugins/6.website/5.redirects.md) | Old addresses that lead to new ones | Plugin |
-| [Deploys](6.plugins/6.website/6.deploys.md) | Rebuilding the site, and its deploy log | Plugin |
+| [Builds](6.plugins/6.website/6.builds.md) | Rebuilding the site, and its builds | Plugin |
 
 ## Website and publishing
 
@@ -57,7 +57,7 @@ Every feature belongs to one of three layers:
 | [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO | Core |
 | [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
 | [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
-| [Publishing and preview](3.website-and-publishing/2.publishing.md) | Deploys after publishing, previews of drafts | Core |
+| [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts | Core |
 | [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages | Foundation service |
 
 ## Users, security and privacy
