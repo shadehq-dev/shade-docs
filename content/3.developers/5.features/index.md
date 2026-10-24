@@ -49,7 +49,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log |
 | [Forms](5.services/2.forms.md) | The form builder and its submissions |
 | [Payments](5.services/3.payments.md) | Mollie checkout and refunds |
-| [Scheduling](5.services/4.scheduling.md) | Calendars and free time slots |
+| [Calendars](5.services/4.scheduling.md) | Opening hours and free time slots |
 
 ## Plugins
 
