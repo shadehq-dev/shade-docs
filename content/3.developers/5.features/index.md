@@ -18,14 +18,14 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 
 | Feature | What |
 | --- | --- |
-| [Website plugin](6.plugins/6.website/1.website.md) | Pages, navigation, footer, posts, theme, styles, redirects, deploys: its code, its manifest parts in SHADE, its tests |
+| [Website plugin](6.plugins/6.website/1.website.md) | Pages, navigation, footer, posts, theme, styles, redirects, rebuilds: its code, its manifest parts in SHADE, its tests |
 
 ## Website and publishing
 
 | Feature | What |
 | --- | --- |
 | [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO |
-| [Publishing and preview](3.website-and-publishing/2.publishing.md) | Deploys after publishing, previews of drafts |
+| [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts |
 | [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages |
 
 ## Users, security and privacy
