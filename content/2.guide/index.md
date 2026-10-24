@@ -25,8 +25,8 @@ shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in clo
 Every feature belongs to one of three layers:
 
 - **Core**: what every site needs, always there.
-- **Foundation service**: a shared service in the core that plugins build on, such as email or payments. It stays
-  dormant until something uses it.
+- **Capability**: something core gives plugins to build on, such as email or payments, set up once on its own screen.
+  It stays dormant until something uses it.
 - **Plugin**: an optional feature that an admin switches on and off per client.
 
 ## Content
@@ -58,7 +58,7 @@ Every feature belongs to one of three layers:
 | [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
 | [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts | Core |
-| [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages | Foundation service |
+| [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages | Capability |
 
 ## Users, security and privacy
 
@@ -78,10 +78,10 @@ Every feature belongs to one of three layers:
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Foundation service |
-| [Forms](5.services/2.forms.md) | The form builder and its submissions | Foundation service |
-| [Payments](5.services/3.payments.md) | Mollie checkout and refunds | Foundation service |
-| [Scheduling](5.services/4.scheduling.md) | Calendars and free time slots | Foundation service |
+| [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
+| [Forms](5.services/2.forms.md) | The form builder and its submissions | Capability |
+| [Payments](5.services/3.payments.md) | Mollie checkout and refunds | Capability |
+| [Calendars](5.services/4.scheduling.md) | Opening hours and free time slots | Core |
 
 ## Plugins
 
