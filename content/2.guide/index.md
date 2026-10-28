@@ -46,7 +46,7 @@ Every feature belongs to one of three layers:
 | [Website](6.plugins/6.website/1.website.md) | The website plugin: installing it, its settings, what it adds | Plugin |
 | [Pages and posts](6.plugins/6.website/2.pages.md) | Building pages from blocks; posts with pages of their own | Plugin |
 | [Header and footer](6.plugins/6.website/3.header-and-footer.md) | Navigation and footer | Plugin |
-| [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes, web fonts and custom CSS | Plugin |
+| [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes and web fonts | Plugin |
 | [Redirects](6.plugins/6.website/5.redirects.md) | Old addresses that lead to new ones | Plugin |
 | [Builds](6.plugins/6.website/6.builds.md) | Rebuilding the site, and its builds | Plugin |
 
