@@ -39,8 +39,7 @@ that step's pull request here. Check this repository out next to `shade`, as `..
 
 ## Contributing and security
 
-Issues about the docs are welcome; pull requests from outside are not accepted yet. See
-[CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately, never in a public issue: see
+Issues and pull requests about the docs are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately, never in a public issue: see
 [SECURITY.md](SECURITY.md).
 
 ## Licence
