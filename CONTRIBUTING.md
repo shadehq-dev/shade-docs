@@ -8,13 +8,15 @@ Please open an issue when a page is wrong, unclear, out of date or missing, or a
 the template that fits (**Docs problem** or **Docs request**). Bugs and feature requests for SHADE itself belong in
 [`shadehq-dev/shade`](https://github.com/shadehq-dev/shade/issues).
 
-## Pull requests: not accepted yet
+## Pull requests: welcome
 
-SHADE does not accept outside contributions for now, to the docs either. Pull requests from outside the project are
-closed with a short note, however good they are: before SHADE can take in other people's work, it needs a contributor
-agreement, which does not exist yet. This section will say so when that changes.
+A fix to a page, a clearer explanation or a missing example: send it as a pull request. Every page is Markdown in
+`content/`; `content/3.developers/4.docs-site.md` says how pages are written, and `pnpm test` checks them.
 
-If you know what a page should say, put it in an issue: that helps just as much.
+Sign off every commit under the [Developer Certificate of Origin](https://developercertificate.org/) with
+`git commit -s`: it states that you wrote the change, or may submit it under the docs' licence (Apache-2.0). There is
+no contributor agreement to sign. The details are in SHADE's
+[CONTRIBUTING.md](https://github.com/shadehq-dev/shade/blob/main/CONTRIBUTING.md).
 
 ## Security issues
 
