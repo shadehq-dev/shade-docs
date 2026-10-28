@@ -20,6 +20,15 @@ are under **Extensions**. Groups open and close; the browser remembers which are
 content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
 shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
 
+## About SHADE
+
+**About SHADE** in the user menu (`/about`) shows, to everyone signed in:
+- the version that runs, and that it is free to use, change and host under the Apache License 2.0, while the name and
+  the logo stay RG Digital's ([Licence](../1.getting-started/4.licence.md));
+- the `NOTICE` text, read from the running build, so a changed copy that keeps the file shows it too;
+- the open-source packages the build carries, each with its licence, with a search box. A development server has no
+  such list: it comes with a built image.
+
 ## Layers
 
 Every feature belongs to one of three layers:
