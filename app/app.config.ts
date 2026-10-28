@@ -10,8 +10,8 @@ export default defineAppConfig({
     title: 'SHADE docs',
     // The brand's logo files (shade-brand): ink on light, white on dark; the favicon is the flat mark.
     logo: {
-      light: '/shade-logo-ink.svg',
-      dark: '/shade-logo-white.svg',
+      light: '/brand/shade-logo-ink.svg',
+      dark: '/brand/shade-logo-white.svg',
       alt: 'SHADE',
       favicon: '/favicon.svg'
     }
