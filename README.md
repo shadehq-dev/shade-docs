@@ -45,5 +45,6 @@ Issues about the docs are welcome; pull requests from outside are not accepted y
 
 ## Licence
 
-The documentation follows SHADE's licence: see `LICENSE.md` in the [`shade`](https://github.com/shadehq-dev/shade)
-repository. "SHADE" is a trademark of RG Digital.
+The documentation is under the Apache License 2.0, like SHADE: see `LICENSE` and `NOTICE`.
+
+The name SHADE and its logo belong to RG Digital and are not covered by the licence: see [TRADEMARKS.md](https://github.com/shadehq-dev/shade/blob/main/TRADEMARKS.md).
