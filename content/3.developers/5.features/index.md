@@ -11,7 +11,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Field types](1.content/2.fields.md) | The 17 kinds of field a collection is made of |
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English |
-| [Data sources](1.content/5.data-sources.md) | Lists of items on pages: the List block and its sources |
+| [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources |
 | [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage |
 
 ## The website (plugin)
@@ -24,7 +24,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 
 | Feature | What |
 | --- | --- |
-| [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO |
+| [The website](3.website-and-publishing/1.website.md) | The static site, its pages, search, sitemap and SEO |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts |
 | [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages |
 
