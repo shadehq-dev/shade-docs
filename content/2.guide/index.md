@@ -46,14 +46,14 @@ Every feature belongs to one of three layers:
 | [Field types](1.content/2.fields.md) | The 17 kinds of field a collection is made of | Core |
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring | Core |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English | Core |
-| [Data sources](1.content/5.data-sources.md) | Lists of items on pages: the List block and its sources | Core |
+| [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources | Core |
 
 ## The website (plugin)
 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Website](6.plugins/6.website/1.website.md) | The website plugin: installing it, its settings, what it adds | Plugin |
-| [Pages and posts](6.plugins/6.website/2.pages.md) | Building pages from blocks; posts with pages of their own | Plugin |
+| [Pages and posts](6.plugins/6.website/2.pages.md) | Building pages from elements and components; posts with pages of their own | Plugin |
 | [Header and footer](6.plugins/6.website/3.header-and-footer.md) | Navigation and footer | Plugin |
 | [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes and web fonts | Plugin |
 | [Redirects](6.plugins/6.website/5.redirects.md) | Old addresses that lead to new ones | Plugin |
@@ -63,7 +63,7 @@ Every feature belongs to one of three layers:
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [The website](3.website-and-publishing/1.website.md) | The static site, its blocks, search, sitemap and SEO | Core |
+| [The website](3.website-and-publishing/1.website.md) | The static site, its pages, search, sitemap and SEO | Core |
 | [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
 | [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
 | [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts | Core |
