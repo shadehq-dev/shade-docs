@@ -59,6 +59,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | [Appointments](6.plugins/2.appointments.md) | Visitors book a time |
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts |
+| [Services](6.plugins/7.services.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own |
 
 ## AI
 
