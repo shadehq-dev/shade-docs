@@ -15,3 +15,4 @@ decision numbers from before the records were rewritten on 20 October 2026; SHAD
 | [Website editor plan](6.website-editor-plan-2026-10-18.md) | 18 October 2026 | The visual editor that replaced the block editor |
 | [Plugin design](7.plugin-design-2026-10-21.md) | 21 October 2026 | Trust, capabilities, Redis, the worker, schedules, processes and services for plugins |
 | [shade-host plan](8.shade-host-plan-2026-11-04.md) | 4 November 2026 | A host for client code beside one instance (decision 0024), in six steps |
+| [shade-host rehearsal](9.shade-host-rehearsal-2026-11-04.md) | 4 November 2026 | Step H6's rehearsal on the Coolify test server, step by step, with what to send back |
