@@ -19,8 +19,8 @@ The decision records are not here: they stay in the `shade` repository (`docs/de
 
 ## Running the docs site locally
 
-Node 22.22.3 or later (or 24.15 and later; `.node-version` has the one the site is built with) and pnpm (the version
-in `package.json`'s `packageManager`; `corepack enable` picks it).
+Node 26 or later (`.node-version` has the one the site is built with) and pnpm (the version in `package.json`'s
+`packageManager`; `npm install -g pnpm@<version>`, since Node 26 has no corepack).
 
 ```sh
 pnpm install
