@@ -8,7 +8,7 @@ API routes, admin screens, site parts) and which tests cover it. The pages follo
 | Feature | What |
 | --- | --- |
 | [Collections and entries](1.content/1.collections.md) | Content types (forms, plugin collections), their lists and the entry editor |
-| [Field types](1.content/2.fields.md) | The 17 kinds of field a collection is made of |
+| [Field types](1.content/2.fields.md) | The 18 kinds of field a collection is made of |
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources |
