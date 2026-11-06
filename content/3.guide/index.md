@@ -1,16 +1,18 @@
 # Guide
 
-Everything SHADE can do, feature by feature. Every page follows the same outline:
+Everything SHADE can do, feature by feature, for the people who work in the admin: admins and editors. It needs no
+code and no access to the server. Running an instance is in [Run SHADE](../2.run/1.coolify.md), and building on SHADE
+in [Developers](../4.developers/1.architecture.md).
+
+Every page follows the same outline:
 
 - *What users can do*, *Who may do it*, *In the admin* and *On the website*: the feature as editors, admins and
   visitors meet it.
-- *Rules and limits*: the exact behaviour, such as sizes, checks and what happens in edge cases.
-- *For developers*: where the feature's code and tests are: the `README.md` beside the code, in the `shade` repository
-  or the plugin's own, which lists its folders, services, tables, API routes, admin screens and tests.
-- *Open points*: known gaps and inconsistencies. [Known issues](../7.project/2.known-issues.md) lists the open
-  bugs.
+- *Rules and limits*: the exact behaviour, such as sizes, what is refused and what happens in edge cases.
+- *For developers*: one line naming where the feature's code and tests are described, for developers.
+- *Open points*: known gaps. [Known issues](../7.project/2.known-issues.md) lists the open bugs.
 
-The pages are written from the code and updated in a pull request paired with the feature's.
+The pages are written from the code and updated together with it.
 
 ## The sidebar
 
