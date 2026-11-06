@@ -47,41 +47,45 @@ Every feature belongs to one of three layers:
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring | Core |
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English | Core |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources | Core |
+| [Media](1.content/6.media.md) | Images, SVGs, fonts and documents, variants, focal point, storage | Core |
 
-## The website (plugin)
+## Website
 
-| Feature | What | Layer |
-| --- | --- | --- |
-| [Website](6.plugins/6.website/1.website.md) | The website plugin: installing it, its settings, what it adds | Plugin |
-| [Pages and posts](6.plugins/6.website/2.pages.md) | Building pages from elements and components; posts with pages of their own | Plugin |
-| [Header and footer](6.plugins/6.website/3.header-and-footer.md) | Navigation and footer | Plugin |
-| [Theme](6.plugins/6.website/4.theme.md) | Colours, fonts, sizes and web fonts | Plugin |
-| [Redirects](6.plugins/6.website/5.redirects.md) | Old addresses that lead to new ones | Plugin |
-| [Builds](6.plugins/6.website/6.builds.md) | Rebuilding the site, and its builds | Plugin |
-
-## Website and publishing
+The website plugin and the site it builds. The admin shows the plugin's screens in its **Site** group.
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [The website](3.website-and-publishing/1.website.md) | The static site, its pages, search, sitemap and SEO | Core |
-| [Site settings](3.website-and-publishing/4.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
-| [Media](1.content/6.media.md) | Images and documents, variants, focal point, storage | Core |
-| [Publishing and preview](3.website-and-publishing/2.publishing.md) | Rebuilds after publishing, previews of drafts | Core |
-| [User accounts](3.website-and-publishing/3.visitors.md) | Users signing in, personal pages | Capability |
+| [Website](2.website/1.website.md) | The website plugin: installing it, its settings, what it adds | Plugin |
+| [Pages and posts](2.website/2.pages.md) | Pages and posts, their addresses, publishing them | Plugin |
+| [The visual editor](2.website/3.visual-editor.md) | Building pages from elements and components: styles, animation, data, interactive parts | Plugin |
+| [Roles and locks](2.website/4.roles-and-locks.md) | Who may design, build or only write, and what a lock keeps | Plugin |
+| [Header and footer](2.website/5.header-and-footer.md) | Navigation and footer | Plugin |
+| [Theme](2.website/6.theme.md) | Colours, fonts, sizes and web fonts | Plugin |
+| [Redirects](2.website/7.redirects.md) | Old addresses that lead to new ones | Plugin |
+| [Site settings](2.website/8.site-settings.md) | Site name, address, SEO defaults, time zone, languages | Core |
+| [The site](2.website/9.the-site.md) | The static site, its pages, search, sitemap and SEO | Core |
+
+## Publishing
+
+| Feature | What | Layer |
+| --- | --- | --- |
+| [Publishing and preview](3.publishing/1.publishing.md) | Rebuilds after publishing, scheduled publishing, reviews, releases, previews of drafts | Core |
+| [Builds](3.publishing/2.builds.md) | Rebuilding the site, and its builds | Plugin |
 
 ## Users, security and privacy
 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Team and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do | Core |
-| [Signing in](4.users-and-security/2.sign-in.md) | Passwords, two-factor, passkeys | Core |
-| [API tokens](4.users-and-security/3.api-tokens.md) | Tokens for site builds and AI clients | Core |
-| [Audit log](4.users-and-security/4.audit.md) | Who changed what, when | Core |
-| [Errors and security alerts](4.users-and-security/9.errors.md) | The error log, errors from sites, alert emails to admins | Core |
-| [Request protection](4.users-and-security/5.protection.md) | Rate limits, idempotency, webhook signatures | Core |
-| [Personal data](4.users-and-security/6.privacy.md) | One person's data: look up, export, delete | Core |
-| [Data retention](4.users-and-security/7.retention.md) | Personal data deleted after a period per kind | Core |
-| [Consent banner](4.users-and-security/8.consent.md) | Asks visitors before plugins load what needs consent | Core |
+| [User accounts](4.users-and-security/2.user-accounts.md) | Users signing in on a site, their personal pages | Capability |
+| [Signing in](4.users-and-security/3.sign-in.md) | Passwords, two-factor, passkeys | Core |
+| [API tokens](4.users-and-security/4.api-tokens.md) | Tokens for site builds and AI clients | Core |
+| [Audit log](4.users-and-security/5.audit.md) | Who changed what, when | Core |
+| [Errors and security alerts](4.users-and-security/10.errors.md) | The error log, errors from sites, alert emails to admins | Core |
+| [Request protection](4.users-and-security/6.protection.md) | Rate limits, idempotency, webhook signatures | Core |
+| [Personal data](4.users-and-security/7.privacy.md) | One person's data: look up, export, delete | Core |
+| [Data retention](4.users-and-security/8.retention.md) | Personal data deleted after a period per kind | Core |
+| [Consent banner](4.users-and-security/9.consent.md) | Asks visitors before plugins load what needs consent | Core |
 
 ## Services
 
