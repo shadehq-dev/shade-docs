@@ -41,10 +41,10 @@ These pages are written in the `shade-docs` repository, changed together with th
   :::u-page-grid
     ::::u-page-card
     ---
-    to: /start/introduction
+    to: /start/try-it-locally
     icon: i-lucide-rocket
-    title: Introduction
-    description: "What SHADE is, how its parts fit together and the ideas behind it."
+    title: Try it locally
+    description: "SHADE on your own machine in a few minutes: the admin and the API, with Postgres and Redis in Docker."
     ---
     ::::
 
