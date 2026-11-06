@@ -17,9 +17,13 @@ The pages are written from the code and updated together with it.
 
 ## The sidebar
 
-The admin's sidebar holds the content screens at the top and the **Admin** screens (theme, users, roles, API tokens,
-plugins, email, payments, visitors, personal data, audit log, errors, settings) in a group at the bottom. Plugins' own screens
-are under **Extensions**. Groups open and close; the browser remembers which are open. Until someone changes that, the
+![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
+
+The admin's sidebar starts with the dashboard, media, form submissions, reviews and releases. Then come the content
+groups: **Content**, and **Website** with the website plugin's pages, menu, footer and posts. Plugins' own screens are
+under **Extensions**, and the website's look and builds under **Site** (redirects, theme, site styles, components,
+header and footer, builds). The **Admin** group at the bottom holds team, roles, API tokens, plugins, client services,
+email, payments, webhooks, users, personal data, audit log, errors and settings. Groups open and close; the browser remembers which are open. Until someone changes that, the
 content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
 shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
 
