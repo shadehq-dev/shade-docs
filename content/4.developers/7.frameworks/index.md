@@ -1,0 +1,275 @@
+# Sites in other frameworks
+
+Decision 0017. SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
+few packages in `packages/`, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They are
+workspace packages for now: they have SHADE's version and are ready to publish to npm under `@shadestack`
+(`pnpm release:packages`, decision 0020). The versions they support are their peer
+dependencies: Next.js 15–16 with React 19 (`@shadestack/next`), Nuxt 4 with Vue 3.5+ (`@shadestack/nuxt`), Svelte 5
+(`@shadestack/sveltekit`, which needs nothing of SvelteKit itself) and Astro 7.4+ (`@shadestack/astro`).
+
+This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
+own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
+[expressions and styles](3.expressions-and-styles.md), [`@shadestack/render`](4.render.md) with the editor's canvas,
+[`@shadestack/interactions`](5.interactions.md) and [`@shadestack/a11y`](6.a11y.md).
+
+What a site needs from SHADE:
+- a read token (*API tokens*), and the API's address;
+- the content: `client.site()`, `client.page(slug, locale)`, `client.collection(slug)` and the rest of
+  [the API](../6.api.md);
+- the theme: `themeToCss(site.theme)` (or the website plugin's `GET /api/v1/content/website/theme.css`), so the
+  theme's CSS variables exist;
+- its address listed under *Settings → Other frontends* when its visitors use forms, page views or accounts.
+
+## `@shadestack/client`
+
+Framework-free; the framework packages build on it.
+
+```ts
+import { createShadeClient, themeToCss } from '@shadestack/client'
+
+const shade = createShadeClient({ baseUrl: 'https://admin.example.com', token: process.env.SHADE_API_TOKEN! })
+const [site, page] = await Promise.all([shade.site(), shade.page('about')])
+```
+
+The website plugin's pages are built from elements (editor plan C3): their content is `page.tree`, a node tree.
+Render the tree with `resolvePage` (`@shadestack/render`) and the package's
+`ShadeTree` (below), with the page's media as `media` (`mediaId` to its address, sizes and alt text) and its
+`localStyles` (the ids of the nodes with local styles) as `localStyles: { [page.id]: … }`, so those nodes get their
+`data-shade-style` key. Its bindings (editor plan C4) read `page.entry` (the page's own field values) as `entry`, the
+site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), and the items of the data sources its
+Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
+page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
+item as `sourceItemValue` makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
+page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and `ShadeTree` with `userApi`), so
+they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
+`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (editor plan C4b, `visitorProjection`).
+
+All of that is `@shadestack/client/render`'s, on the server, the same for every framework:
+`renderPublishedPage(page, { client })` fetches the site and the data sources' items and resolves the page
+(`{ site, result }`); `renderPublishedPart(part, layout, { client })` a header or footer under its own tree id
+(`defaultLayout(client, locale)` for a site's own pages); `renderInputFor(page, { site, sources })` is the input alone,
+for a site that fetched the data itself. Options: `tree` (the editor's unsaved one), `edit`, `deferIslands`. Beside them
+`mergeInteractions` (a page's and its header and footer's, each once), `nodesWithInteractions`, `pageLanguages`,
+`pageComponents`, `mediaFile` and `visitorProjection`. SHADE's own site renders with it (`site/src/lib/page.ts`,
+`src/pages/[...slug].astro`). The library components a page uses come with it
+(`page.components`, editor plan C5): give them to `resolvePage` as `components`, each with `treeId: component-<name>`,
+and their `localStyles` under those tree ids; on the canvas, `page.component` previews a component alone (`resolvePage`'s
+`component`). The site's compiled styles are at
+`/api/v1/content/website/styles.css`. On the edit route, the editor sends its unsaved styles as CSS (the canvas
+protocol's `styles`), which `connectCanvas` puts in the page's `<style data-shade-styles>`; in edit mode every element
+carries its `data-shade-style` key.
+
+- `createShadeClient`: the typed read client (`/api/v1/content`). Its pages, redirects, layout, preview and canvas
+  come from the website plugin's read models; `pagesPlugin` names another plugin that gives a site its pages.
+- `themeToCss`, `fontFacesCss`, `findPage`, `shadeFromEnv`, `slugOfSegments`, `hasMainHeading(tree)` (whether a page
+  has its own `h1` anywhere it shows nodes; without one, give it its title as a visually hidden `h1`), and the content types. `resolveLink`
+  and `resolveImage` (a link or image field's value against a page's `links` and `media`) are in
+  `@shadestack/core/schema`.
+- `@shadestack/client/canvas`: `connectCanvas`, the site side of [the website editor's canvas](4.render.md#the-website-editors-canvas).
+
+- `callUserRoute(plugin, path, options)`: a plugin's route on the user API, with the user's cookie for its
+  user routes (decision 0011); see [Users: sign-in and plugins' routes](1.users.md).
+- `reportErrors({ userUrl, enabled?, maxPerPage? })` (decision 0019): the site's browser errors to SHADE's error
+  log, where they show on the Errors screen as *Site*. Off until the site calls it, in the browser, once:
+
+  ```ts
+  import { reportErrors } from '@shadestack/client'
+  reportErrors({ userUrl: 'https://admin.example.com', enabled: import.meta.env.PROD })
+  ```
+
+  It sends uncaught errors and unhandled promise rejections to `POST /api/v1/user/errors`: the name, message and
+  stack, and the page's path without its query string or hash. No cookies (`credentials: 'omit'`); a `text/plain`
+  body with `keepalive`, so there is no preflight and a report still leaves while the page unloads. Each different
+  error once, at most `maxPerPage` (5) per page load; it returns a function that stops. SHADE takes reports from the
+  Site URL's origin only (other frontends are refused), at most 16 KB each and 30 per visitor address per ten minutes.
+  Framework packages leave it to the site: call it from the site's own client-side script.
+
+Tests: `packages/client/src/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`;
+the canvas also through the website plugin's site tests (`e2e/site/canvas.spec.ts`).
+
+## `@shadestack/astro`
+
+SHADE's own site uses it; so can any Astro site.
+
+```js
+// astro.config.mjs
+import { shade } from '@shadestack/astro/integration'
+export default defineConfig({ integrations: [shade()] })
+```
+
+- `shade(options)`: declares `SHADE_API_URL`, `SHADE_API_TOKEN` and `SHADE_USER_URL` (read with
+  `astro:env/server`), lets Vite compile SHADE's packages, fetches the site parts (their `head`) of the server packages
+  installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
+  `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
+  build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
+  in every page (`contentSecurity`). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
+  their site parts in `astro dev`.
+- `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare-pages'` or
+  `'netlify'`, or `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and `SITE_SERVER_URL`). Last in the
+  build, after the Content-Security-Policy, it writes into the uploaded folder `_headers` (the Caddyfile's security
+  and cache headers, and the media library's SVG policy on `/media/*.svg`), `_redirects` (the site's redirects in the host's format; on Netlify also a not-found rule per
+  language), `<language>/404.html` beside each `<language>/404/index.html`, and on Cloudflare Pages `_worker.js` with
+  `_routes.json` for the two forwarded paths (`/api/v1/user/*`, `/_server-islands/*`); it removes `redirects*.caddy`.
+  On Netlify it writes the forwarding as an Edge Function in the site's root instead, outside the uploaded folder:
+  `.netlify/v1/edge-functions/shade-forward.js` (Netlify's Frameworks API folder), declared inline for the two paths.
+  Both are one fetch handler, `static-host/worker.js` in `@shadestack/astro`, copied into the host's wrapper with
+  the targets; each reads `SHADE_PROXY_SECRET` from the host's runtime environment (the worker's `env`,
+  `Netlify.env`) and takes the visitor's address from the host (`CF-Connecting-IP`, `context.ip`), never from a file
+  or a header the visitor sent. It reads the pages and redirects from SHADE (the website plugin's `/pages` and
+  `/redirects`). Opt-in, not always on: the two hosts' files differ, and a build served by Caddy must not carry a
+  worker or files Caddy would serve. See [Hosting the site on Cloudflare Pages or
+  Netlify](../../2.run/3.static-hosts.md).
+- `@shadestack/astro/redirects`: the redirects in each format, one filter for all (not a page's path, not the home
+  page, nothing the server could misread): `caddyRedirects` (the site's `redirects.caddy` page), `cloudflareRedirects`
+  and `netlifyRedirects`.
+- `@shadestack/astro`: everything of `@shadestack/client`.
+- `@shadestack/astro/site`: the consent banner (restyled by the site's `--consent-*` variables), `Image` and
+  `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
+  `.footer`), rendered with `ShadeTree` like the page.
+- `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware.
+- `@shadestack/astro/tree`: `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)),
+  and `applyCacheHeaders(Astro, result)`: call it in the page's frontmatter, where `resolvePage` runs, so a page that
+  is the visitor's own is sent with `Cache-Control: private, no-store`. Only the page's frontmatter is sure to run
+  before Astro sends the headers: `ShadeTree` sets the header too, but only as a fallback, which is lost under
+  streaming when it stands in a layout or component that awaits something first.
+
+```astro
+---
+// src/pages/[...slug].astro
+import { resolvePage } from '@shadestack/render'
+import { applyCacheHeaders, ShadeTree } from '@shadestack/astro/tree'
+import Layout from '../layouts/Layout.astro'
+
+const result = resolvePage(input) // the page's tree, components, data and language
+applyCacheHeaders(Astro, result)
+---
+<Layout><ShadeTree result={result} /></Layout>
+```
+
+**The Cloudflare Pages worker** (`packages/astro/src/static-host/worker.js`) is plain JavaScript with no imports,
+type-checked through JSDoc, and copied into the build as `_worker.js` with its two addresses (`workerFile`). Its
+`forward(request, targets, fetch, proxySecret)` is a fetch handler that returns null for paths it does not forward, so
+it is tested with `Request` and `Response` objects. `proxySecret` is the Pages project's `SHADE_PROXY_SECRET`, read
+from the module worker's `env` per request and never written into the file; it goes to the user API only, with
+`CF-Connecting-IP` as `X-Shade-Client-Ip`, and the worker drops both headers when a visitor sends them (`worker.test.ts`). Why a worker in the build (Pages' advanced mode) and not a `functions/`
+folder: Cloudflare compiles `functions/` from the project's root, next to the output, while `_worker.js` lives in
+the uploaded folder, so `wrangler pages deploy site/dist/client` takes everything in one step, and `_routes.json`
+keeps static requests away from it.
+
+Code: `packages/astro/src/` (the integrations moved here from `site/src/integrations`; the static host's files in
+`static-host/`). Tests: `packages/astro/src/astro.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
+(the generated files, both `_redirects` formats, the proxy rules and the worker's forwarding, also as the generated
+module), and SHADE's site through `e2e/site-tests`.
+
+## `@shadestack/next`
+
+React, for Next.js (App Router).
+
+```tsx
+// app/[[...slug]]/page.tsx
+import { findPage, resolvePage, shadeFromEnv, ShadeTree } from '@shadestack/next'
+import { notFound } from 'next/navigation'
+
+export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
+  const shade = shadeFromEnv()
+  const [site, page] = await Promise.all([shade.site(), findPage(shade, (await params).slug)])
+  if (!page) notFound()
+  const result = resolvePage(input) // the page's tree, components, data and language, as above
+  return <main><ShadeTree result={result} /></main>
+}
+```
+
+- `shadeFromEnv()` (`SHADE_API_URL`, `SHADE_API_TOKEN`) and `findPage(client, segments)` (null for a page that does not
+  exist, and for a malformed segment such as a lone `%`: answer 404, never 500). All three framework packages take
+  them from `@shadestack/client` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route parameters.
+- Put `themeToCss(site.theme)` in a `<style>` of the root layout, and link `@shadestack/render/render.css` once.
+- `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
+  their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own.
+
+Code: `packages/next/src/`. Tests: `packages/next/src/tree.test.tsx` (`react-dom/server`).
+
+
+## `@shadestack/sveltekit`
+
+Svelte 5, for SvelteKit.
+
+```ts
+// src/routes/[...slug]/+page.server.ts
+import { env } from '$env/dynamic/private'
+import { error } from '@sveltejs/kit'
+import { findPage, shadeFromEnv } from '@shadestack/sveltekit'
+
+export async function load({ params }) {
+  const shade = shadeFromEnv(env)
+  const [site, page] = await Promise.all([shade.site(), findPage(shade, params.slug)])
+  if (!page) error(404)
+  return { site, page }
+}
+```
+
+```svelte
+<!-- src/routes/[...slug]/+page.svelte -->
+<script>
+  import { ShadeTree } from '@shadestack/sveltekit'
+  let { data } = $props()
+</script>
+
+<main><ShadeTree result={data.result} /></main>
+```
+
+with `result` from `resolvePage` in the `load` function. Import the theme's CSS (`themeToCss(site.theme)`) and
+`@shadestack/render/render.css` in the root layout.
+- `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
+  not exist.
+- `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); in the `load`
+  function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own.
+
+Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/src/tree.test.ts` (`svelte/server`), in its own Vitest
+project (`packages/sveltekit/vitest.config.ts`) because they need Svelte's compiler.
+
+## `@shadestack/nuxt`
+
+Vue 3, for Nuxt.
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({ modules: ['@shadestack/nuxt/module'] })
+```
+
+```vue
+<!-- pages/[...slug].vue -->
+<script setup lang="ts">
+const route = useRoute()
+const { data } = await useAsyncData(`page:${route.path}`, () => $fetch('/api/shade-page', { query: { path: route.path } }))
+</script>
+
+<template>
+  <main><ShadeTree v-if="data" :result="data.result" /></main>
+</template>
+```
+
+with a server route that reads SHADE (the token stays on the server):
+
+```ts
+// server/api/shade-page.get.ts
+import { findPage, resolvePage, shadeFromEnv } from '@shadestack/nuxt'
+
+export default defineEventHandler(async (event) => {
+  const shade = shadeFromEnv()
+  const path = String(getQuery(event).path ?? '')
+  const [site, page] = await Promise.all([shade.site(), findPage(shade, path.split('/').filter(Boolean))])
+  if (!page) throw createError({ statusCode: 404 })
+  return { site, page, result: resolvePage(input) } // the page's tree, components, data and language, as above
+})
+```
+
+- The module registers `<ShadeTree>` everywhere, adds `@shadestack/render/render.css` (off with
+  `shade: { css: false }`), tells Vue that SHADE's wrappers and widgets (`SHADE_ELEMENTS`: `@shadestack/render`'s
+  `SHADE_ELEMENT_TAGS`, `shade-island`, `shade-code`, `shade-icon` and the widgets of `WIDGET_TAGS`, and no other
+  `shade-` tag, so `<shade-tree>` and a site's own `Shade…` components stay components) are custom elements, and lets
+  Nuxt compile SHADE's packages.
+- `ShadeTree` and `shadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); resolve the page in
+  the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`.
+
+Code: `packages/nuxt/src/`. Tests: `packages/nuxt/src/tree.test.ts` (`@vue/server-renderer`).
+
