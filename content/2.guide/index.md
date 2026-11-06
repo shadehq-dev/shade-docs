@@ -7,8 +7,8 @@ Everything SHADE can do, feature by feature. Every page follows the same outline
 - *Rules and limits*: the exact behaviour, such as sizes, checks and what happens in edge cases.
 - *For developers*: a link to the feature's page under *[Feature code](../3.developers/5.features/index.md)* in the
   developer docs, which lists its folders, services, tables, API routes, admin screens and tests.
-- *Open points*: known gaps and inconsistencies. [Known issues](../4.project/2.known-issues.md) collects them in
-  one list.
+- *Open points*: known gaps and inconsistencies. [Known issues](../4.project/2.known-issues.md) lists the open
+  bugs.
 
 The pages are written from the code and updated in a pull request paired with the feature's.
 
