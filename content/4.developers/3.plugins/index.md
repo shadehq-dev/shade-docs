@@ -1,0 +1,83 @@
+# Writing a plugin
+
+These pages are about trusted plugins, which run inside the API (decision 0007). Plugins an admin uploads run
+in a sandbox and are written differently: see [Untrusted plugins](../20.untrusted.md).
+
+To build a client's own plugin from the first command to a server package, follow
+[Build a client plugin](../9.client-plugin.md); these pages are the reference it links to:
+
+- [Plugin SDK and tooling](1.sdk-and-tooling.md): the SDK and its versions, the SHADE workspace, starting a repository,
+  texts, browser tests, development mode, packaging, signing and installing.
+- [The manifest](2.manifest.md): what a plugin declares, its naming rules, permissions, settings, and plugins that
+  build on others.
+- [Routes](3.routes.md): its API routes, raw bodies for webhooks, and outside hosts.
+- [Admin screens and the site part](4.admin-and-site.md): where it appears in the admin, its site part, MCP tools.
+- [Content](5.content.md): its tables, collections, read models, paths, previews, rebuilds, media, accessibility,
+  content services and form submissions.
+- [Background work and services](6.background-and-services.md): hooks, schedules, events, jobs, kv, webhooks, live
+  updates, files, notifications, processes, health, retention, consent, personal data and client services.
+
+A plugin adds a self-contained feature to SHADE — tables, API routes, admin pages, permissions,
+collections, MCP tools, lifecycle hooks and schedules — without touching core. Each plugin lives in its own repository and
+reaches an instance as a signed package; the [SHADE workspace](1.sdk-and-tooling.md#the-shade-workspace) joins the repositories for work.
+The official plugins are website (`shadehq-dev/shade-plugin-website`, in the workspace at `plugins/website`),
+appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collections) and analytics
+(`plugins/analytics`, with a head part on the site). The website plugin's repository is public from the first stable
+release; the other three stay private and reach an instance as signed packages. Core
+never names a plugin (decision 0007): see [Core never knows a plugin](#core-never-knows-a-plugin).
+
+## Layout
+
+The same parts as a core feature, plus the manifest and the plugin's own migrations:
+
+```
+plugins/appointments/
+  plugin.ts             definePlugin({ … }) — the manifest (default export)
+  plugin.test.ts        the manifest passes validatePlugin
+  drizzle.config.ts     own migrations, own history table (pnpm db:generate)
+  migrations/
+  shared/               browser-safe: action names (+ ActionRegistry augmentation), Zod schemas, collections
+  server/               appointments.sql.ts (tables, prefixed appointments_), service, routes, email
+  admin/                AppointmentsPage.vue (Nuxt UI components and admin composables are auto-imported, like in
+                        apps/admin), locales/{en,nl}.json, labels.nl.json and errors.nl.json (see Its texts)
+  site/                 index.ts (an optional head) and its Astro components
+  e2e/                  its browser tests against SHADE with it installed (see Its browser tests)
+  package.json, tsconfig.json, vitest.config.ts, README.md, LICENSE.md
+```
+
+Lint applies the feature rules: `shared/`, `admin/` and `site/` never import server code. Core never imports a
+plugin; plugins build on core.
+
+## Core never knows a plugin
+
+Decision 0007: no code, table, migration, text, build step or test of SHADE names a plugin; core only offers
+manifest parts any plugin fills, and a plugin brings everything of its own (its collections' tables, texts, styles, tests).
+`pnpm lint` keeps it true with `scripts/plugin-names.mjs`:
+
+- an ESLint rule, `shade/no-plugin-names`, in both ESLint configs: a plugin's name in a string, template string or
+  name is an error; in a comment it is fine;
+- the same check over every other file (texts, SQL, CSS, Vue and Astro templates, configuration), comments left out.
+
+The names are the official plugins' and those of every folder in the workspace's `plugins/`. `website` is an everyday
+word too (Open Graph's `og:type`, "the website" in a sentence), so it is flagged only as the plugin names itself: its
+namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugins/website`). Core's own tests use neutral
+names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/kernel/plugins/fixtures` (`package-probe`,
+a plugin with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
+a tree, a menu and posts with item pages and an address source, for the content tests now that the built-in
+collections are forms only).
+`scripts/plugin-names.test.ts` tests the rule.
+
+## Turning a plugin on and off
+
+Every server package (and, in development, every folder in `SHADE_DEV_PLUGINS`) loads on start: its migrations
+run, its permissions, routes, admin pages and collections are registered. The `plugins` table says which are on; admins switch them on the
+Plugins page (`plugins.manage`). A plugin that is off is unreachable, enforced on the server:
+- its actions are refused by `can`/`assertCan`, for admins too, so its sidebar entries and collections disappear;
+- its routes answer 404; its hooks, schedules and MCP tools stop; its site part's head is left out of the pages.
+
+A switch is announced to every process through Redis (the `plugins` message), which re-reads it at once, and every 60
+seconds in case a message was lost ([Redis and the ports](../12.redis.md#messages-replacing-polling)). `requires`
+names plugins that must be on first (and cannot be switched off, uninstalled or removed before this one); a plugin
+counts as off while one of them is off (see [Plugins that build on other plugins](2.manifest.md#plugins-that-build-on-other-plugins)). `onEnable` and `onDisable` run
+after a switch. Sidebar labels are translation keys (`appointments.sidebar`); `badge` names a route returning
+`{ count }`, shown next to the entry.
