@@ -10,7 +10,8 @@ Every page follows the same outline:
   visitors meet it.
 - *Rules and limits*: the exact behaviour, such as sizes, what is refused and what happens in edge cases.
 - *For developers*: one line naming where the feature's code and tests are described, for developers.
-- *Open points*: known gaps. [Known issues](../7.project/2.known-issues.md) lists the open bugs.
+- *Limitations*: what the feature does not do yet, where a page has any. [Known issues](../7.project/2.known-issues.md)
+  lists the open bugs.
 
 The pages are written from the code and updated together with it.
 
