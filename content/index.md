@@ -3,8 +3,6 @@ title: Home
 description: What SHADE can do, how it is built and how to run it.
 ---
 
-<!-- The docs site's home page. It uses Nuxt UI components; the other pages are plain Markdown. -->
-
 ::u-page-hero
 #title
 SHADE
@@ -91,25 +89,7 @@ These pages are written in the `shade-docs` repository, changed together with th
     to: /developers/plugins
     icon: i-lucide-puzzle
     title: Writing a plugin
-    description: "Adding a switchable feature: tables, routes, screens, blocks and permissions."
-    ---
-    ::::
-
-    ::::u-page-card
-    ---
-    to: /project/roadmap
-    icon: i-lucide-map
-    title: Roadmap
-    description: "The steps left before the first client launches, in order."
-    ---
-    ::::
-
-    ::::u-page-card
-    ---
-    to: /project/known-issues
-    icon: i-lucide-bug
-    title: Known issues
-    description: "Every known bug and gap, ranked, with links to the details."
+    description: "Adding a switchable feature: tables, routes, admin screens, starter components and permissions."
     ---
     ::::
   :::
