@@ -1,9 +1,9 @@
 # Sites in other frameworks
 
-Decision 0017. SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
+SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
 few packages in `packages/`, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They are
 workspace packages for now: they have SHADE's version and are ready to publish to npm under `@shadestack`
-(`pnpm release:packages`, decision 0020). The versions they support are their peer
+(`pnpm release:packages`). The versions they support are their peer
 dependencies: Next.js 15–16 with React 19 (`@shadestack/next`), Nuxt 4 with Vue 3.5+ (`@shadestack/nuxt`), Svelte 5
 (`@shadestack/sveltekit`, which needs nothing of SvelteKit itself) and Astro 7.4+ (`@shadestack/astro`).
 
@@ -31,18 +31,18 @@ const shade = createShadeClient({ baseUrl: 'https://admin.example.com', token: p
 const [site, page] = await Promise.all([shade.site(), shade.page('about')])
 ```
 
-The website plugin's pages are built from elements (editor plan C3): their content is `page.tree`, a node tree.
+The website plugin's pages are built from elements: their content is `page.tree`, a node tree.
 Render the tree with `resolvePage` (`@shadestack/render`) and the package's
 `ShadeTree` (below), with the page's media as `media` (`mediaId` to its address, sizes and alt text) and its
 `localStyles` (the ids of the nodes with local styles) as `localStyles: { [page.id]: … }`, so those nodes get their
-`data-shade-style` key. Its bindings (editor plan C4) read `page.entry` (the page's own field values) as `entry`, the
+`data-shade-style` key. Its bindings read `page.entry` (the page's own field values) as `entry`, the
 site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), and the items of the data sources its
 Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
 page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
 item as `sourceItemValue` makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
 page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and `ShadeTree` with `userApi`), so
 they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
-`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (editor plan C4b, `visitorProjection`).
+`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`).
 
 All of that is `@shadestack/client/render`'s, on the server, the same for every framework:
 `renderPublishedPage(page, { client })` fetches the site and the data sources' items and resolves the page
@@ -52,7 +52,7 @@ for a site that fetched the data itself. Options: `tree` (the editor's unsaved o
 `mergeInteractions` (a page's and its header and footer's, each once), `nodesWithInteractions`, `pageLanguages`,
 `pageComponents`, `mediaFile` and `visitorProjection`. SHADE's own site renders with it (`site/src/lib/page.ts`,
 `src/pages/[...slug].astro`). The library components a page uses come with it
-(`page.components`, editor plan C5): give them to `resolvePage` as `components`, each with `treeId: component-<name>`,
+(`page.components`): give them to `resolvePage` as `components`, each with `treeId: component-<name>`,
 and their `localStyles` under those tree ids; on the canvas, `page.component` previews a component alone (`resolvePage`'s
 `component`). The site's compiled styles are at
 `/api/v1/content/website/styles.css`. On the edit route, the editor sends its unsaved styles as CSS (the canvas
@@ -68,8 +68,8 @@ carries its `data-shade-style` key.
 - `@shadestack/client/canvas`: `connectCanvas`, the site side of [the website editor's canvas](4.render.md#the-website-editors-canvas).
 
 - `callUserRoute(plugin, path, options)`: a plugin's route on the user API, with the user's cookie for its
-  user routes (decision 0011); see [Users: sign-in and plugins' routes](1.users.md).
-- `reportErrors({ userUrl, enabled?, maxPerPage? })` (decision 0019): the site's browser errors to SHADE's error
+  user routes; see [Users: sign-in and plugins' routes](1.users.md).
+- `reportErrors({ userUrl, enabled?, maxPerPage? })`: the site's browser errors to SHADE's error
   log, where they show on the Errors screen as *Site*. Off until the site calls it, in the browser, once:
 
   ```ts

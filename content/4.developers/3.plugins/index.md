@@ -1,6 +1,6 @@
 # Writing a plugin
 
-These pages are about trusted plugins, which run inside the API (decision 0007). Plugins an admin uploads run
+These pages are about trusted plugins, which run inside the API. Plugins an admin uploads run
 in a sandbox and are written differently: see [Untrusted plugins](../20.untrusted.md).
 
 To build a client's own plugin from the first command to a server package, follow
@@ -24,7 +24,7 @@ The official plugins are website (`shadehq-dev/shade-plugin-website`, in the wor
 appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collections) and analytics
 (`plugins/analytics`, with a head part on the site). The website plugin's repository is public from the first stable
 release; the other three stay private and reach an instance as signed packages. Core
-never names a plugin (decision 0007): see [Core never knows a plugin](#core-never-knows-a-plugin).
+never names a plugin: see [Core never knows a plugin](#core-never-knows-a-plugin).
 
 ## Layout
 
@@ -50,7 +50,7 @@ plugin; plugins build on core.
 
 ## Core never knows a plugin
 
-Decision 0007: no code, table, migration, text, build step or test of SHADE names a plugin; core only offers
+No code, table, migration, text, build step or test of SHADE names a plugin; core only offers
 manifest parts any plugin fills, and a plugin brings everything of its own (its collections' tables, texts, styles, tests).
 `pnpm lint` keeps it true with `scripts/plugin-names.mjs`:
 
