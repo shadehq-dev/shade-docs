@@ -175,7 +175,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const [site, page] = await Promise.all([shade.site(), findPage(shade, (await params).slug)])
   if (!page) notFound()
   const result = resolvePage(input) // the page's tree, components, data and language, as above
-  return <main><ShadeTree result={result} /></main>
+  return <main><ShadeTree result={result} interactions={page.interactions} /></main>
 }
 ```
 
@@ -184,7 +184,8 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   them from `@shadestack/client` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route parameters.
 - Put `themeToCss(site.theme)` in a `<style>` of the root layout, and link `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
-  their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own.
+  their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own. With `interactions`,
+  `ShadeTree` starts the page's interactions in the browser once it is mounted, and again with the next page's.
 
 Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`).
 
@@ -214,7 +215,7 @@ export async function load({ params }) {
   let { data } = $props()
 </script>
 
-<main><ShadeTree result={data.result} /></main>
+<main><ShadeTree result={data.result} interactions={data.page.interactions} /></main>
 ```
 
 with `result` from `resolvePage` in the `load` function. Import the theme's CSS (`themeToCss(site.theme)`) and
@@ -222,7 +223,9 @@ with `result` from `resolvePage` in the `load` function. Import the theme's CSS 
 - `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
   not exist.
 - `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); in the `load`
-  function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own.
+  function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own. With `interactions`, `ShadeTree`
+  starts the page's interactions in the browser once it is mounted, and again with the next page's: SvelteKit keeps
+  the page's component between pages of the same route.
 
 Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`), in its own Vitest
 project (`packages/sveltekit/vitest.config.ts`) because they need Svelte's compiler.
@@ -244,7 +247,7 @@ const { data } = await useAsyncData(`page:${route.path}`, () => $fetch('/api/sha
 </script>
 
 <template>
-  <main><ShadeTree v-if="data" :result="data.result" /></main>
+  <main><ShadeTree v-if="data" :result="data.result" :interactions="data.page.interactions" /></main>
 </template>
 ```
 
@@ -269,7 +272,9 @@ export default defineEventHandler(async (event) => {
   `shade-` tag, so `<shade-tree>` and a site's own `Shade…` components stay components) are custom elements, and lets
   Nuxt compile SHADE's packages.
 - `ShadeTree` and `shadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); resolve the page in
-  the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`.
+  the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`. With
+  `:interactions`, it starts the page's interactions in the browser once it is mounted, and again with the next
+  page's.
 
 Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`).
 
