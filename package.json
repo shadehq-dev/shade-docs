@@ -12,6 +12,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "test": "vitest run",
+    "reference": "node reference.ts",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
