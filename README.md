@@ -9,9 +9,9 @@ are built into a docs site (for now published behind Cloudflare Access, not yet 
 > **Status: pre-release.** SHADE is under active development and not ready for production use yet; the docs describe
 > it as it is on `main`.
 
-- `content/`: every page. Getting started (setting up an instance, with Coolify or without), the guide (one page per
-  feature), the developer pages (architecture, collections, plugins, frameworks, reading the code), security, and the
-  project's roadmap and known issues.
+- `content/`: every page. Start (introduction, features, glossary), Run SHADE (with Coolify or without), the guide (one
+  page per feature), the developer pages (architecture, collections, plugins, frameworks), security, contributing
+  (reading the code, these docs), and the project's roadmap, known issues and changelog.
 - The site itself: [Docus](https://docus.dev) (Nuxt, Nuxt UI and Nuxt Content) at the root: `nuxt.config.ts`,
   `content.config.ts`, `app/`, and `markdown.ts` (what the site changes in a page before parsing, with its tests).
 
@@ -29,7 +29,7 @@ pnpm generate   # the static site in .output/public
 pnpm test       # markdown.test.ts
 ```
 
-How to write a page, and how the site is set up: `content/3.developers/4.docs-site.md`.
+How to write a page, and how the site is set up: `content/6.contributing/2.docs-site.md`.
 
 ## Docs and code together
 

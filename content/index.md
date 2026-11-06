@@ -19,7 +19,7 @@ These pages are written in the `shade-docs` repository, changed together with th
 #links
   :::u-button
   ---
-  to: /getting-started/introduction
+  to: /start/introduction
   size: xl
   trailing-icon: i-lucide-arrow-right
   ---
@@ -41,7 +41,7 @@ These pages are written in the `shade-docs` repository, changed together with th
   :::u-page-grid
     ::::u-page-card
     ---
-    to: /getting-started/introduction
+    to: /start/introduction
     icon: i-lucide-rocket
     title: Introduction
     description: "What SHADE is, how its parts fit together and the ideas behind it."
@@ -50,7 +50,7 @@ These pages are written in the `shade-docs` repository, changed together with th
 
     ::::u-page-card
     ---
-    to: /getting-started/deployment
+    to: /run/coolify
     icon: i-lucide-server
     title: Setting up an instance
     description: "Running a client instance on Coolify: services, domains, settings and the first admin."

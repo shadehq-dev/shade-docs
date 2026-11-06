@@ -11,7 +11,7 @@ the template that fits (**Docs problem** or **Docs request**). Bugs and feature 
 ## Pull requests: welcome
 
 A fix to a page, a clearer explanation or a missing example: send it as a pull request. Every page is Markdown in
-`content/`; `content/3.developers/4.docs-site.md` says how pages are written, and `pnpm test` checks them.
+`content/`; `content/6.contributing/2.docs-site.md` says how pages are written, and `pnpm test` checks them.
 
 Sign off every commit under the [Developer Certificate of Origin](https://developercertificate.org/) with
 `git commit -s`: it states that you wrote the change, or may submit it under the docs' licence (Apache-2.0). There is
