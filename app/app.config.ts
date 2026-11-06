@@ -16,7 +16,7 @@ export default defineAppConfig({
       favicon: '/favicon.svg'
     }
   },
-  // The top-level folders of content/ (Getting started, Guide, Developers, Project) as tabs under the header.
+  // The top-level folders of content/ (Start, Run SHADE, Guide, Developers, Security, Contributing, Project) as tabs under the header.
   navigation: {
     sub: 'header'
   },
