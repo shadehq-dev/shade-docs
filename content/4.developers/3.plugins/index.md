@@ -61,11 +61,11 @@ manifest parts any plugin fills, and a plugin brings everything of its own (its 
 The names are the official plugins' and those of every folder in the workspace's `plugins/`. `website` is an everyday
 word too (Open Graph's `og:type`, "the website" in a sentence), so it is flagged only as the plugin names itself: its
 namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugins/website`). Core's own tests use neutral
-names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/kernel/plugins/fixtures` (`package-probe`,
+names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/test/testing/fixtures/plugins` (`package-probe`,
 a plugin with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
 a tree, a menu and posts with item pages and an address source, for the content tests now that the built-in
 collections are forms only).
-`scripts/plugin-names.test.ts` tests the rule.
+`test/scripts/plugin-names.test.ts` tests the rule.
 
 ## Turning a plugin on and off
 

@@ -84,7 +84,7 @@ carries its `data-shade-style` key.
   Site URL's origin only (other frontends are refused), at most 16 KB each and 30 per visitor address per ten minutes.
   Framework packages leave it to the site: call it from the site's own client-side script.
 
-Tests: `packages/client/src/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`;
+Tests: `packages/client/test/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`;
 the canvas also through the website plugin's site tests (`e2e/site/canvas.spec.ts`).
 
 ## `@shadestack/astro`
@@ -157,7 +157,7 @@ the uploaded folder, so `wrangler pages deploy site/dist/client` takes everythin
 keeps static requests away from it.
 
 Code: `packages/astro/src/` (the integrations moved here from `site/src/integrations`; the static host's files in
-`static-host/`). Tests: `packages/astro/src/astro.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
+`static-host/`). Tests: `packages/astro/test/integration.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
 (the generated files, both `_redirects` formats, the proxy rules and the worker's forwarding, also as the generated
 module), and SHADE's site through `e2e/site-tests`.
 
@@ -186,7 +186,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own.
 
-Code: `packages/next/src/`. Tests: `packages/next/src/tree.test.tsx` (`react-dom/server`).
+Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`).
 
 
 ## `@shadestack/sveltekit`
@@ -224,7 +224,7 @@ with `result` from `resolvePage` in the `load` function. Import the theme's CSS 
 - `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); in the `load`
   function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own.
 
-Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/src/tree.test.ts` (`svelte/server`), in its own Vitest
+Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`), in its own Vitest
 project (`packages/sveltekit/vitest.config.ts`) because they need Svelte's compiler.
 
 ## `@shadestack/nuxt`
@@ -271,5 +271,5 @@ export default defineEventHandler(async (event) => {
 - `ShadeTree` and `shadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); resolve the page in
   the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`.
 
-Code: `packages/nuxt/src/`. Tests: `packages/nuxt/src/tree.test.ts` (`@vue/server-renderer`).
+Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`).
 
