@@ -55,9 +55,11 @@ for a site that fetched the data itself. Options: `tree` (the editor's unsaved o
 (`page.components`): give them to `resolvePage` as `components`, each with `treeId: component-<name>`,
 and their `localStyles` under those tree ids; on the canvas, `page.component` previews a component alone (`resolvePage`'s
 `component`). The site's compiled styles are at
-`/api/v1/content/website/styles.css`. On the edit route, the editor sends its unsaved styles as CSS (the canvas
-protocol's `styles`), which `connectCanvas` puts in the page's `<style data-shade-styles>`; in edit mode every element
-carries its `data-shade-style` key.
+`/api/v1/content/website/styles.css`. SHADE's own site writes them into its build as one file every page links to,
+named by their hash (`/styles/<hash>.css`, cached for good), and keeps them in the page only on the preview and edit
+routes. On the edit route, the editor sends its unsaved styles as CSS (the canvas protocol's `styles`), which
+`connectCanvas` puts in the page's `<style data-shade-styles>` (made when the page has none); in edit mode every
+element carries its `data-shade-style` key.
 
 - `createShadeClient`: the typed read client (`/api/v1/content`). Its pages, redirects, layout, preview and canvas
   come from the website plugin's read models; `pagesPlugin` names another plugin that gives a site its pages.
