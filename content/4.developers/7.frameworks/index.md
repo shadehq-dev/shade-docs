@@ -102,7 +102,8 @@ export default defineConfig({ integrations: [shade()] })
   installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
   `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
   build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
-  in every page (`contentSecurity`). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
+  in every page (`contentSecurity`: inline scripts and `<style>` blocks by hash, no `unsafe-inline`, so a page's
+  elements carry no `style` attribute). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
   their site parts in `astro dev`.
 - `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare-pages'` or
   `'netlify'`, or `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and `SITE_SERVER_URL`). Last in the
