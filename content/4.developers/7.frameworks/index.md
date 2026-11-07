@@ -2,10 +2,29 @@
 
 SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
 few packages in `packages/`, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They are
-workspace packages for now: they have SHADE's version and are ready to publish to npm under `@shadestack`
-(`pnpm release:packages`). The versions they support are their peer
-dependencies: Next.js 15–16 with React 19 (`@shadestack/next`), Nuxt 4 with Vue 3.5+ (`@shadestack/nuxt`), Svelte 5
-(`@shadestack/sveltekit`, which needs nothing of SvelteKit itself) and Astro 7.4+ (`@shadestack/astro`).
+workspace packages for now, ready to publish to npm under `@shadestack` (`pnpm release:packages`,
+[Releases](../../6.contributing/3.releases.md)).
+
+## Supported versions
+
+`@shadestack/astro` and `@shadestack/client` have SHADE's version. The Next.js, Nuxt and SvelteKit adapters have
+versions of their own: a new major of their framework comes as an adapter release, without a SHADE release. Each says
+in its peer dependencies which SHADE versions it supports (one range on `@shadestack/client`, `@shadestack/render` and
+`@shadestack/interactions`) and which framework versions, and what each release changed in its own changelog
+(`packages/<adapter>/CHANGELOG.md`). Install the adapter with SHADE's packages of a version its range holds.
+
+| Package | Its version | SHADE | Framework |
+| --- | --- | --- | --- |
+| `@shadestack/next` | its own (0.1.0) | `^0.1.0` | Next.js `^15.0.0 \|\| ^16.0.0`, React `^19.0.0` |
+| `@shadestack/nuxt` | its own (0.1.0) | `^0.1.0` | Nuxt and `@nuxt/kit` `^4.0.0`, Vue `^3.5.0` |
+| `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | Svelte `^5.0.0` (nothing of SvelteKit itself) |
+| `@shadestack/astro` | SHADE's | the same version | Astro `^7.4.0` |
+
+Every night the adapters' tests and the render bundles' browser tests run against the framework version SHADE is
+tested with and against the newest version of the next major, a release or a pre-release, once there is one
+([Releases](../../6.contributing/3.releases.md#the-framework-matrix)); a major joins an adapter's range in an adapter
+release once they pass. Today the tested versions are Next.js 16.4, Nuxt 4.6 and Svelte 5.57; Next.js 17, Nuxt 5 and
+Svelte 6 have no version to test yet (7 November 2026). Next.js 15 stays in the range without being tested each night.
 
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
 own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
