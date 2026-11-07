@@ -205,8 +205,10 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   export const GET = serverIslandRoute()
   ```
 
-  with `SHADE_ISLAND_SECRET` set at build time and on the server. A fully static export (`output: 'export'`) has no
-  server for the route: its islands stay empty.
+  with `SHADE_ISLAND_SECRET` set at build time and on the server. A site with a `basePath` in `next.config` passes
+  it to `ShadeTree` (`basePath="/docs"`), so the islands are asked for at `/docs/shade-island`; Next has no public
+  way for a package to read it. A fully static export (`output: 'export'`) has no server for the route: its islands
+  stay empty.
 
 Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`).
 
@@ -260,6 +262,8 @@ with `result` from `resolvePage` in the `load` function. Import the theme's CSS 
   export const GET = serverIslandRoute(env)
   ```
 
+  `ShadeTree` asks for it under the app's base path (`paths.base`, from `$app/paths`).
+
   with `SHADE_ISLAND_SECRET` set at build time and on the server.
 
 Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`), in its own Vitest
@@ -312,7 +316,8 @@ export default defineEventHandler(async (event) => {
   page's.
 - A prerendered page's server islands ([deferred](4.render.md#deferred-server-islands)): in the server route, resolve
   with `serverIslands: 'defer'` and return `result: await deferServerIslands(result)`. The module adds the island
-  route itself (`GET /shade-island`); set `SHADE_ISLAND_SECRET` at build time and on the server.
+  route itself (`GET /shade-island`, under `app.baseURL`) and tells `ShadeTree` the base path; set
+  `SHADE_ISLAND_SECRET` at build time and on the server.
 
 Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`).
 
