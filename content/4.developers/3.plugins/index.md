@@ -16,6 +16,8 @@ To build a client's own plugin from the first command to a server package, follo
   content services and form submissions.
 - [Background work and services](6.background-and-services.md): hooks, schedules, events, jobs, kv, webhooks, live
   updates, files, notifications, processes, health, retention, consent, personal data and client services.
+- [The website plugin's SDK](8.website-sdk.md): for a plugin that gives the website editor starter components, and how
+  its data stays reachable without the website plugin.
 
 A plugin adds a self-contained feature to SHADE — tables, API routes, admin pages, permissions,
 collections, MCP tools, lifecycle hooks and schedules — without touching core. Each plugin lives in its own repository and
@@ -63,7 +65,7 @@ word too (Open Graph's `og:type`, "the website" in a sentence), so it is flagged
 namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugins/website`). Core's own tests use neutral
 names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/test/testing/fixtures/plugins` (`package-probe`,
 a plugin with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
-a tree, a menu and posts with item pages and an address source, for the content tests now that the built-in
+content in a json field, a menu and posts with item pages and an address source, for the content tests now that the built-in
 collections are forms only).
 `test/scripts/plugin-names.test.ts` tests the rule.
 

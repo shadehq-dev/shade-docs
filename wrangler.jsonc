@@ -1,4 +1,4 @@
-// Cloudflare Workers Builds (content/3.developers/4.docs-site.md): after `pnpm generate`, `npx wrangler deploy`
+// Cloudflare Workers Builds (content/6.contributing/2.docs-site.md): after `pnpm generate`, `npx wrangler deploy`
 // publishes the static site as the Worker's assets. No Worker code: every request is a file, or the 404 page.
 {
   "name": "shade-docs",
