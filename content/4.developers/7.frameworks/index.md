@@ -17,7 +17,9 @@ What a site needs from SHADE:
 - the content: `client.site()`, `client.page(slug, locale)`, `client.collection(slug)` and the rest of
   [the API](../6.api.md);
 - the theme: `themeToCss(site.theme)` (or the website plugin's `GET /api/v1/content/website/theme.css`), so the
-  theme's CSS variables exist;
+  theme's CSS variables exist. Write it after the site's styles (the website plugin's `styles.css`): those are the
+  last publish's, with their own copy of the theme's variables, so a theme saved since then only shows when the
+  theme's CSS comes last;
 - its address listed under *Settings → Other frontends* when its visitors use forms, page views or accounts.
 
 ## `@shadestack/client`
@@ -188,7 +190,8 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 - `shadeFromEnv()` (`SHADE_API_URL`, `SHADE_API_TOKEN`) and `findPage(client, segments)` (null for a page that does not
   exist, and for a malformed segment such as a lone `%`: answer 404, never 500). All three framework packages take
   them from `@shadestack/client` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route parameters.
-- Put `themeToCss(site.theme)` in a `<style>` of the root layout, and link `@shadestack/render/render.css` once.
+- Put `themeToCss(site.theme)` in a `<style>` of the root layout, after the site's styles, and link
+  `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own. With `interactions`,
   `ShadeTree` starts the page's interactions in the browser once it is mounted, and again with the next page's.
