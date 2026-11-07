@@ -17,11 +17,12 @@ in its peer dependencies which SHADE versions it supports (one range on `@shades
 | --- | --- | --- | --- |
 | `@shadestack/next` | its own (0.1.0) | `^0.1.0` | Next.js `^15.0.0 \|\| ^16.0.0`, React `^19.0.0` |
 | `@shadestack/nuxt` | its own (0.1.0) | `^0.1.0` | Nuxt and `@nuxt/kit` `^4.0.0`, Vue `^3.5.0` |
-| `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | Svelte `^5.0.0` (nothing of SvelteKit itself) |
+| `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | SvelteKit `^2.0.0`, Svelte `^5.0.0` |
 | `@shadestack/astro` | SHADE's | the same version | Astro `^7.4.0` |
 
 Every night the adapters' tests and the render bundles' browser tests run against the framework version SHADE is
-tested with and against the newest version of the next major, a release or a pre-release, once there is one
+tested with, against the newest release of every older major an adapter's range still promises (Next.js 15), and
+against the newest version of the next major, a release or a pre-release, once there is one
 ([Releases](../../6.contributing/3.releases.md#the-framework-matrix)); a major joins an adapter's range in an adapter
 release once they pass. Today the tested versions are Next.js 16.4, Nuxt 4.6 and Svelte 5.57; Next.js 17, Nuxt 5 and
 Svelte 6 have no version to test yet (7 November 2026). Next.js 15 stays in the range without being tested each night.
