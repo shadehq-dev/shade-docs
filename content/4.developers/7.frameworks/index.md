@@ -34,22 +34,26 @@ own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tr
 
 What a site needs from SHADE:
 - a read token (*API tokens*), and the API's address;
-- the content: `client.site()`, `client.page(slug, locale)`, `client.collection(slug)` and the rest of
-  [the API](../6.api.md);
-- the theme: `themeToCss(site.theme)` (or the website plugin's `GET /api/v1/content/website/theme.css`), so the
-  theme's CSS variables exist. Write it after the site's styles (the website plugin's `styles.css`): those are the
+- the content: `client.site()`, `client.collection(slug)` and the rest of [the API](../6.api.md), and with the
+  website plugin `client.page(slug, locale)` (the site client, `createSiteClient`);
+- with the website plugin, its theme: `themeToCss(site.theme)` (or the plugin's
+  `GET /api/v1/content/website/theme.css`), so the theme's CSS variables exist. The theme is the website plugin's: an
+  instance without it gives no `theme`, and the site styles itself. Write it after the site's styles (the website plugin's `styles.css`): those are the
   last publish's, with their own copy of the theme's variables, so a theme saved since then only shows when the
   theme's CSS comes last;
 - its address listed under *Settings → Other frontends* when its visitors use forms, page views or accounts.
 
 ## `@shadestack/client`
 
-Framework-free; the framework packages build on it.
+Framework-free; the framework packages build on it. Its root entry is core's read client and needs none of the website
+editor's packages; a site whose pages the website plugin keeps installs `@shadestack/render`, `@shadestack/tree` and
+`@shadestack/interactions` too (the client's optional peer dependencies) for `@shadestack/client/render` and
+`@shadestack/client/canvas`.
 
 ```ts
-import { createShadeClient, themeToCss } from '@shadestack/client'
+import { createSiteClient, themeToCss } from '@shadestack/client/render'
 
-const shade = createShadeClient({ baseUrl: 'https://admin.example.com', token: process.env.SHADE_API_TOKEN! })
+const shade = createSiteClient({ baseUrl: 'https://admin.example.com', token: process.env.SHADE_API_TOKEN! })
 const [site, page] = await Promise.all([shade.site(), shade.page('about')])
 ```
 
@@ -61,7 +65,7 @@ Render the tree with `resolvePage` (`@shadestack/render`) and the package's
 site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), and the items of the data sources its
 Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
 page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
-item as `sourceItemValue` makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
+item as `sourceItemValue` (`@shadestack/render`) makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
 page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and in Astro `ShadeTree` with `userApi`;
 in Next, Nuxt and SvelteKit `deferServerIslands` and the island route: [deferred server islands](4.render.md#deferred-server-islands)), so
 they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
@@ -84,10 +88,15 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 `connectCanvas` puts in a constructed style sheet (`document.adoptedStyleSheets`) in place of the page's
 `<style data-shade-styles>`, which it removes; in edit mode every element carries its `data-shade-style` key.
 
-- `createShadeClient`: the typed read client (`/api/v1/content`). Its pages, redirects, layout, preview and canvas
-  come from the website plugin's read models; `pagesPlugin` names another plugin that gives a site its pages.
-- `themeToCss`, `fontFacesCss`, `findPage`, `shadeFromEnv`, `slugOfSegments`, `hasMainHeading(tree)` (whether a page
-  has its own `h1` anywhere it shows nodes; without one, give it its title as a visually hidden `h1`), and the content types. `resolveLink`
+- `createShadeClient` (the root entry): core's typed read client (`/api/v1/content`): the site data, media, data
+  sources, collections, and any plugin's read model by its path (`read<T>(path, query)`). It knows no plugin.
+- `createSiteClient` (`@shadestack/client/render`): core's client with the site's pages, redirects, layout, preview and
+  canvas from the website plugin's read models, and the site data with its theme (`SiteData`); `pagesPlugin` names
+  another plugin that gives a site its pages. The pages' shapes (`PublishedPage`, `PublishedPart`, `PublishedLayout`,
+  `PublishedTheme`) are `@shadestack/render`'s.
+- In `@shadestack/client/render` too: `themeToCss`, `fontFacesCss` (`@shadestack/styles`' own), `findPage`,
+  `shadeFromEnv` (a site client), `slugOfSegments`, `hasMainHeading(tree)` (whether a page has its own `h1` anywhere
+  it shows nodes; without one, give it its title as a visually hidden `h1`). The root entry has the content types. `resolveLink`
   and `resolveImage` (a link or image field's value against a page's `links` and `media`) are in
   `@shadestack/core/schema`.
 - `@shadestack/client/canvas`: `connectCanvas`, the site side of [the website editor's canvas](4.render.md#the-website-editors-canvas).
@@ -209,8 +218,9 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 
 - `shadeFromEnv()` (`SHADE_API_URL`, `SHADE_API_TOKEN`) and `findPage(client, segments)` (null for a page that does not
   exist, and for a malformed segment such as a lone `%`: answer 404, never 500). All three framework packages take
-  them from `@shadestack/client` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route parameters.
-- Put `themeToCss(site.theme)` in a `<style>` of the root layout, after the site's styles, and link
+  them from `@shadestack/client/render` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route
+  parameters.
+- With the website plugin, put `themeToCss(site.theme)` in a `<style>` of the root layout, after the site's styles, and link
   `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own. With `interactions`,
@@ -261,7 +271,8 @@ export async function load({ params }) {
 <main><ShadeTree result={data.result} interactions={data.page.interactions} /></main>
 ```
 
-with `result` from `resolvePage` in the `load` function. Import the theme's CSS (`themeToCss(site.theme)`) and
+with `result` from `resolvePage` in the `load` function. Import the theme's CSS (`themeToCss(site.theme)`, with the
+website plugin) and
 `@shadestack/render/render.css` in the root layout.
 - `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
   not exist.
