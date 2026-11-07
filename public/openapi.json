@@ -11,7 +11,7 @@
       "description": "Read published content. Needs a read token: `Authorization: Bearer <token>`."
     },
     {
-      "name": "Visitor",
+      "name": "User",
       "description": "Called by visitors' browsers on the site; CORS allows the site's origin."
     },
     {
