@@ -40,7 +40,8 @@ site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), an
 Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
 page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
 item as `sourceItemValue` makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
-page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and `ShadeTree` with `userApi`), so
+page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and in Astro `ShadeTree` with `userApi`;
+in Next, Nuxt and SvelteKit `deferServerIslands` and the island route: [deferred server islands](4.render.md#deferred-server-islands)), so
 they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
 `{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`).
 
@@ -191,6 +192,18 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own. With `interactions`,
   `ShadeTree` starts the page's interactions in the browser once it is mounted, and again with the next page's.
+- A statically built page's server islands ([deferred](4.render.md#deferred-server-islands)): resolve with
+  `serverIslands: 'defer'`, render `await deferServerIslands(result)`, and add the island route:
+
+  ```ts
+  // app/shade-island/route.ts
+  import { serverIslandRoute } from '@shadestack/next'
+
+  export const GET = serverIslandRoute()
+  ```
+
+  with `SHADE_ISLAND_SECRET` set at build time and on the server. A fully static export (`output: 'export'`) has no
+  server for the route: its islands stay empty.
 
 Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`).
 
@@ -231,6 +244,20 @@ with `result` from `resolvePage` in the `load` function. Import the theme's CSS 
   function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own. With `interactions`, `ShadeTree`
   starts the page's interactions in the browser once it is mounted, and again with the next page's: SvelteKit keeps
   the page's component between pages of the same route.
+- A prerendered page's server islands ([deferred](4.render.md#deferred-server-islands)): in its `load`, resolve with
+  `serverIslands: 'defer'` and return `await deferServerIslands(result, env)` (`import * as env from
+  '$env/static/private'`, since a prerendered `load` can't read the dynamic environment), and add the island route:
+
+  ```ts
+  // src/routes/shade-island/+server.ts
+  import { env } from '$env/dynamic/private'
+  import { serverIslandRoute } from '@shadestack/sveltekit'
+
+  export const prerender = false
+  export const GET = serverIslandRoute(env)
+  ```
+
+  with `SHADE_ISLAND_SECRET` set at build time and on the server.
 
 Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`), in its own Vitest
 project (`packages/sveltekit/vitest.config.ts`) because they need Svelte's compiler.
@@ -280,6 +307,9 @@ export default defineEventHandler(async (event) => {
   the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`. With
   `:interactions`, it starts the page's interactions in the browser once it is mounted, and again with the next
   page's.
+- A prerendered page's server islands ([deferred](4.render.md#deferred-server-islands)): in the server route, resolve
+  with `serverIslands: 'defer'` and return `result: await deferServerIslands(result)`. The module adds the island
+  route itself (`GET /shade-island`); set `SHADE_ISLAND_SECRET` at build time and on the server.
 
 Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`).
 
