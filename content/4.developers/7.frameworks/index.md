@@ -58,8 +58,8 @@ and their `localStyles` under those tree ids; on the canvas, `page.component` pr
 `/api/v1/content/website/styles.css`. SHADE's own site writes them into its build as one file every page links to,
 named by their hash (`/styles/<hash>.css`, cached for good), and keeps them in the page only on the preview and edit
 routes. On the edit route, the editor sends its unsaved styles as CSS (the canvas protocol's `styles`), which
-`connectCanvas` puts in the page's `<style data-shade-styles>` (made when the page has none); in edit mode every
-element carries its `data-shade-style` key.
+`connectCanvas` puts in a constructed style sheet (`document.adoptedStyleSheets`) in place of the page's
+`<style data-shade-styles>`, which it removes; in edit mode every element carries its `data-shade-style` key.
 
 - `createShadeClient`: the typed read client (`/api/v1/content`). Its pages, redirects, layout, preview and canvas
   come from the website plugin's read models; `pagesPlugin` names another plugin that gives a site its pages.
@@ -104,8 +104,9 @@ export default defineConfig({ integrations: [shade()] })
   installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
   `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
   build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
-  in every page (`contentSecurity`: inline scripts and `<style>` blocks by hash, no `unsafe-inline`, so a page's
-  elements carry no `style` attribute). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
+  in every page (`contentSecurity`: inline scripts and `<style>` blocks by hash, no `unsafe-inline`; a page's `style`
+  attributes, such as an `Image`'s focal point, by the hashes of their values with `unsafe-hashes`, only on a page that
+  has some). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
   their site parts in `astro dev`.
 - `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare-pages'` or
   `'netlify'`, or `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and `SITE_SERVER_URL`). Last in the
@@ -129,7 +130,8 @@ export default defineConfig({ integrations: [shade()] })
 - `@shadestack/astro/site`: the consent banner (restyled by the site's `--consent-*` variables), `Image` and
   `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
   `.footer`), rendered with `ShadeTree` like the page.
-- `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware.
+- `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware: the site's policy (styles
+  by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin.
 - `@shadestack/astro/tree`: `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)),
   and `applyCacheHeaders(Astro, result)`: call it in the page's frontmatter, where `resolvePage` runs, so a page that
   is the visitor's own is sent with `Cache-Control: private, no-store`. Only the page's frontmatter is sure to run
