@@ -8,7 +8,7 @@ description: What SHADE can do, how it is built and how to run it.
 SHADE
 
 #description
-Self-Hostable Adaptive Data Engine. It runs underneath client systems: accounts, permissions, the admin, the API,
+Self-Hosted Adaptive Data Engine. It runs underneath client systems: accounts, permissions, the admin, the API,
 the audit log and security are built in; each project adds a plugin and a frontend. Website editing is one optional
 plugin: pages are edited in the admin and rendered by a fully static Astro site. Each client gets their own instance and
 owns it outright: no licence keys, no external services, and any competent developer can take it over.
