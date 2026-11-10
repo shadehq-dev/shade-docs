@@ -27,6 +27,10 @@ email, payments, webhooks, users, personal data, audit log, errors and settings.
 content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
 shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
 
+A screen that doesn't exist or that you may not open says so inside the admin, with the sidebar and **Back to the
+dashboard**. An empty list says why and what to do next (add the first one, show what a filter hides); a search or
+filter that finds nothing says what was searched, with **Clear the search** or **Clear the filters**.
+
 ## About SHADE
 
 **About SHADE** in the user menu (`/about`) shows, to everyone signed in:
