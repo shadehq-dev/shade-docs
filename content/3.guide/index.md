@@ -31,6 +31,10 @@ A screen that doesn't exist or that you may not open says so inside the admin, w
 dashboard**. An empty list says why and what to do next (add the first one, show what a filter hides); a search or
 filter that finds nothing says what was searched, with **Clear the search** or **Clear the filters**.
 
+Dates are in the admin's language and the site's time zone (**Settings**), whatever the browser's. Lists say how long
+ago something happened ("3 hours ago"); hover over it for the exact date and time. Details, logs and scheduled times
+show the exact moment. A date without a time (a date field) is the same day everywhere.
+
 ## About SHADE
 
 **About SHADE** in the user menu (`/about`) shows, to everyone signed in:
