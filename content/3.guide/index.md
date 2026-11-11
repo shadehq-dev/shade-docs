@@ -143,6 +143,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Appointments](6.plugins/2.appointments.md) | Visitors book a time | Plugin |
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Plugin |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
+| [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Plugin |
 | [Services](6.plugins/7.services.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
 ## AI

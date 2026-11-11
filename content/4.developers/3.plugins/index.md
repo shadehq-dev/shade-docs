@@ -24,7 +24,7 @@ collections, MCP tools, lifecycle hooks and schedules — without touching core.
 reaches an instance as a signed package; the [SHADE workspace](1.sdk-and-tooling.md#the-shade-workspace) joins the repositories for work.
 The official plugins are website (`shadehq-dev/shade-plugin-website`, in the workspace at `plugins/website`),
 appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collections) and analytics
-(`plugins/analytics`, with a head part on the site). The website plugin's repository is public from the first stable
+(`plugins/analytics`, with a head part on the site) and error forwarding (`plugins/error-forwarding`, the `errorForwarding` part). The website plugin's repository is public from the first stable
 release; the other three stay private and reach an instance as signed packages. Core
 never names a plugin: see [Core never knows a plugin](#core-never-knows-a-plugin).
 
