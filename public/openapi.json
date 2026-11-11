@@ -173,6 +173,77 @@
         }
       }
     },
+    "/api/v1/content/search": {
+      "get": {
+        "summary": "Full-text search over published entries of collections with a public API, with highlights",
+        "tags": [
+          "Content"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 10
+            }
+          },
+          {
+            "name": "collections",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        ],
+        "security": [
+          {
+            "readToken": []
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Done; JSON unless said otherwise"
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      }
+    },
     "/api/v1/content/collections/{slug}": {
       "get": {
         "summary": "Published entries of a collection with a public API",
