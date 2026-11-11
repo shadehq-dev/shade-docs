@@ -471,6 +471,41 @@
         }
       }
     },
+    "/api/v1/user/email/events/{token}": {
+      "post": {
+        "summary": "Brevo's webhook for bounces and complaints; a hint SHADE confirms with Brevo",
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "security": [],
+        "responses": {
+          "2XX": {
+            "description": "Done; JSON unless said otherwise"
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      }
+    },
     "/api/v1/user/errors": {
       "post": {
         "summary": "Reports a browser error from the site (no body, cookie or address is kept)",
