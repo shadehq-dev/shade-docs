@@ -20,8 +20,13 @@ The pages are written from the code and updated together with it.
 The dashboard is a set of modules: core's greeting with quick actions, and the plugins' (the website's pages waiting to
 be published and its builds, the shop's orders). Each module is small (a third of a wide screen), medium (half) or wide
 (the whole width); on a phone each takes the whole width. Until someone arranges it, it shows every module the plugins
-put on it by default. Each team member can arrange their own (Customize), and an admin can set the layout everyone
-starts from; a module you may not see, or of a plugin that is off, is left out.
+put on it by default. A module you may not see, or of a plugin that is off, is left out (and kept, for when it is back).
+
+**Customize** (top right) arranges it: **Add a module** lists what you can add, each with what it shows; each module in
+the list has its size (among those it allows), **Move up** and **Move down** (or drag it), its settings when it has any,
+and **Remove**. The dashboard below shows the result as you go. **Save** keeps it as yours; an admin can **Save as default
+for everyone**, the layout everyone without their own starts from; **Reset to the default** drops your own. Leaving with
+changes unsaved asks first.
 
 ## The sidebar
 
