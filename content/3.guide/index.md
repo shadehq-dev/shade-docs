@@ -19,13 +19,18 @@ The pages are written from the code and updated together with it.
 
 ![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
 
-The admin's sidebar starts with the dashboard, media, form submissions, reviews and releases. Then come the content
-groups: **Content**, and **Website** with the website plugin's pages, menu, footer and posts. Plugins' own screens are
-under **Extensions**, and the website's look and builds under **Site** (redirects, theme, site styles, components,
-header and footer, builds). The **Admin** group at the bottom holds team, roles, API tokens, plugins, client services,
-email, payments, webhooks, users, personal data, audit log, errors and settings. Groups open and close; the browser remembers which are open. Until someone changes that, the
-content groups are open and **Admin** is closed, so everything fits a laptop screen. The group of the screen being
-shown opens by itself. **Search** (Ctrl+K) finds every screen, also those in closed groups.
+The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with form submissions and
+reviews (with a count of what waits); the **Content**, its groups (**Content**, and **Website** with the website plugin's
+pages, menu, footer and posts), releases and media; then each plugin's screens under its own name (the website's look
+and builds under **Site**). Groups open and close; the browser remembers which are open, and the group of the screen
+being shown opens by itself. Reviews has two tabs, **Reviews** and **AI changes**: one queue.
+
+**Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
+work** at its top, in five groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
+retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email, payments,
+webhooks, client services), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
+and **Records** (personal data, audit log, errors). Only what you may open is listed; with nothing to open, there is no
+Settings link. **Search** (Ctrl+K) finds every screen of both places by name.
 
 A screen that doesn't exist or that you may not open says so inside the admin, with the sidebar and **Back to the
 dashboard**. An empty list says why and what to do next (add the first one, show what a filter hides); a search or
