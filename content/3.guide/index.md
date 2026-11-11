@@ -123,6 +123,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Errors and security alerts](4.users-and-security/10.errors.md) | The error log, errors from sites, alert emails to admins | Core |
 | [Request protection](4.users-and-security/6.protection.md) | Rate limits, idempotency, webhook signatures | Core |
 | [Personal data](4.users-and-security/7.privacy.md) | One person's data: look up, export, delete | Core |
+| [Exporting an instance](4.users-and-security/11.exporting.md) | The whole instance as one readable file, to take it elsewhere | Core |
 | [Data retention](4.users-and-security/8.retention.md) | Personal data deleted after a period per kind | Core |
 | [Consent banner](4.users-and-security/9.consent.md) | Asks visitors before plugins load what needs consent | Core |
 
