@@ -30,7 +30,11 @@ work** at its top, in five groups: **Site** (General: the site's settings, langu
 retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email, payments,
 webhooks, client services), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
 and **Records** (personal data, audit log, errors). Only what you may open is listed; with nothing to open, there is no
-Settings link. **Search** (Ctrl+K) finds every screen of both places by name.
+Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
+(Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
+
+On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
+or settings), with Settings and your account at its foot.
 
 A screen that doesn't exist or that you may not open says so inside the admin, with the sidebar and **Back to the
 dashboard**. An empty list says why and what to do next (add the first one, show what a filter hides); a search or
