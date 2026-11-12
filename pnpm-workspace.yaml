@@ -7,13 +7,14 @@ overrides:
   glob@>=9.0.0 <14.0.2: 14.0.3
   '@nuxt/content>minimatch@>=7.0.0 <11.0.1': 11.0.3
   '@typescript-eslint/typescript-estree>minimatch@>=7.0.0 <11.0.1': 11.0.3
-onlyBuiltDependencies:
-  - esbuild
-  - '@parcel/watcher'
-  - '@tailwindcss/oxide'
-  - vue-demi
-
-ignoredBuiltDependencies:
-  - better-sqlite3
-  - unrs-resolver
-  - sharp
+# Which dependencies may run their install scripts (pnpm 11 and later; pnpm 12 stops on any it is not told about).
+# workerd's binary comes as an optional dependency of its own: its script was never run.
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  vue-demi: true
+  better-sqlite3: false
+  unrs-resolver: false
+  sharp: false
+  workerd: false
