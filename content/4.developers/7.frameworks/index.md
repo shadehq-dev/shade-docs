@@ -229,7 +229,8 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 - With the website plugin, put `themeToCss(site.theme)` in a `<style>` of the root layout, after the site's styles, and link
   `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
-  their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own. With `interactions`,
+  their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own (`ShadeTree` warns once
+  on the server when it renders such a result that `shadeNoStore` never saw). With `interactions`,
   `ShadeTree` starts the page's interactions in the browser once it is mounted, and again with the next page's.
 - A statically built page's server islands ([deferred](4.render.md#deferred-server-islands)): resolve with
   `serverIslands: 'defer'`, render `await deferServerIslands(result)`, and add the island route:
@@ -283,7 +284,9 @@ website plugin) and
 - `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
   not exist.
 - `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); in the `load`
-  function, `setHeaders(cacheHeaders(result))` for a page that is the visitor's own. With `interactions`, `ShadeTree`
+  function, `shadeNoStore(result, setHeaders)` for a page that is the visitor's own, which sends the page and its
+  `__data.json` with `Cache-Control: private, no-store` (`ShadeTree` warns once on the server when it renders such a
+  result that `shadeNoStore` never saw). With `interactions`, `ShadeTree`
   starts the page's interactions in the browser once it is mounted, and again with the next page's: SvelteKit keeps
   the page's component between pages of the same route.
 - A prerendered page's server islands ([deferred](4.render.md#deferred-server-islands)): in its `load`, resolve with
@@ -319,7 +322,9 @@ export default defineNuxtConfig({ modules: ['@shadestack/nuxt/module'] })
 <!-- pages/[...slug].vue -->
 <script setup lang="ts">
 const route = useRoute()
-const { data } = await useAsyncData(`page:${route.path}`, () => $fetch('/api/shade-page', { query: { path: route.path } }))
+// `useRequestFetch` passes the visitor's cookie on when Nuxt renders on the server, so a server island sees them.
+const requestFetch = useRequestFetch()
+const { data } = await useAsyncData(`page:${route.path}`, () => requestFetch('/api/shade-page', { query: { path: route.path } }))
 </script>
 
 <template>
@@ -331,14 +336,16 @@ with a server route that reads SHADE (the token stays on the server):
 
 ```ts
 // server/api/shade-page.get.ts
-import { findPage, resolvePage, shadeFromEnv } from '@shadestack/nuxt'
+import { findPage, resolvePage, shadeFromEnv, shadeNoStore } from '@shadestack/nuxt'
 
 export default defineEventHandler(async (event) => {
   const shade = shadeFromEnv()
   const path = String(getQuery(event).path ?? '')
   const [site, page] = await Promise.all([shade.site(), findPage(shade, path.split('/').filter(Boolean))])
   if (!page) throw createError({ statusCode: 404 })
-  return { site, page, result: resolvePage(input) } // the page's tree, components, data and language, as above
+  const result = resolvePage(input) // the page's tree, components, data and language, as above
+  // A page that is the visitor's own: its JSON with `Cache-Control: private, no-store`, kept out of shared caches.
+  return { site, page, result: shadeNoStore(event, result) }
 })
 ```
 
@@ -348,7 +355,9 @@ export default defineEventHandler(async (event) => {
   `shade-` tag, so `<shade-tree>` and a site's own `Shade…` components stay components) are custom elements, and lets
   Nuxt compile SHADE's packages.
 - `ShadeTree` and `shadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); resolve the page in
-  the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`. With
+  the server route. `ShadeTree` sends a page that is the visitor's own with `Cache-Control: private, no-store`, and
+  `shadeNoStore(event, result)` sends the server route's JSON so, which the browser fetches on a client-side
+  navigation; fetch it with `useRequestFetch()`, so the visitor's cookie reaches the route during server rendering. With
   `:interactions`, it starts the page's interactions in the browser once it is mounted, and again with the next
   page's.
 - A prerendered page's server islands ([deferred](4.render.md#deferred-server-islands)): in the server route, resolve
