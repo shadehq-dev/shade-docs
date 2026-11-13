@@ -69,13 +69,16 @@ item as `sourceItemValue` (`@shadestack/render`) makes it (its fields, `id` and 
 page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and in Astro `ShadeTree` with `userApi`;
 in Next, Nuxt and SvelteKit `deferServerIslands` and the island route: [deferred server islands](4.render.md#deferred-server-islands)), so
 they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
-`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`).
+`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`: it sends SHADE only the visitor's `shade_user.*`
+cookies, never the site's others, and renders the island as signed out when SHADE doesn't answer within 3 seconds).
 
 All of that is `@shadestack/client/render`'s, on the server, the same for every framework:
 `renderPublishedPage(page, { client })` fetches the site and the data sources' items and resolves the page
 (`{ site, result }`); `renderPublishedPart(part, layout, { client })` a header or footer under its own tree id
 (`defaultLayout(client, locale)` for a site's own pages); `renderInputFor(page, { site, sources })` is the input alone,
-for a site that fetched the data itself. Options: `tree` (the editor's unsaved one), `edit`, `deferIslands`. Beside them
+for a site that fetched the data itself. Options: `tree` (the editor's unsaved one), `edit`, `deferIslands` and
+`strict` (on by default: a data source that could not be read fails the render; off, it renders empty with an issue
+`data`; a source that is gone, 404, renders empty either way). Beside them
 `mergeInteractions` (a page's and its header and footer's, each once), `nodesWithInteractions`, `pageLanguages`,
 `pageComponents`, `mediaFile` and `visitorProjection`. SHADE's own site renders with it (`site/src/lib/page.ts`,
 `src/pages/[...slug].astro`). The library components a page uses come with it
