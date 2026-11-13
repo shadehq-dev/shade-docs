@@ -136,9 +136,12 @@ export default defineConfig({ integrations: [shade()] })
   installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
   `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
   build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
-  in every page (`contentSecurity`: inline scripts and `<style>` blocks by hash, no `unsafe-inline`; a page's `style`
-  attributes, such as an `Image`'s focal point, by the hashes of their values with `unsafe-hashes`, only on a page that
-  has some). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
+  in every page (`contentSecurity`: by hash, no `unsafe-inline`, only what the page wrote itself, never what its
+  content holds: the inline scripts and `<style>` blocks in the `<head>`, Astro's own server island scripts in the
+  body, held to the exact shape Astro writes, and an `Image`'s focal point with `unsafe-hashes`, only on a page that
+  has one; the scripts Astro bundles from components are written as files, never into the page. A script, `<style>`
+  or `style` attribute anywhere else in the body is blocked, so a frontend's own inline code goes in the `<head>` or
+  in a file). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
   their site parts in `astro dev`.
 - `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare-pages'` or
   `'netlify'`, or `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and `SITE_SERVER_URL`). Last in the
@@ -156,14 +159,17 @@ export default defineConfig({ integrations: [shade()] })
   worker or files Caddy would serve. See [Hosting the site on Cloudflare Pages or
   Netlify](../../2.run/3.static-hosts.md).
 - `@shadestack/astro/redirects`: the redirects in each format, one filter for all (not a page's path, not the home
-  page, nothing the server could misread): `caddyRedirects` (the site's `redirects.caddy` page), `cloudflareRedirects`
-  and `netlifyRedirects`.
+  page, not the paths the site's server answers itself: `/api/`, `/_server-islands/`, `/_astro/` and `/preview`,
+  nothing the server could misread): `caddyRedirects` (the site's `redirects.caddy` page), `cloudflareRedirects` and
+  `netlifyRedirects`. An old path with `*` is a pattern to each server, so it gets no rule (its meta-refresh page still
+  works).
 - `@shadestack/astro`: everything of `@shadestack/client`.
 - `@shadestack/astro/site`: the consent banner (restyled by the site's `--consent-*` variables), `Image` and
   `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
   `.footer`), rendered with `ShadeTree` like the page.
 - `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware: the site's policy (styles
-  by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin.
+  by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin. Give it to the route with and without a
+  trailing slash (`/preview/` renders the same page).
 - `@shadestack/astro/tree`: `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)),
   and `applyCacheHeaders(Astro, result)`: call it in the page's frontmatter, where `resolvePage` runs, so a page that
   is the visitor's own is sent with `Cache-Control: private, no-store`. Only the page's frontmatter is sure to run
