@@ -406,14 +406,8 @@ website plugin) and
   (`@shadestack/sveltekit/preview`, server only) in `src/hooks.server.ts` sends the route and its `__data.json` with
   the preview's headers, and the page with its policy. SvelteKit marks its own start script only when the site sets
   `kit.csp`, so the preview needs it: the handle takes SvelteKit's nonce (or hash) from SvelteKit's policy and the
-  `<head>`'s hashes, and refuses to answer the preview without SvelteKit's (an error, not a page whose script never
-  runs). `kit.csp` applies to every page of the site: with it, a script in `<svelte:head>` needs a hash or goes in
-  `app.html` with `nonce="%sveltekit.nonce%"`.
-
-  ```js
-  // svelte.config.js
-  export default { kit: { csp: { mode: 'auto', directives: { 'script-src': ['self'] } } } }
-  ```
+  `<head>`'s hashes, and refuses to answer the preview without SvelteKit's (an error naming `kit.csp`, not a page whose
+  script never runs). How to set it: [SvelteKit's content security policy](#sveltekit-content-security-policy).
 
   ```ts
   // src/hooks.server.ts
@@ -448,6 +442,50 @@ website plugin) and
 Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`) and
 `preview.test.ts` (the handle), in its own Vitest project (`packages/sveltekit/vitest.config.ts`) because they need
 Svelte's compiler; in a browser `e2e/tests/render-preview.spec.ts`.
+
+### SvelteKit content security policy
+
+The preview needs `kit.csp` (Dimitri, 13 November 2026): SvelteKit puts a nonce or hash on the scripts it writes only
+when the site sets it, and the preview's policy allows no other inline script. `kit.csp` holds for every page of the
+site, not only the preview.
+
+```js
+// svelte.config.js
+export default {
+  kit: {
+    csp: { mode: 'auto', directives: { 'script-src': ['self'] } }
+  }
+}
+```
+
+With `mode: 'auto'`, pages rendered per request get a nonce and prerendered pages a hash. Then a script of the site's
+own in `<svelte:head>` (a colour-mode script, say) is blocked unless it is allowed one of two ways:
+
+- **By its hash**, in `script-src`. The hash is of the script's text exactly as it is written, so change it whenever
+  the script changes:
+
+  ```js
+  // svelte.config.js
+  csp: { mode: 'auto', directives: { 'script-src': ['self', 'sha256-…'] } }
+  ```
+
+  `openssl dgst -sha256 -binary script.js | openssl base64` gives the value after `sha256-`.
+- **In `src/app.html`, with SvelteKit's nonce**, instead of in `<svelte:head>`:
+
+  ```html
+  <head>
+    <script nonce="%sveltekit.nonce%">
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'light'
+    </script>
+    %sveltekit.head%
+  </head>
+  ```
+
+  A nonce is made per request, so this suits pages rendered per request; a prerendered page's policy holds hashes,
+  so allow a script on those pages by its hash.
+
+Styles work the same way under `style-src`. Without `kit.csp` the preview answers with an error that names it and
+links here.
 
 ## `@shadestack/nuxt`
 
