@@ -100,6 +100,12 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   and `resolveImage` (a link or image field's value against a page's `links` and `media`) are in
   `@shadestack/core/schema`.
 - `@shadestack/client/canvas`: `connectCanvas`, the site side of [the website editor's canvas](4.render.md#the-website-editors-canvas).
+- `@shadestack/client/preview`: what every framework's preview route builds on (below): `readPreview(client,
+  token)`, `previewHeaders()`, `previewPolicyFromEnv(env, { scripts, styles })` and `isPreviewPath`.
+- `@shadestack/client/rebuild`: `readRebuildRequest(request, token)`, what every framework's rebuild route builds on.
+- `@shadestack/client/content-security`: the site's policy (`policyDirectives`, `policyText`) and the hashes of what a
+  page wrote itself (`scriptHashes`, `styleHashes`, `headOf`), on the server only; `@shadestack/astro` builds its
+  policy on it too.
 
 - `callUserRoute(plugin, path, options)`: a plugin's route on the user API, with the user's cookie for its
   user routes; see [Users: sign-in and plugins' routes](1.users.md).
@@ -118,8 +124,41 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   Site URL's origin only (other frontends are refused), at most 16 KB each and 30 per visitor address per ten minutes.
   Framework packages leave it to the site: call it from the site's own client-side script.
 
-Tests: `packages/client/test/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`;
-the canvas also through the website plugin's site tests (`e2e/site/canvas.spec.ts`).
+Tests: `packages/client/test/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`,
+`preview.test.ts`, `rebuild.test.ts`, `policy.test.ts`, `content-security.test.ts`; the canvas also through the
+website plugin's site tests (`e2e/site/canvas.spec.ts`).
+
+## Preview and rebuild
+
+Every framework package gives a site the two routes SHADE calls, with the contract SHADE's own Astro site keeps.
+
+**The preview route.** The website plugin's *Preview* links to `<Preview address>/preview?token=…` (a signed token of
+ten minutes), and the admin shows it in a frame. The route reads the draft with the token (`readPreview(client,
+token)`: SHADE checks the token) and renders it like any page:
+- without a token it answers 400 (*Missing preview token*); for a token SHADE refuses, or a page that is gone, the
+  expiry message (*This preview link has expired. Open the preview again from the editor.*); any other failure is an
+  error, never an expired link;
+- it is never cached, indexed or sent on as a referrer (`previewHeaders()`: `Cache-Control: no-store`,
+  `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`), on the page and on any data the framework
+  fetches for it;
+- outside development it has the site's Content-Security-Policy (`previewPolicyFromEnv`): the site's files, SHADE's
+  user API (`SHADE_USER_URL`, else `SHADE_API_URL`) and media (`SHADE_MEDIA_BASE_URL`, else `<SHADE_API_URL>/uploads`),
+  no `unsafe-inline`, and `frame-ancestors` with only the admin (`SHADE_API_URL`'s origin). The page's own inline
+  scripts and styles are allowed the way its framework marks them (Next's nonce, the parts of the page Nuxt writes
+  itself, SvelteKit's nonce and the head's hashes); a script or style in the rendered body, which only a bug could put
+  there, never applies.
+
+**The rebuild route.** After a publish SHADE calls a build hook: a POST with no body to the address in the website
+plugin's *Build hook URL* or a frontend's (*Settings → Other frontends*), the secret in the address, within 10
+seconds, never following a redirect. The route takes only the site's `SHADE_REBUILD_TOKEN` (`?token=…` or
+`Authorization: Bearer …`, compared in constant time, 401 otherwise and always while it is not set; never logged, never
+in the browser) and then does what its framework does for new content. A build hook says nothing of what changed, so
+the whole site is renewed. Set the hook to `https://<site>/shade-rebuild?token=<SHADE_REBUILD_TOKEN>`. The admin shows
+the build as *Sent to the builder*: these routes send no build report (only SHADE's own site runner does).
+
+A page rendered per request already reads SHADE every time; the rebuild route is for what the framework keeps
+(Next.js's cache, Nuxt's cached routes). A prerendered or exported site, in any framework, needs a new build instead:
+point the build hook at the host's deploy hook (Vercel, Netlify and Cloudflare Pages each give one).
 
 ## `@shadestack/astro`
 
@@ -246,8 +285,62 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   it to `ShadeTree` (`basePath="/docs"`), so the islands are asked for at `/docs/shade-island`; Next has no public
   way for a package to read it. A fully static export (`output: 'export'`) has no server for the route: its islands
   stay empty.
+- The preview route ([preview and rebuild](#preview-and-rebuild)): `shadePreviewProxy` in the site's proxy answers 400
+  without a token and gives the request a fresh nonce in its Content-Security-Policy, which Next puts on its own
+  scripts; the page reads the draft with `readPreview` and its layout puts the nonce (`shadePreviewNonce()`) on its
+  own `<style>` blocks. Next has no way for a page to answer 401, so an expired link is `notFound()` (404) with the
+  route's own `not-found.tsx`. Give the preview a root layout of its own (a route group per root layout), so reading
+  the nonce doesn't make the site's other pages dynamic.
 
-Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`).
+  ```ts
+  // proxy.ts (middleware.ts before Next.js 16)
+  import { shadePreviewProxy } from '@shadestack/next'
+
+  export function proxy(request: Request) {
+    return shadePreviewProxy(request)
+  }
+  export const config = { matcher: ['/preview'] }
+  ```
+
+  ```tsx
+  // app/(preview)/preview/page.tsx
+  import { readPreview, ShadeTree, shadeFromEnv } from '@shadestack/next'
+  import { renderPublishedPage } from '@shadestack/client/render'
+  import { notFound } from 'next/navigation'
+
+  export const metadata = { robots: { index: false, follow: false } }
+
+  export default async function Preview({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+    const shade = shadeFromEnv()
+    const preview = await readPreview(shade, (await searchParams).token)
+    if (!('page' in preview)) notFound()
+    const { result } = await renderPublishedPage(preview.page, { client: shade })
+    return <main><ShadeTree result={result} interactions={preview.page.interactions} /></main>
+  }
+  ```
+
+  ```tsx
+  // app/(preview)/preview/not-found.tsx
+  export default function Expired() {
+    return <p>This preview link has expired. Open the preview again from the editor.</p>
+  }
+  ```
+
+  In `app/(preview)/layout.tsx`, write the theme as `<style nonce={await shadePreviewNonce()}>`.
+- The rebuild route: `revalidateRoute()` takes `SHADE_REBUILD_TOKEN` and revalidates every page
+  (`revalidatePath('/', 'layout')`), so the next visit renders each with the content SHADE gives now.
+
+  ```ts
+  // app/shade-rebuild/route.ts
+  import { revalidateRoute } from '@shadestack/next'
+
+  export const POST = revalidateRoute()
+  ```
+
+  A static export (`output: 'export'`) has nothing to revalidate: point the build hook at the host's deploy hook.
+
+Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`), `preview.test.ts` (the
+proxy, the nonce and the revalidate route), and in a browser `e2e/tests/render-preview.spec.ts`.
 
 
 ## `@shadestack/sveltekit`
@@ -305,9 +398,53 @@ website plugin) and
   `ShadeTree` asks for it under the app's base path (`paths.base`, from `$app/paths`).
 
   with `SHADE_ISLAND_SECRET` set at build time and on the server.
+- The preview route ([preview and rebuild](#preview-and-rebuild)): its `load` reads the draft with `readPreview` and
+  answers SvelteKit's `error(status, message)` for a missing or expired token; `shadePreviewHandle(env, dev)`
+  (`@shadestack/sveltekit/preview`, server only) in `src/hooks.server.ts` sends the route and its `__data.json` with
+  the preview's headers, and the page with its policy. SvelteKit marks its own start script only when the site sets
+  `kit.csp`, so the preview needs it: the handle takes SvelteKit's nonce (or hash) from SvelteKit's policy and the
+  `<head>`'s hashes, and refuses to answer the preview without SvelteKit's (an error, not a page whose script never
+  runs). `kit.csp` applies to every page of the site: with it, a script in `<svelte:head>` needs a hash or goes in
+  `app.html` with `nonce="%sveltekit.nonce%"`.
 
-Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`), in its own Vitest
-project (`packages/sveltekit/vitest.config.ts`) because they need Svelte's compiler.
+  ```js
+  // svelte.config.js
+  export default { kit: { csp: { mode: 'auto', directives: { 'script-src': ['self'] } } } }
+  ```
+
+  ```ts
+  // src/hooks.server.ts
+  import { dev } from '$app/environment'
+  import { env } from '$env/dynamic/private'
+  import { shadePreviewHandle } from '@shadestack/sveltekit/preview'
+
+  export const handle = shadePreviewHandle(env, dev)
+  ```
+
+  ```ts
+  // src/routes/preview/+page.server.ts
+  import { env } from '$env/dynamic/private'
+  import { error } from '@sveltejs/kit'
+  import { renderPublishedPage } from '@shadestack/client/render'
+  import { readPreview, shadeFromEnv } from '@shadestack/sveltekit'
+
+  export const prerender = false
+
+  export async function load({ url }) {
+    const shade = shadeFromEnv(env)
+    const preview = await readPreview(shade, url.searchParams.get('token'))
+    if (!('page' in preview)) error(preview.status, preview.message)
+    const { result } = await renderPublishedPage(preview.page, { client: shade })
+    return { page: preview.page, result }
+  }
+  ```
+- Rebuilding: SvelteKit has no revalidation of its own. Its prerendered pages are files, so SHADE's build hook goes
+  to the host's deploy hook, which builds the site again; pages rendered per request read SHADE every time and need
+  nothing. (Vercel's ISR, for a site that uses it, is Vercel's: its own on-demand revalidation, outside SvelteKit.)
+
+Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`) and
+`preview.test.ts` (the handle), in its own Vitest project (`packages/sveltekit/vitest.config.ts`) because they need
+Svelte's compiler; in a browser `e2e/tests/render-preview.spec.ts`.
 
 ## `@shadestack/nuxt`
 
@@ -364,6 +501,46 @@ export default defineEventHandler(async (event) => {
   with `serverIslands: 'defer'` and return `result: await deferServerIslands(result)`. The module adds the island
   route itself (`GET /shade-island`, under `app.baseURL`) and tells `ShadeTree` the base path; set
   `SHADE_ISLAND_SECRET` at build time and on the server.
+- The preview route ([preview and rebuild](#preview-and-rebuild)): the module's server plugin gives the page at
+  `/preview` (under `app.baseURL`) its headers and, outside development, its policy, from what Nuxt wrote itself:
+  the head and what Nuxt appends to the body (its payload and config), never the rendered body. The preview is
+  rendered as one answer: a preview with `streaming` on in `routeRules` is refused. The page reads the draft from a
+  server route that sends its JSON with the preview's headers (`shadePreviewHeaders(event)`):
 
-Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`).
+  ```ts
+  // server/api/shade-preview.get.ts
+  import { readPreview, shadeFromEnv, shadePreviewHeaders } from '@shadestack/nuxt'
+  import { renderPublishedPage } from '@shadestack/client/render'
+
+  export default defineEventHandler(async (event) => {
+    shadePreviewHeaders(event)
+    const shade = shadeFromEnv()
+    const preview = await readPreview(shade, getQuery(event).token)
+    if (!('page' in preview)) throw createError({ statusCode: preview.status, statusMessage: preview.message })
+    const { result } = await renderPublishedPage(preview.page, { client: shade })
+    return { page: preview.page, result }
+  })
+  ```
+
+  ```vue
+  <!-- pages/preview.vue -->
+  <script setup lang="ts">
+  const route = useRoute()
+  const { data, error } = await useAsyncData('shade-preview', () => useRequestFetch()('/api/shade-preview', { query: { token: route.query.token } }))
+  if (error.value) throw createError({ statusCode: error.value.statusCode, statusMessage: error.value.statusMessage, fatal: true })
+  </script>
+
+  <template>
+    <main><ShadeTree v-if="data" :result="data.result" :interactions="data.page.interactions" /></main>
+  </template>
+  ```
+- The rebuild route: the module adds `POST /shade-rebuild`, which takes `SHADE_REBUILD_TOKEN` and clears what Nitro
+  cached of the site's pages, the route rules' cached answers (`cache`, `swr`, `isr` on Nitro's own storage) and the
+  cached handlers (`defineCachedEventHandler`, such as a cached `/api/shade-page`), so the next visit reads SHADE
+  again. Other cached functions stay. A prerendered site (`nuxt generate`) and a host's own ISR cache need the host's
+  deploy hook instead.
+
+Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`), `preview.test.ts`,
+`preview-policy.test.ts`, `runtime/preview-policy.test.ts` and `runtime/rebuild-route.test.ts`, and in a browser
+`e2e/tests/render-preview.spec.ts`.
 
