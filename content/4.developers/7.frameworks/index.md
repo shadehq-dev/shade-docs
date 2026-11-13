@@ -17,7 +17,7 @@ in its peer dependencies which SHADE versions it supports (one range on `@shades
 | --- | --- | --- | --- |
 | `@shadestack/next` | its own (0.1.0) | `^0.1.0` | Next.js `^15.0.0 \|\| ^16.0.0`, React `^19.0.0` |
 | `@shadestack/nuxt` | its own (0.1.0) | `^0.1.0` | Nuxt and `@nuxt/kit` `^4.0.0`, Vue `^3.5.0` |
-| `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | SvelteKit `^2.0.0`, Svelte `^5.0.0` |
+| `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | SvelteKit `^2.26.0 \|\| ^3.0.0`, Svelte `^5.0.0` |
 | `@shadestack/astro` | SHADE's | the same version | Astro `^7.4.0` |
 
 Every night the adapters' tests and the render bundles' browser tests run against the framework version SHADE is
