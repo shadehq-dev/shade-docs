@@ -1,6 +1,11 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference } from '../reference'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference, staleOpenApi } from '../reference'
+
+const scratch = mkdtempSync(join(tmpdir(), 'docs-reference-'))
+afterAll(() => rmSync(scratch, { recursive: true, force: true }))
 
 const read = (file: string) => readFileSync(file, 'utf8')
 
@@ -11,6 +16,22 @@ describe('the generated reference pages', () => {
 
   it('the SDK reference is the contract as it is (pnpm reference writes it)', () => {
     expect(read(SDK_PAGE)).toBe(sdkReference(JSON.parse(read(SDK_SOURCE))))
+  })
+
+  // The SHADE checkout next to this one (the SHADE workspace's `shade/`); without one, pnpm openapi:check says so.
+  it.skipIf(!existsSync('../shade/apps/api'))('public/openapi.json is the document SHADE exports today (pnpm openapi:check)', () => {
+    expect(staleOpenApi('../shade')).toBeNull()
+  })
+
+  it('names the command that refreshes a stale OpenAPI document', () => {
+    const shade = join(scratch, 'shade')
+    mkdirSync(join(shade, 'apps/api/src/console'), { recursive: true })
+    writeFileSync(join(shade, 'apps/api/src/console/openapi.ts'), 'process.stdout.write(\'{ "openapi": "3.1.0" }\\n\')\n')
+    const file = join(scratch, 'openapi.json')
+    writeFileSync(file, '{ "openapi": "3.1.0" }\n')
+    expect(staleOpenApi(shade, file)).toBeNull()
+    writeFileSync(file, '{ "openapi": "3.0.0" }\n')
+    expect(staleOpenApi(shade, file)).toBe(`${file} is not the OpenAPI document SHADE exports today: run \`pnpm reference --shade ${shade}\` and commit it with the API reference.`)
   })
 
   it('lists every route with its method, and every parameter of one', () => {
