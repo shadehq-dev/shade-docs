@@ -49,6 +49,9 @@
       "AddressSource": { "since": "0.1.0", "kind": "type" },
       "AnswerType": { "since": "0.1.0", "kind": "type" },
       "Calendar": { "since": "0.1.0", "kind": "value" },
+      "CacheOptions": { "since": "0.1.0", "kind": "type" },
+      "CacheTag": { "since": "0.1.0", "kind": "type" },
+      "CacheValue": { "since": "0.1.0", "kind": "type" },
       "CalendarSettings": { "since": "0.1.0", "kind": "value" },
       "CapabilityData": { "since": "0.1.0", "kind": "type" },
       "CapabilityNeed": { "since": "0.1.0", "kind": "type" },
@@ -117,6 +120,7 @@
       "PluginFile": { "since": "0.1.0", "kind": "type" },
       "PluginFileInfo": { "since": "0.1.0", "kind": "type" },
       "PluginFiles": { "since": "0.1.0", "kind": "type" },
+      "PluginCache": { "since": "0.1.0", "kind": "type" },
       "PluginKv": { "since": "0.1.0", "kind": "type" },
       "PluginLogger": { "since": "0.1.0", "kind": "type" },
       "PluginMcpTool": { "since": "0.1.0", "kind": "type" },
@@ -253,6 +257,8 @@
       "lockKey": { "since": "0.1.0", "kind": "value" },
       "normalizeUuid": { "since": "0.1.0", "kind": "value" },
       "notFound": { "since": "0.1.0", "kind": "value" },
+      "notInTrash": { "since": "0.1.0", "kind": "value" },
+      "trashedEntryIds": { "since": "0.1.0", "kind": "value" },
       "ownedBy": { "since": "0.1.0", "kind": "value" },
       "pageOf": { "since": "0.1.0", "kind": "value" },
       "parseInput": { "since": "0.1.0", "kind": "value" },
@@ -263,6 +269,7 @@
       "cancelNotification": { "since": "0.1.0", "kind": "value" },
       "notify": { "since": "0.1.0", "kind": "value" },
       "pluginFiles": { "since": "0.1.0", "kind": "value" },
+      "pluginCache": { "since": "0.1.0", "kind": "value" },
       "pluginKv": { "since": "0.1.0", "kind": "value" },
       "enqueueJob": { "since": "0.1.0", "kind": "value" },
       "PluginEvent": { "since": "0.1.0", "kind": "type" },
@@ -514,6 +521,7 @@
       "createError": { "since": "0.1.0", "kind": "import" },
       "definePageMeta": { "since": "0.1.0", "kind": "import" },
       "formatDate": { "since": "0.1.0", "kind": "import" },
+      "phoneLine": { "since": "0.1.0", "kind": "import" },
       "serverMessage": { "since": "0.1.0", "kind": "import" },
       "navigateTo": { "since": "0.1.0", "kind": "import" },
       "refDebounced": { "since": "0.1.0", "kind": "import" },
@@ -534,6 +542,7 @@
       "useMedia": { "since": "0.1.0", "kind": "import" },
       "useNuxtApp": { "since": "0.1.0", "kind": "import" },
       "useOverlay": { "since": "0.1.0", "kind": "import" },
+      "usePhone": { "since": "0.1.0", "kind": "import" },
       "usePluginSwitch": { "since": "0.1.0", "kind": "import" },
       "useRoute": { "since": "0.1.0", "kind": "import" },
       "useRouter": { "since": "0.1.0", "kind": "import" },
@@ -542,7 +551,8 @@
       "useSettingsForm": { "since": "0.1.0", "kind": "import" },
       "useState": { "since": "0.1.0", "kind": "import" },
       "useToast": { "since": "0.1.0", "kind": "import" },
-      "useUnsavedGuard": { "since": "0.1.0", "kind": "import" }
+      "useUnsavedGuard": { "since": "0.1.0", "kind": "import" },
+      "wideOnly": { "since": "0.1.0", "kind": "import" }
     },
     "admin host Vue imports": {
       "computed": { "since": "0.1.0", "kind": "import" },
@@ -694,7 +704,10 @@
         "A plugin's settings saved (codebase review, 13 November 2026): the hook `onPluginSettings` (`{ plugin, changed }`, the names of the settings that changed, a secret's too, never a value) runs after the Plugins page saves a plugin's settings, for every plugin that is on. The testing entry's `testInstance` also gives `hooks`, the loaded plugins' hooks, for a test whose change should run them (`ctx('admin', { extra: { hooks } })`); `ctx` alone still runs none.",
         "Saves against what was read (the concurrency pass, 13 November 2026): `updateCalendar` takes `baseUpdatedAt` in its input, the calendar's `updatedAt` as the plugin's screen read it; a calendar saved since is not overwritten (CONFLICT `common.errors.changedMeanwhile`), so a closed day another admin added is never dropped. Left out, the last save wins. kv's `set` takes `ifUnchanged` (`PluginKv`, and the sandbox's `kv.set`): it sets the value only while the key still holds the value `get` gave (`null`: while it is not there), and is CONFLICT (`kv.errors.changed`) otherwise, so a list or map changed by read, change, write loses no change made at the same moment. Nothing is renamed.",
         "A plugin's own locks (concurrency pass, 13 November 2026): `lockKey(ctx, key)` in the server entry holds the lock `key` of the calling plugin until the transaction `ctx.db` is on ends, for a rule over several rows of the plugin's own tables or over a row that doesn't exist yet (the website's redirect loops). The key is the plugin's own (`plugin:<name>:<key>`), so it never waits on or holds up SHADE's own locks or another plugin's. It throws on a handle that is not a transaction (use `inTransaction`, or `withDb(ctx, tx)` in a check) and for a context SHADE did not make for a plugin. Where a unique index can hold the rule, prefer the index.",
-        "Tests of two writes at once and one test setup for every plugin (test improvements, batch T2, 14 November 2026): the testing entry gains `holdLock(db, statement)`, `untilWaiting(db, sessions, ...running)` and `outcomeOf(running)`, which hold a table lock in a transaction of the test's own so another write lands in between, and the `test-database` entry gains `pluginTestConfig()`, the vitest settings every plugin's service tests share (`export default defineConfig(pluginTestConfig())`)."
+        "Tests of two writes at once and one test setup for every plugin (test improvements, batch T2, 14 November 2026): the testing entry gains `holdLock(db, statement)`, `untilWaiting(db, sessions, ...running)` and `outcomeOf(running)`, which hold a table lock in a transaction of the test's own so another write lands in between, and the `test-database` entry gains `pluginTestConfig()`, the vitest settings every plugin's service tests share (`export default defineConfig(pluginTestConfig())`).",
+        "Lists on a phone (14 November 2026): the admin host gains `wideOnly`, `phoneLine` and `usePhone` (three more auto-imports), for a list's table on a phone: a column with `meta: wideOnly` shows from `sm` up only, `phoneLine(children)` renders a muted second line with what it held on a phone only (nothing from `sm` up, so the page holds each value once), and `usePhone()` says whether the admin is that narrow, for a phone layout of its own.",
+        "The trash (decision 0005 point 14, 14 November 2026): `deleteEntry` moves an entry to the trash instead of removing it: it is unpublished, and core's reads (lists, gets, saves, publishes, references, the content API, search) leave it out until it is restored, as a draft, or deleted forever (by an editor, or by retention after 30 days). The hook `onEntryDelete` runs when it goes to the trash. A plugin that reads its collections' tables itself leaves trashed entries out with `notInTrash(collection, idColumn)` (an SQL condition) or finds them among ids with `trashedEntryIds(db, collection, ids)`, both in the server entry. A trashed entry keeps its unique values until it is deleted forever.",
+        "A cache for trusted plugins (decision 0003 point 3, 14 November 2026): `pluginCache(ctx)` in the server entry keeps values the plugin can rebuild in Redis, shared by every container: `get`, `set(key, value, { ttlMs, tags })`, `delete`, `clearTag(tag)` and `wrap(key, read, { ttlMs, tags })`, which gives the cached value or runs `read` and keeps what it gives (null too). Keys and the plugin's own tags are its own. Every value expires: an hour by default, a day at most. Values are JSON, at most the `cache` capability's `maxValueBytes` (default 64 KB, at most 1 MB), at most its `maxKeys` of them (default 1000, at most 10 000; past it the oldest written goes). Tags say what a value depends on (`CacheTag`, at most 20 per value): SHADE clears `collection:<slug>` and `entry:<slug>:<id>` when an entry is saved, published, unpublished, moved to the trash or restored (a version restored too), `media` when a media item is uploaded, changed, replaced, cropped, trashed or restored, and `site` when the site settings change; a plugin clears its own tags with `clearTag` (a content tag is refused). When Redis does not answer, a read is a miss and `wrap` runs `read`, a write or clear does nothing, and SHADE logs it: the cache never breaks a plugin. A content clear SHADE could not make then is made good once Redis answers again: every cached value reads as a miss once. Declare `capabilities: { cache: {} }` (optionally `maxKeys` and `maxValueBytes`; trusted plugins only, may be optional). New types `PluginCache`, `CacheOptions`, `CacheTag` and `CacheValue`. Untrusted plugins keep using kv with `ttlMs` for now."
       ]
     }
   }
