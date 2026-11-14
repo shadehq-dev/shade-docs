@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference } from './reference'
+import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference } from '../reference'
 
 const read = (file: string) => readFileSync(file, 'utf8')
 

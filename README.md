@@ -26,7 +26,7 @@ Node 26 or later (`.node-version` has the one the site is built with) and pnpm (
 pnpm install
 pnpm dev        # http://localhost:3100, follows edits in content/
 pnpm generate   # the static site in .output/public
-pnpm test       # markdown.test.ts
+pnpm test       # test/: markdown.test.ts, reference.test.ts
 ```
 
 How to write a page, and how the site is set up: `content/6.contributing/2.docs-site.md`.
