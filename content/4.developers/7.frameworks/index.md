@@ -27,6 +27,23 @@ against the newest version of the next major, a release or a pre-release, once t
 release once they pass. Today the tested versions are Next.js 16.4, Nuxt 4.6 and Svelte 5.57; Next.js 17, Nuxt 5 and
 Svelte 6 have no version to test yet (7 November 2026). Next.js 15 stays in the range without being tested each night.
 
+## Starters
+
+SHADE's repository has a starter site per framework in `starters/`: `astro`, `next`, `nuxt` and `sveltekit`. Copy one
+to begin a site (Shade Desk's *New site* does). Each is a minimal site with:
+
+- pages written by hand on the read client: the home page from the site's settings, and a collection's published
+  entries at `/collections/<slug>`;
+- the website plugin's pages (a catch-all route), the editor's *Preview* (`/preview`) and the visual editor's canvas
+  (`/preview/canvas` and its render route), in files its README lists, to delete when the site doesn't use the website
+  plugin;
+- a `.env.example` with `SHADE_API_URL` and `SHADE_API_TOKEN`.
+
+Every page renders on the server per request, so a publish shows at once and a build needs no SHADE; each README says
+how to prerender instead. In SHADE's repository the starters use the packages by `workspace:*`, and `pnpm
+test:starters` (on every CI run) typechecks and builds each, so they keep up with the packages. A copy elsewhere
+depends on the published packages, or links them from a SHADE checkout.
+
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
 own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
 [expressions and styles](3.expressions-and-styles.md), [`@shadestack/render`](4.render.md) with the editor's canvas,
@@ -241,6 +258,8 @@ folder: Cloudflare compiles `functions/` from the project's root, next to the ou
 the uploaded folder, so `wrangler pages deploy site/dist/client` takes everything in one step, and `_routes.json`
 keeps static requests away from it.
 
+Starter: `starters/astro` (a Node server, `output: 'server'`).
+
 Code: `packages/astro/src/` (the integrations moved here from `site/src/integrations`; the static host's files in
 `static-host/`). Tests: `packages/astro/test/integration.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
 (the generated files, both `_redirects` formats, the proxy rules and the worker's forwarding, also as the generated
@@ -342,6 +361,9 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 
   A static export (`output: 'export'`) has nothing to revalidate: point the build hook at the host's deploy hook.
 
+Starter: `starters/next`. Its canvas render route writes the rendering core's HTML (`toHtml` from
+`@shadestack/render`): Next keeps `react-dom/server` out of route handlers.
+
 Code: `packages/next/src/`. Tests: `packages/next/test/tree.test.tsx` (`react-dom/server`), `preview.test.ts` (the
 proxy, the nonce and the revalidate route), and in a browser `e2e/tests/render-preview.spec.ts`.
 
@@ -378,7 +400,9 @@ with `result` from `resolvePage` in the `load` function. Import the theme's CSS 
 website plugin) and
 `@shadestack/render/render.css` in the root layout.
 - `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
-  not exist.
+  not exist. SvelteKit 3 declares a site's variables in `src/env.ts` (`defineEnvVars`) and gives them as
+  `$app/env/private`: pass `import * as env from '$app/env/private'` where these examples pass `$env/dynamic/private`'s
+  `env`, as the starter does. SvelteKit 3 also renamed `$app/environment` to `$app/env` and `$lib` to `#lib`.
 - `ShadeTree` and `ShadeHead` for the new editor's pages ([`@shadestack/render`](4.render.md)); in the `load`
   function, `shadeNoStore(result, setHeaders)` for a page that is the visitor's own, which sends the page and its
   `__data.json` with `Cache-Control: private, no-store` (`ShadeTree` warns once on the server when it renders such a
@@ -439,6 +463,10 @@ website plugin) and
   to the host's deploy hook, which builds the site again; pages rendered per request read SHADE every time and need
   nothing. (Vercel's ISR, for a site that uses it, is Vercel's: its own on-demand revalidation, outside SvelteKit.)
 
+Starter: `starters/sveltekit` (SvelteKit 3, `@sveltejs/adapter-node`). Its `src/hooks.server.ts` allows the scripts
+of the page's `<head>` (the theme's colour mode script) by their hash in SvelteKit's policy on every page, as
+`shadePreviewHandle` does for the preview.
+
 Code: `packages/sveltekit/src/`. Tests: `packages/sveltekit/test/tree.test.ts` (`svelte/server`) and
 `preview.test.ts` (the handle), in its own Vitest project (`packages/sveltekit/vitest.config.ts`) because they need
 Svelte's compiler; in a browser `e2e/tests/render-preview.spec.ts`.
@@ -447,15 +475,16 @@ Svelte's compiler; in a browser `e2e/tests/render-preview.spec.ts`.
 
 The preview needs `kit.csp` (Dimitri, 13 November 2026): SvelteKit puts a nonce or hash on the scripts it writes only
 when the site sets it, and the preview's policy allows no other inline script. `kit.csp` holds for every page of the
-site, not only the preview.
+site, not only the preview. SvelteKit 3 takes its options in `vite.config` (`sveltekit({ csp })`); SvelteKit 2 in
+`svelte.config.js` (`kit: { csp }`).
 
 ```js
-// svelte.config.js
-export default {
-  kit: {
+// vite.config.js (SvelteKit 3)
+export default defineConfig({
+  plugins: [sveltekit({
     csp: { mode: 'auto', directives: { 'script-src': ['self'] } }
-  }
-}
+  })]
+})
 ```
 
 With `mode: 'auto'`, pages rendered per request get a nonce and prerendered pages a hash. Then a script of the site's
@@ -465,7 +494,7 @@ own in `<svelte:head>` (a colour-mode script, say) is blocked unless it is allow
   the script changes:
 
   ```js
-  // svelte.config.js
+  // vite.config.js (SvelteKit 3), svelte.config.js's kit (SvelteKit 2)
   csp: { mode: 'auto', directives: { 'script-src': ['self', 'sha256-…'] } }
   ```
 
@@ -580,6 +609,9 @@ export default defineEventHandler(async (event) => {
   cached handlers (`defineCachedEventHandler`, such as a cached `/api/shade-page`), so the next visit reads SHADE
   again. Other cached functions stay. A prerendered site (`nuxt generate`) and a host's own ISR cache need the host's
   deploy hook instead.
+
+Starter: `starters/nuxt`. It reads SHADE through server routes of its own (`server/api/`), so the token stays on the
+server.
 
 Code: `packages/nuxt/src/`. Tests: `packages/nuxt/test/tree.test.ts` (`@vue/server-renderer`), `preview.test.ts`,
 `preview-policy.test.ts`, `runtime/preview-policy.test.ts` and `runtime/rebuild-route.test.ts`, and in a browser
