@@ -18,7 +18,9 @@ The pages are written from the code and updated together with it.
 ## The dashboard
 
 The dashboard is a set of modules: core's greeting with quick actions, **Waiting for you** (unread form submissions and
-what waits for review) and **Waiting for review** (the review queue's first requests; added from the list), and the
+what waits for review), **Edited lately** (the ten entries changed last, by anyone, with who changed each and when;
+only entries you may open, never one in the trash) and **Waiting for review** (the review queue's first requests; added
+from the list), and the
 plugins' (the website's pages waiting to be published and its builds, the shop's orders to ship, the appointments
 coming up, the analytics' visits). Each module is small (a third of a wide screen), medium (half) or wide
 (the whole width); on a phone each takes the whole width. Until someone arranges it, it shows every module the plugins
