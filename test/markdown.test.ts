@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { absoluteDocsLinks, headingAsTitle, prepareDocsMarkdown } from './markdown'
+import { absoluteDocsLinks, headingAsTitle, prepareDocsMarkdown } from '../markdown'
 
 describe('headingAsTitle', () => {
   it('moves the first heading into front matter, without a description', () => {
