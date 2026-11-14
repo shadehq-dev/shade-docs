@@ -52,7 +52,8 @@ On a phone the menu button at the top left opens the menu from the left edge, fu
 or settings), with Settings and your account at its foot.
 
 With the keyboard, the first Tab on every screen reaches **Skip to content** (*Naar de inhoud*), which goes past the
-sidebar to the screen itself. The admin's screens meet WCAG 2.1 AA, in light and dark mode; the browser tests check
+sidebar to the screen itself. After you move to another screen, a screen reader reads out its title, and focus stays
+where it was. The admin's screens meet WCAG 2.1 AA, in light and dark mode; the browser tests check
 them.
 
 A screen that doesn't exist or that you may not open says so inside the admin, with the sidebar and **Back to the
