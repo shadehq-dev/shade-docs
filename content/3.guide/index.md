@@ -92,6 +92,7 @@ Every feature belongs to one of three layers:
 | [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English | Core |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources | Core |
 | [Media](1.content/6.media.md) | Images, SVGs, fonts and documents, variants, focal point, storage | Core |
+| [Trash](1.content/8.trash.md) | Deleted entries and media: Undo, restore, delete forever, emptied after 30 days | Core |
 
 ## Website
 
