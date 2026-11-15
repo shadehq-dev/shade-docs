@@ -45,7 +45,7 @@ being shown opens by itself. Reviews has two tabs, **Reviews** and **AI changes*
 **Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
 work** at its top, in five groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
 retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email, payments,
-webhooks, client services), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
+webhooks, client programs), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
 and **Records** (personal data, audit log, errors). Only what you may open is listed; with nothing to open, there is no
 Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
 (Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
@@ -153,7 +153,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Plugin |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
 | [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Plugin |
-| [Services](6.plugins/7.services.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
+| [Programs](6.plugins/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
 ## AI
 
