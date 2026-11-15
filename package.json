@@ -13,6 +13,8 @@
     "preview": "nuxt preview",
     "test": "vitest run",
     "reference": "node reference.ts",
+    "openapi:check": "node reference.ts --check",
+    "links": "node links.ts",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

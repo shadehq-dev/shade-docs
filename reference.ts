@@ -1,5 +1,5 @@
-import { execSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url'
  * serves at /openapi.json) and the plugin SDK's (from its contract, data/sdk-contract.json). `pnpm reference` writes
  * both pages from those files; `pnpm reference --shade <checkout>` first takes the files from a SHADE checkout
  * (`pnpm openapi:export` and `shade/plugin-sdk/contract.json`). reference.test.ts fails while a page differs.
+ * `pnpm openapi:check` (`--check`) fails while public/openapi.json is not the document SHADE exports today, read from
+ * the SHADE checkout next to this one (`../shade`, or the one `--shade` names); without one it says so and passes.
  */
 
 export const API_SOURCE = 'public/openapi.json'
@@ -99,11 +101,37 @@ export function sdkReference(contract: Contract): string {
 
 const read = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T
 
+/** The OpenAPI document a SHADE checkout exports today: what its `pnpm openapi:export` prints. */
+export function shadeOpenApi(shade: string): string {
+  return execFileSync(process.execPath, ['src/console/openapi.ts'], { cwd: join(shade, 'apps/api'), encoding: 'utf8' })
+}
+
+/** Why `file` is not the OpenAPI document a SHADE checkout exports today, or null when it is. */
+export function staleOpenApi(shade: string, file = API_SOURCE): string | null {
+  if (readFileSync(file, 'utf8') === shadeOpenApi(shade)) return null
+  return `${file} is not the OpenAPI document SHADE exports today: run \`pnpm reference --shade ${shade}\` and commit it with the API reference.`
+}
+
 export function main(argv: readonly string[]): void {
   const at = argv.indexOf('--shade')
+  if (argv.includes('--check')) {
+    const shade = at === -1 ? '../shade' : argv[at + 1] ?? ''
+    if (!existsSync(join(shade, 'apps/api'))) {
+      console.info(`${API_SOURCE} not checked: no SHADE checkout at ${shade}.`)
+      return
+    }
+    const stale = staleOpenApi(shade)
+    if (stale) {
+      console.error(stale)
+      process.exitCode = 1
+    } else {
+      console.info(`${API_SOURCE} is the OpenAPI document SHADE exports today.`)
+    }
+    return
+  }
   if (at !== -1) {
     const shade = resolve(argv[at + 1] ?? '')
-    execSync(`pnpm openapi:export "${resolve(API_SOURCE)}"`, { cwd: shade, stdio: 'inherit' })
+    writeFileSync(API_SOURCE, shadeOpenApi(shade))
     // LF, as every file here: SHADE keeps its copy byte for byte.
     writeFileSync(SDK_SOURCE, readFileSync(join(shade, 'shade/plugin-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n'))
   }

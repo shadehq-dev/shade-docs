@@ -26,7 +26,9 @@ Node 26 or later (`.node-version` has the one the site is built with) and pnpm (
 pnpm install
 pnpm dev        # http://localhost:3100, follows edits in content/
 pnpm generate   # the static site in .output/public
-pnpm test       # test/: markdown.test.ts, reference.test.ts
+pnpm test       # test/: markdown.test.ts, reference.test.ts, links.test.ts
+pnpm links      # every link leads to a page or a file (links.ts; in pnpm test too)
+pnpm openapi:check  # public/openapi.json is what ../shade exports today (in pnpm test too)
 ```
 
 How to write a page, and how the site is set up: `content/6.contributing/2.docs-site.md`.
