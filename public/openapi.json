@@ -754,6 +754,93 @@
         }
       }
     },
+    "/api/v1/user/account/consent-receipt": {
+      "post": {
+        "summary": "Keeps a consent choice as a receipt (a random id, the categories and whether each was allowed; no address or browser)",
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "receiptId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "configuration": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "choices": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "version": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{16}$"
+                        },
+                        "granted": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "version",
+                        "granted"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "receiptId",
+                  "configuration",
+                  "choices"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [],
+        "responses": {
+          "500": {
+            "description": "Failed in a way SHADE did not expect: `{ error: { code: INTERNAL, message } }`; recorded in its error log"
+          },
+          "503": {
+            "description": "Not now: `{ error: { code: UNAVAILABLE, message } }` while starting, in maintenance mode, without Redis, too busy, or while an outside service it needs is failing. Try again after `Retry-After`",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "2XX": {
+            "description": "Done; JSON unless said otherwise"
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      }
+    },
     "/api/v1/user/account/data": {
       "get": {
         "summary": "A user's own data, as JSON",

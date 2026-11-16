@@ -275,14 +275,17 @@ the footer: a page without the link shows a floating *Privacy settings* button o
 
 | Framework | Banner | Footer link | Stylesheet |
 | --- | --- | --- | --- |
-| Astro | `<ConsentBanner categories={site.consent} locale={locale} />` from `@shadestack/astro/site` | `<ConsentSettingsLink locale={locale} />` | included |
-| Next | `<ConsentBanner categories={site.consent} locale={locale} />` from `@shadestack/next` | `<ConsentSettingsLink locale={locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
-| Nuxt | `<ShadeConsentBanner :categories="site.consent" :locale="locale" />` (the module registers it) | `<ShadeConsentSettingsLink :locale="locale" />` | added by the module |
-| SvelteKit | `<ConsentBanner categories={site.consent} {locale} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink {locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Astro | `<ConsentBanner categories={site.consent} locale={locale} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/astro/site` | `<ConsentSettingsLink locale={locale} />` | included |
+| Next | `<ConsentBanner categories={site.consent} locale={locale} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/next` | `<ConsentSettingsLink locale={locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Nuxt | `<ShadeConsentBanner :categories="site.consent" :locale="locale" :configuration="site.consentConfiguration" :user-api-url="userApiUrl" />` (the module registers it) | `<ShadeConsentSettingsLink :locale="locale" />` | added by the module |
+| SvelteKit | `<ConsentBanner categories={site.consent} {locale} configuration={site.consentConfiguration} {userApiUrl} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink {locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
 
 - The three buttons look the same; each category shows why it is asked, where it loads from, its cookies and how long
   they live, and the outside party's privacy statement.
 - The choice is kept in the visitor's browser per category and version: a new or changed category asks again.
+- `configuration` (the site data's `consentConfiguration`) and `userApiUrl` (the user API's address, `USER_API_URL`)
+  let the banner send a receipt where a category needs proof, to `<userApiUrl>/api/v1/user/account/consent-receipt`
+  with the visitor's session, and show its reference in the settings. Without them no receipt is sent.
 - Taking a category back expires its declared first-party cookies and reloads the page.
 - Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
 - **An outside video or map** waits behind a notice until the visitor allows its category: the website editor's
