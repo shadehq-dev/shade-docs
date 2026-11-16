@@ -44,6 +44,29 @@ how to prerender instead. In SHADE's repository the starters use the packages by
 test:starters` (on every CI run) typechecks and builds each, so they keep up with the packages. A copy elsewhere
 depends on the published packages, or links them from a SHADE checkout.
 
+### Use-case starters
+
+Beside the minimal starters, which stay in all four frameworks, SHADE has starters for real kinds of sites. Each is
+written once, in Astro (the framework SHADE's own site uses), without the website plugin, and `pnpm test:starters`
+runs its tests and builds it. The pieces are the read client's and the framework packages' shared parts, so the same
+site in Next, Nuxt or SvelteKit uses the same calls in its own routes.
+
+- **`content-site`**: a blog or news site in the site's languages. Its articles are one public collection (`articles`,
+  from the client's own plugin; its README has the definition). Every page is under its language (`/nl/…`, `/en/…`):
+  - lists, newest first, ten to a page: `client.collection('articles').list({ locale, page, perPage: 10, sort: '-date' })`;
+  - an article by its slug in that language, with links to it in the others: `collection.get(slug, locale)`, then
+    `collection.get(id, other)` per language;
+  - rich text through SHADE's renderer: `richTextNodes(body, …)` from `@shadestack/render`, written with the
+    framework's node renderer (Astro's `ShadeNodes`), never as HTML;
+  - search: `client.search(q, { locale, collections: ['articles'] })`, each highlight's ranges marked and its text
+    escaped;
+  - a sitemap with `hreflang` alternates: `sitemapXml(entries)` from `@shadestack/render`, as a route of the framework;
+  - the consent banner and its footer link ([The consent banner](#the-consent-banner)), shown while a plugin asks for
+    consent;
+  - rebuild on publish: reads kept for five minutes, cleared by the rebuild route (`/shade-rebuild`, below) that
+    *Settings → Other frontends* calls;
+  - preview of drafts and releases at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
+
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
 own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
 [expressions and styles](3.expressions-and-styles.md), [`@shadestack/render`](4.render.md) with the editor's canvas,
@@ -175,6 +198,17 @@ seconds, never following a redirect. The route takes only the site's `SHADE_REBU
 in the browser) and then does what its framework does for new content. A build hook says nothing of what changed, so
 the whole site is renewed. Set the hook to `https://<site>/shade-rebuild?token=<SHADE_REBUILD_TOKEN>`. The admin shows
 the build as *Sent to the builder*: these routes send no build report (only SHADE's own site runner does).
+
+**Previews of entries and releases** (C14). A site without the website plugin shows drafts too: list it under
+*Settings → Other frontends* with its **Preview address** (`/preview`), and the admin's Preview button and share
+links of entries and releases go to `<site>/preview?token=…`. The route reads what the link shows with
+`readContentPreview(client, token)` from `@shadestack/client/preview` (`client.contentPreview(token)`: an entry's
+version or a release, in the published shapes), with the same contract as the page preview above: 400 without a
+token, the expiry message for a link SHADE refuses (expired, revoked, or its maker may no longer read it), and
+`previewHeaders()` on the answer. The token is in the address: keep the page out of caches and search engines and
+send no referrer (the headers do; add `<meta name="robots" content="noindex">` and `<meta name="referrer"
+content="no-referrer">` too), and never log the address. The content-site starter does all of it
+(`starters/content-site/src/pages/preview.astro`).
 
 A page rendered per request already reads SHADE every time; the rebuild route is for what the framework keeps
 (Next.js's cache, Nuxt's cached routes). A prerendered or exported site, in any framework, needs a new build instead:
