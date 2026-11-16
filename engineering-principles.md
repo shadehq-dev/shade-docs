@@ -8,6 +8,8 @@ These rules apply to every change in this repo. They sit on top of the project's
 
 **Principle of Least Astonishment.** Follow the patterns, naming and structure already used in this repo. New code should look like it was written by the same person as the code around it.
 
+**British English in text people read.** The site, the admin's texts and the docs use British spelling (colour, licence, organisation) and dates such as 16 November 2026. Code identifiers, CSS properties, API and package fields and proper names stay as they are (`color`, `license`, Apache License 2.0).
+
 ## Scope
 
 **YAGNI (You Aren't Gonna Need It).** Build what the task needs now. No options, hooks, abstractions or config "for later".
