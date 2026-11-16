@@ -223,8 +223,9 @@ export default defineConfig({ integrations: [shade()] })
   `netlifyRedirects`. An old path with `*` is a pattern to each server, so it gets no rule (its meta-refresh page still
   works).
 - `@shadestack/astro`: everything of `@shadestack/client`.
-- `@shadestack/astro/site`: the consent banner (restyled by the site's `--consent-*` variables), `Image` and
-  `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
+- `@shadestack/astro/site`: the consent banner (`ConsentBanner`, restyled by the site's `--consent-*` variables), its
+  footer link (`ConsentSettingsLink`) and `ConsentGate` for a plugin's head part that waits for consent (see
+  [The consent banner](#the-consent-banner)), `Image` and `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
   `.footer`), rendered with `ShadeTree` like the page.
 - `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware: the site's policy (styles
   by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin. Give it to the route with and without a
@@ -264,6 +265,30 @@ Code: `packages/astro/src/` (the integrations moved here from `site/src/integrat
 `static-host/`). Tests: `packages/astro/test/integration.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
 (the generated files, both `_redirects` formats, the proxy rules and the worker's forwarding, also as the generated
 module), and SHADE's site through `e2e/site-tests`.
+
+## The consent banner
+
+One banner for every framework (SHADE decision 0018 point 6): `@shadestack/client/consent` writes its markup and runs
+it in the browser, and each package gives a thin wrapper held to the same conformance fixture. Render it while
+`site.consent` has categories (it renders nothing otherwise), never on the preview page, and put the settings link in
+the footer: a page without the link shows a floating *Privacy settings* button once the visitor chose.
+
+| Framework | Banner | Footer link | Stylesheet |
+| --- | --- | --- | --- |
+| Astro | `<ConsentBanner categories={site.consent} locale={locale} />` from `@shadestack/astro/site` | `<ConsentSettingsLink locale={locale} />` | included |
+| Next | `<ConsentBanner categories={site.consent} locale={locale} />` from `@shadestack/next` | `<ConsentSettingsLink locale={locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Nuxt | `<ShadeConsentBanner :categories="site.consent" :locale="locale" />` (the module registers it) | `<ShadeConsentSettingsLink :locale="locale" />` | added by the module |
+| SvelteKit | `<ConsentBanner categories={site.consent} {locale} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink {locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
+
+- The three buttons look the same; each category shows why it is asked, where it loads from, its cookies and how long
+  they live, and the outside party's privacy statement.
+- The choice is kept in the visitor's browser per category and version: a new or changed category asks again.
+- Taking a category back expires its declared first-party cookies and reloads the page.
+- Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
+- **A plugin's head part that waits for consent** (Astro): a plugin with categories names the category that gates its
+  head part (`consent.head`, published as the category's `head: true`). Render that head part inside
+  `<ConsentGate category={key}>`: an inert `<template>` the banner clones into the head once the visitor allows it.
+  Its inline scripts are hashed with the rest of the head, so they run under the page's policy.
 
 ## `@shadestack/next`
 
