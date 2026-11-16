@@ -285,6 +285,12 @@ the footer: a page without the link shows a floating *Privacy settings* button o
 - The choice is kept in the visitor's browser per category and version: a new or changed category asks again.
 - Taking a category back expires its declared first-party cookies and reloads the page.
 - Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
+- **An outside video or map** waits behind a notice until the visitor allows its category: the website editor's
+  `shade:embed` widget does this on its own, and a page written by hand uses
+  `consentEmbedHtml({ category, url, title, ratio }, site.consent, locale)` from `@shadestack/client/consent` (empty when
+  the address is not one of the category's hosts). *Load this one* makes that frame only; *Always allow* keeps the
+  category in the visitor's choice (`window.shadeConsent.grant(key)`). The frame is lazy, named by the title, sandboxed
+  and from a host the category names; the site's `frame-src` comes from the plugin's site sources.
 - **A plugin's head part that waits for consent** (Astro): a plugin with categories names the category that gates its
   head part (`consent.head`, published as the category's `head: true`). Render that head part inside
   `<ConsentGate category={key}>`: an inert `<template>` the banner clones into the head once the visitor allows it.
