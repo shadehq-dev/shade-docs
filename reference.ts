@@ -8,8 +8,9 @@ import { pathToFileURL } from 'node:url'
  * serves at /openapi.json) and the plugin SDK's (from its contract, data/sdk-contract.json). `pnpm reference` writes
  * both pages from those files; `pnpm reference --shade <checkout>` first takes the files from a SHADE checkout
  * (`pnpm openapi:export` and `shade/plugin-sdk/contract.json`). reference.test.ts fails while a page differs.
- * `pnpm openapi:check` (`--check`) fails while public/openapi.json is not the document SHADE exports today, read from
- * the SHADE checkout next to this one (`../shade`, or the one `--shade` names); without one it says so and passes.
+ * `pnpm reference:check` (`--check`) fails while public/openapi.json is not the document SHADE exports today, or
+ * data/sdk-contract.json is not SHADE's contract, read from the SHADE checkout next to this one (`../shade`, or the one
+ * `--shade` names); without one it says so and passes.
  */
 
 export const API_SOURCE = 'public/openapi.json'
@@ -112,20 +113,29 @@ export function staleOpenApi(shade: string, file = API_SOURCE): string | null {
   return `${file} is not the OpenAPI document SHADE exports today: run \`pnpm reference --shade ${shade}\` and commit it with the API reference.`
 }
 
+/** SHADE's plugin SDK contract, with LF line endings as every file here. */
+export const shadeContract = (shade: string): string => readFileSync(join(shade, 'shade/plugin-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n')
+
+/** Why `file` is not a SHADE checkout's plugin SDK contract, or null when it is (byte for byte, LF). */
+export function staleContract(shade: string, file = SDK_SOURCE): string | null {
+  if (readFileSync(file, 'utf8') === shadeContract(shade)) return null
+  return `${file} is not SHADE's plugin SDK contract (shade/plugin-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`
+}
+
 export function main(argv: readonly string[]): void {
   const at = argv.indexOf('--shade')
   if (argv.includes('--check')) {
     const shade = at === -1 ? '../shade' : argv[at + 1] ?? ''
     if (!existsSync(join(shade, 'apps/api'))) {
-      console.info(`${API_SOURCE} not checked: no SHADE checkout at ${shade}.`)
+      console.info(`${API_SOURCE} and ${SDK_SOURCE} not checked: no SHADE checkout at ${shade}.`)
       return
     }
-    const stale = staleOpenApi(shade)
-    if (stale) {
-      console.error(stale)
+    const stale = [staleOpenApi(shade), staleContract(shade)].filter(problem => problem !== null)
+    if (stale.length) {
+      stale.forEach(problem => console.error(problem))
       process.exitCode = 1
     } else {
-      console.info(`${API_SOURCE} is the OpenAPI document SHADE exports today.`)
+      console.info(`${API_SOURCE} is the OpenAPI document SHADE exports today, and ${SDK_SOURCE} its plugin SDK contract.`)
     }
     return
   }

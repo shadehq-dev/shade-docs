@@ -14,7 +14,7 @@ To build a client's own plugin from the first command to a server package, follo
 - [Admin screens and the site part](4.admin-and-site.md): where it appears in the admin, its site part, MCP tools.
 - [Content](5.content.md): its tables, collections, read models, paths, previews, rebuilds, media, accessibility,
   content services and form submissions.
-- [Background work and services](6.background-and-services.md): hooks, schedules, events, jobs, kv, webhooks, live
+- [Background work and services](6.background-and-services.md): core's events, schedules, events between plugins, jobs, kv, webhooks, live
   updates, files, notifications, processes, health, retention, consent, personal data and client programs.
 - [The website plugin's SDK](8.website-sdk.md): for a plugin that gives the website editor starter components, and how
   its data stays reachable without the website plugin.
@@ -75,7 +75,7 @@ Every server package (and, in development, every folder in `SHADE_DEV_PLUGINS`) 
 run, its permissions, routes, admin pages and collections are registered. The `plugins` table says which are on; admins switch them on the
 Plugins page (`plugins.manage`). A plugin that is off is unreachable, enforced on the server:
 - its actions are refused by `can`/`assertCan`, for admins too, so its sidebar entries and collections disappear;
-- its routes answer 404; its hooks, schedules and MCP tools stop; its site part's head is left out of the pages.
+- its routes answer 404; its schedules and MCP tools stop, and the events it hears wait; its site part's head is left out of the pages.
 
 A switch is announced to every process through Redis (the `plugins` message), which re-reads it at once, and every 60
 seconds in case a message was lost ([Redis and the ports](../12.redis.md#messages-replacing-polling)). `requires`

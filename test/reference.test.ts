@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference, staleOpenApi } from '../reference'
+import { API_PAGE, API_SOURCE, apiReference, SDK_PAGE, SDK_SOURCE, sdkReference, staleContract, staleOpenApi } from '../reference'
 
 const scratch = mkdtempSync(join(tmpdir(), 'docs-reference-'))
 afterAll(() => rmSync(scratch, { recursive: true, force: true }))
@@ -18,9 +18,25 @@ describe('the generated reference pages', () => {
     expect(read(SDK_PAGE)).toBe(sdkReference(JSON.parse(read(SDK_SOURCE))))
   })
 
-  // The SHADE checkout next to this one (the SHADE workspace's `shade/`); without one, pnpm openapi:check says so.
-  it.skipIf(!existsSync('../shade/apps/api'))('public/openapi.json is the document SHADE exports today (pnpm openapi:check)', () => {
+  // The SHADE checkout next to this one (the SHADE workspace's `shade/`); without one, pnpm reference:check says so.
+  it.skipIf(!existsSync('../shade/apps/api'))('public/openapi.json is the document SHADE exports today (pnpm reference:check)', () => {
     expect(staleOpenApi('../shade')).toBeNull()
+  })
+
+  it.skipIf(!existsSync('../shade/apps/api'))('data/sdk-contract.json is SHADE\'s plugin SDK contract (pnpm reference:check)', () => {
+    expect(staleContract('../shade')).toBeNull()
+  })
+
+  it('names the command that refreshes a stale SDK contract', () => {
+    const shade = join(scratch, 'contract-shade')
+    mkdirSync(join(shade, 'shade/plugin-sdk'), { recursive: true })
+    // SHADE's copy may have CRLF line endings on Windows; the docs' copy is LF.
+    writeFileSync(join(shade, 'shade/plugin-sdk/contract.json'), '{\r\n  "entries": {}\r\n}\r\n')
+    const file = join(scratch, 'sdk-contract.json')
+    writeFileSync(file, '{\n  "entries": {}\n}\n')
+    expect(staleContract(shade, file)).toBeNull()
+    writeFileSync(file, '{\n  "entries": { "server": {} }\n}\n')
+    expect(staleContract(shade, file)).toBe(`${file} is not SHADE's plugin SDK contract (shade/plugin-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`)
   })
 
   it('names the command that refreshes a stale OpenAPI document', () => {
