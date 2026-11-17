@@ -16,6 +16,8 @@ To build a client's own plugin from the first command to a server package, follo
   content services and form submissions.
 - [Background work and services](6.background-and-services.md): core's events, schedules, events between plugins, jobs, kv, webhooks, live
   updates, files, notifications, processes, health, retention, consent, personal data and client programs.
+- [Incoming webhooks](9.incoming-webhooks.md): verifying a provider's calls (Stripe, Standard Webhooks, plain HMAC,
+  fetching back), the replay window, rotating secrets and each delivery once.
 - [The website plugin's SDK](8.website-sdk.md): for a plugin that gives the website editor starter components, and how
   its data stays reachable without the website plugin.
 
