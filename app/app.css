@@ -1,31 +1,7 @@
 /*
- * Nuxt UI's "Mono" theme preset (ui.nuxt.com/theme), the same as the admin (apps/admin/app/assets/css/main.css).
- * Docus adds this file after Tailwind and Nuxt UI, so no imports here.
+ * SHADE's theme (fonts, radius, colours for light and dark, the contrast shades of decision 0016), generated from
+ * shade-brand/tokens.json; the admin has the same copy (apps/admin/app/assets/css/shade-theme.css). Don't edit it:
+ * `pnpm brand:check` in the workspace fails when it differs from the tokens.
+ * Docus adds this file after Tailwind and Nuxt UI, so they aren't imported here.
  */
-@theme {
-  --font-sans: 'Geist', sans-serif;
-  --font-mono: 'Geist Mono', monospace;
-}
-
-:root {
-  --ui-radius: 0.5rem;
-  --ui-primary: black;
-}
-
-:root, .light {
-  --ui-bg-muted: var(--ui-color-neutral-100);
-  --ui-bg-elevated: var(--ui-color-neutral-100);
-  --ui-bg-accented: var(--ui-color-neutral-200);
-  --ui-text: var(--ui-color-neutral-900);
-  --ui-text-highlighted: var(--ui-color-neutral-950);
-}
-
-.dark {
-  --ui-bg: var(--ui-color-neutral-950);
-  --ui-bg-muted: var(--ui-color-neutral-900);
-  --ui-bg-elevated: var(--ui-color-neutral-900);
-  --ui-bg-accented: var(--ui-color-neutral-800);
-  --ui-text: var(--ui-color-neutral-100);
-  --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-primary: white;
-}
+@import "./shade-theme.css";

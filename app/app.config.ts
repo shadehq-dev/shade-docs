@@ -1,5 +1,6 @@
-// Nuxt UI's "Mono" theme preset, as in the admin (apps/admin/app/app.config.ts); the colours are in app.css.
-const subtle = { defaultVariants: { variant: 'subtle' as const } }
+// SHADE's component overrides, generated from shade-brand/tokens.json with the colours in shade-theme.css; the admin has
+// the same copy (apps/admin/app/shade-theme.app-config.ts).
+import { shadeUi } from './shade-theme.app-config'
 
 export default defineAppConfig({
   seo: {
@@ -20,19 +21,5 @@ export default defineAppConfig({
   navigation: {
     sub: 'header'
   },
-  ui: {
-    colors: {
-      neutral: 'neutral'
-    },
-    input: subtle,
-    select: subtle,
-    textarea: subtle,
-    selectMenu: subtle,
-    inputMenu: subtle,
-    inputNumber: subtle,
-    inputTags: subtle,
-    inputDate: subtle,
-    inputTime: subtle,
-    pinInput: subtle
-  }
+  ui: shadeUi
 })
