@@ -152,7 +152,7 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 
 - `callUserRoute(plugin, path, options)`: a plugin's route on the user API, with the user's cookie for its
   user routes; see [Users: sign-in and plugins' routes](1.users.md).
-- `reportErrors({ userUrl, enabled?, maxPerPage? })`: the site's browser errors to SHADE's error
+- `reportErrors({ userUrl, enabled?, maxPerPage?, release? })`: the site's browser errors to SHADE's error
   log, where they show on the Errors screen as *Site*. Off until the site calls it, in the browser, once:
 
   ```ts
@@ -161,7 +161,8 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   ```
 
   It sends uncaught errors and unhandled promise rejections to `POST /api/v1/user/errors`: the name, message and
-  stack, and the page's path without its query string or hash. No cookies (`credentials: 'omit'`); a `text/plain`
+  stack, the page's path without its query string or hash, and `release` when given: the site build the page came
+  from (letters, digits and `._@+-`, at most 100), so a forwarded error points at the build that caused it. No cookies (`credentials: 'omit'`); a `text/plain`
   body with `keepalive`, so there is no preflight and a report still leaves while the page unloads. Each different
   error once, at most `maxPerPage` (5) per page load; it returns a function that stops. SHADE takes reports from the
   Site URL's origin only (other frontends are refused), at most 16 KB each and 30 per visitor address per ten minutes.
