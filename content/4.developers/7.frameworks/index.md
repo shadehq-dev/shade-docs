@@ -46,10 +46,10 @@ depends on the published packages, or links them from a SHADE checkout.
 
 ### Use-case starters
 
-Beside the minimal starters, which stay in all four frameworks, SHADE has starters for real kinds of sites. Each is
-written once, in Astro (the framework SHADE's own site uses), without the website plugin, and `pnpm test:starters`
-runs its tests and builds it. The pieces are the read client's and the framework packages' shared parts, so the same
-site in Next, Nuxt or SvelteKit uses the same calls in its own routes.
+Beside the minimal starters, which stay in all four frameworks, SHADE has starters for real kinds of sites and tools.
+Each is written once, in Astro (the framework SHADE's own site uses), without the website plugin, and `pnpm
+test:starters` runs its tests and builds it. The site starters use the read client's and the framework packages'
+shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in its own routes.
 
 - **`content-site`**: a blog or news site in the site's languages. Its articles are one public collection (`articles`,
   from the client's own plugin; its README has the definition). Every page is under its language (`/nl/…`, `/en/…`):
@@ -66,6 +66,19 @@ site in Next, Nuxt or SvelteKit uses the same calls in its own routes.
   - rebuild on publish: reads kept for five minutes, cleared by the rebuild route (`/shade-rebuild`, below) that
     *Settings → Other frontends* calls;
   - preview of drafts and releases at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
+- **`internal-tool`**: not a website but a small app for the team, on Astro with the Node server. It is a stock view
+  that lists one collection's items (`stock`, a title and a whole-number `quantity`, a collection without drafts that
+  the client's own plugin declares) and lets the team set a new count per row. It uses no read client and no website
+  plugin, and no SHADE package: it calls the data API (`/api/v1/data/collections/<slug>`, plain JSON over HTTP) on the
+  server only, with a data token (kind `data`, `write` on the collection):
+  - a page of items, 50 to a page: `GET /api/v1/data/collections/stock`;
+  - a save per row, sent with `baseVersionId` and `baseUpdatedAt` from the item as the page read it. When someone saved
+    in between, SHADE answers 409 and the page says so; it never overwrites;
+  - a password for the tool (`TOOL_PASSWORD`, HTTP Basic, any user name). Without one it answers nobody, except under
+    `astro dev`. Serve it over HTTPS;
+  - who may do what: the token holds what both the token and its member's role allow. Take the stock away from the
+    member's role and the tool can no longer save at its next request; a member whose custom role limits the stock to
+    "Only their own" makes a token that changes only their own items.
 
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
 own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
