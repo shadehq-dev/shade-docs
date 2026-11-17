@@ -1,6 +1,8 @@
 # Engineering principles
 
-These rules apply to every change in this repo. They sit on top of the project's own conventions in AGENTS.md; when the two disagree, the project conventions win.
+These rules apply to every change in this repo. They sit on top of the project's own conventions in its AGENTS.md or CLAUDE.md; when the two disagree, the project conventions win.
+
+One source: SHADE's `engineering-principles.md`. The SHADE workspace copies it into the docs, the site, the official plugins and itself (`pnpm copies --write`), and its `pnpm test` fails while a copy differs: change it in SHADE, not in a copy.
 
 ## Before changing code
 
@@ -20,6 +22,8 @@ These rules apply to every change in this repo. They sit on top of the project's
 
 **Small batches.** One concern per change. Don't refactor unrelated code in the same change; mention it in the summary instead.
 
+**No live data before 0.1.0.** Until 0.1.0 is released there are no instances to protect, so a schema change is a plain generated migration, an old name is renamed in place (no alias, no kept stored name, no conversion of rows, no test on data), and the migration history is squashed again just before 0.1.0. From 0.1.0 on, the full rules apply.
+
 ## Structure
 
 **DRY (Don't Repeat Yourself), with the Rule of Three.** Don't duplicate knowledge that already exists in the repo. But don't extract a shared abstraction until the same thing appears a third time; two similar pieces of code are cheaper than the wrong abstraction.
@@ -29,6 +33,8 @@ These rules apply to every change in this repo. They sit on top of the project's
 **Separation of Concerns.** Keep data access, business logic and presentation in their own layers, following the boundaries this repo already has.
 
 **Composition over Inheritance.** Prefer small functions and composables over class hierarchies and base classes.
+
+**Tests in a mirrored tree.** Tests live outside the code that runs, in a `test/` folder at each package's root that mirrors the source path: in SHADE `src/x/y.ts` is tested by `test/x/y.test.ts`, in a plugin `server/cart.ts` by `test/server/cart.test.ts`, and in the site `src/lib/sitemap.ts` by `test/src/lib/sitemap.test.ts`. A test goes where the file it would fail for is; one that fits no single file goes in a named folder of `test/` (`sweep/`, `flows/`, `contract/`, `migrations/`, `checks/`), not a made-up mirror. Helpers and fixtures only tests use go in `test/testing/`, and the name is `fixtures`. What a package exports for others, such as a testing entry, stays in its source. Browser tests stay in `e2e/`.
 
 ## Safety
 
