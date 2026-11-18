@@ -276,7 +276,8 @@ export default defineConfig({ integrations: [shade()] })
 - `@shadestack/astro`: everything of `@shadestack/client`.
 - `@shadestack/astro/site`: the consent banner (`ConsentBanner`, restyled by the site's `--consent-*` variables), its
   footer link (`ConsentSettingsLink`) and `ConsentGate` for a plugin's head part that waits for consent (see
-  [The consent banner](#the-consent-banner)), `Image` and `siteWords`. The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
+  [The consent banner](#the-consent-banner)) and `Image`. The skip link in your frame says `site.words.skipLink`
+  (see [The site's words](#the-sites-words)). The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
   `.footer`), rendered with `ShadeTree` like the page.
 - `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware: the site's policy (styles
   by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin. Give it to the route with and without a
@@ -328,6 +329,23 @@ both `_redirects` formats and the Edge Function as the generated module), `packa
 dev`) and its browser tests on the Worker with the islands from its Node server (`pnpm test:e2e:cloudflare`), and
 SHADE's site through `e2e/site-tests`.
 
+## The site's words
+
+The few words SHADE's own parts on a site say themselves come with the site data, in its language: `site.words`
+(SHADE decision 0005 point 7). They are SHADE's language files' `site` texts, so a language is one more file in SHADE,
+and the packages show what they're given; none of them chooses a language.
+
+| Word | Where it shows |
+| --- | --- |
+| `skipLink` | your frame's skip link, and the `shade:skip-link` widget without a label |
+| `close`, `navigation`, `menu`, `colourMode`, `light`, `dark`, `pauseMotion` | the widgets' own words, where the editor gave none |
+| `consent.*` | the consent banner and its footer link |
+| `embed.*` | an embed's notice |
+
+Each word is the page's language's, else its primary language's (`de` for `de-AT`), the site's default language's or
+English's, word by word. `renderInputFor` gives the rendering core the words; a page rendered without them leaves out
+the widgets that would need a word, with an issue that says so.
+
 ## The consent banner
 
 One banner for every framework (SHADE decision 0018 point 6): `@shadestack/client/consent` writes its markup and runs
@@ -337,10 +355,13 @@ the footer: a page without the link shows a floating *Privacy settings* button o
 
 | Framework | Banner | Footer link | Stylesheet |
 | --- | --- | --- | --- |
-| Astro | `<ConsentBanner categories={site.consent} locale={locale} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/astro/site` | `<ConsentSettingsLink locale={locale} />` | included |
-| Next | `<ConsentBanner categories={site.consent} locale={locale} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/next` | `<ConsentSettingsLink locale={locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
-| Nuxt | `<ShadeConsentBanner :categories="site.consent" :locale="locale" :configuration="site.consentConfiguration" :user-api-url="userApiUrl" />` (the module registers it) | `<ShadeConsentSettingsLink :locale="locale" />` | added by the module |
-| SvelteKit | `<ConsentBanner categories={site.consent} {locale} configuration={site.consentConfiguration} {userApiUrl} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink {locale} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Astro | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/astro/site` | `<ConsentSettingsLink words={site.words.consent} />` | included |
+| Next | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/next` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Nuxt | `<ShadeConsentBanner :categories="site.consent" :words="site.words.consent" :configuration="site.consentConfiguration" :user-api-url="userApiUrl" />` (the module registers it) | `<ShadeConsentSettingsLink :words="site.words.consent" />` | added by the module |
+| SvelteKit | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} {userApiUrl} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
+
+The banner says the site data's words (`site.words.consent`) in the page's language: fetch the site data in that
+language (see [The site's words](#the-sites-words)).
 
 - The three buttons look the same; each category shows why it is asked, where it loads from, its cookies and how long
   they live, and the outside party's privacy statement.
@@ -352,7 +373,7 @@ the footer: a page without the link shows a floating *Privacy settings* button o
 - Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
 - **An outside video or map** waits behind a notice until the visitor allows its category: the website editor's
   `shade:embed` widget does this on its own, and a page written by hand uses
-  `consentEmbedHtml({ category, url, title, ratio }, site.consent, locale)` from `@shadestack/client/consent` (empty when
+  `consentEmbedHtml({ category, url, title, ratio }, site.consent, site.words.embed)` from `@shadestack/client/consent` (empty when
   the address is not one of the category's hosts). *Load this one* makes that frame only; *Always allow* keeps the
   category in the visitor's choice (`window.shadeConsent.grant(key)`). The frame is lazy, named by the title, sandboxed
   and from a host the category names; the site's `frame-src` comes from the plugin's site sources.
