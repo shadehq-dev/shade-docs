@@ -141,7 +141,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | --- | --- | --- |
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
 | [Forms](5.services/2.forms.md) | The form builder and its submissions | Capability |
-| [Calendars](5.services/4.scheduling.md) | Opening hours and free time slots | Core |
+| [Opening hours](5.services/4.scheduling.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
 
 ## Plugins
 
