@@ -18,6 +18,8 @@ To build a client's own plugin from the first command to a server package, follo
   updates, files, notifications, processes, health, retention, consent, personal data and client programs.
 - [Incoming webhooks](9.incoming-webhooks.md): verifying a provider's calls (Stripe, Standard Webhooks, plain HMAC,
   fetching back), the replay window, rotating secrets and each delivery once.
+- [Calls between plugins](11.calls-between-plugins.md): `provides` and `callPlugin`, with the payments plugin as the
+  example, and the events the plugin that offers the calls sends back.
 - [Connecting accounts with OAuth2](10.oauth.md): the manifest part `oauth`, an admin connecting an account, and
   calling the provider's API with tokens SHADE keeps, refreshes and revokes.
 - [The website plugin's SDK](8.website-sdk.md): for a plugin that gives the website editor starter components, and how
@@ -28,8 +30,8 @@ collections, MCP tools, lifecycle hooks and schedules — without touching core.
 reaches an instance as a signed package; the [SHADE workspace](1.sdk-and-tooling.md#the-shade-workspace) joins the repositories for work.
 The official plugins are website (`shadehq-dev/shade-plugin-website`, in the workspace at `plugins/website`),
 appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collections) and analytics
-(`plugins/analytics`, with a head part on the site) and error forwarding (`plugins/error-forwarding`, the `errorForwarding` part). The website plugin's repository is public from the first stable
-release; the other three stay private and reach an instance as signed packages. Core
+(`plugins/analytics`, with a head part on the site), error forwarding (`plugins/error-forwarding`, the `errorForwarding` part) and payments (`plugins/payments`, calls to the plugins that take money). The website plugin's repository is public from the first stable
+release; the others stay private and reach an instance as signed packages. Core
 never names a plugin: see [Core never knows a plugin](#core-never-knows-a-plugin).
 
 ## Layout

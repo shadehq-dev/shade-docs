@@ -44,7 +44,7 @@ being shown opens by itself. Reviews has two tabs, **Reviews** and **AI changes*
 
 **Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
 work** at its top, in five groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
-retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email, payments,
+retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email,
 webhooks, client programs), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
 and **Records** (personal data, audit log, errors). Only what you may open is listed; with nothing to open, there is no
 Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
@@ -80,7 +80,7 @@ show the exact moment. A date without a time (a date field) is the same day ever
 Every feature belongs to one of three layers:
 
 - **Core**: what every site needs, always there.
-- **Capability**: something core gives plugins to build on, such as email or payments, set up once on its own screen.
+- **Capability**: something core gives plugins to build on, such as email or webhooks, set up once on its own screen.
   It stays dormant until something uses it.
 - **Plugin**: an optional feature that an admin switches on and off per client.
 
@@ -140,7 +140,6 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
-| [Payments](5.services/3.payments.md) | Mollie checkout and refunds | Capability |
 | [Opening hours](5.services/4.scheduling.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
 
 ## Plugins
@@ -150,6 +149,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Plugins](6.plugins/1.managing.md) | Switching plugins on and off, settings, the guided turn-off, uninstall | Core |
 | [Appointments](6.plugins/2.appointments.md) | Visitors book a time | Plugin |
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Plugin |
+| [Payments](6.plugins/8.payments.md) | Mollie checkout and refunds for the plugins that take money | Plugin |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
 | [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Plugin |
 | [Forms](6.plugins/9.forms.md) | Forms built in the admin, their submissions and an inbox | Plugin |

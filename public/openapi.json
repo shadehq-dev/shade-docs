@@ -1461,45 +1461,6 @@
         }
       }
     },
-    "/api/v1/user/payments/webhook": {
-      "post": {
-        "summary": "The payment provider's webhook; it only names a payment, which is fetched again",
-        "tags": [
-          "User"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {}
-            }
-          }
-        },
-        "security": [],
-        "responses": {
-          "500": {
-            "description": "Failed in a way SHADE did not expect: `{ error: { code: INTERNAL, message } }`; recorded in its error log"
-          },
-          "503": {
-            "description": "Not now: `{ error: { code: UNAVAILABLE, message } }` while starting, in maintenance mode, without Redis, too busy, or while an outside service it needs is failing. Try again after `Retry-After`",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before trying again",
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            }
-          },
-          "2XX": {
-            "description": "Done; JSON unless said otherwise"
-          },
-          "4XX": {
-            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
-          }
-        }
-      }
-    },
     "/api/v1/data/collections/{slug}": {
       "get": {
         "summary": "Entries of a collection, drafts included",
