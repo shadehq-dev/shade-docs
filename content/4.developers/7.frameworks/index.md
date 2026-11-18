@@ -66,6 +66,13 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - rebuild on publish: reads kept for five minutes, cleared by the rebuild route (`/shade-rebuild`, below) that
     *Settings → Other frontends* calls;
   - preview of drafts and releases at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
+- **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
+  plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
+  (`GET /api/v1/user/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
+  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser with
+  `callUserRoute` to `POST /api/v1/user/forms/submit`, so SHADE's spam check and its limit per address count the
+  visitor. A sent form lands in the forms inbox in the admin. The page says how it went in a live region; its README has the
+  details.
 - **`internal-tool`**: not a website but a small app for the team, on Astro with the Node server. It is a stock view
   that lists one collection's items (`stock`, a title and a whole-number `quantity`, a collection without drafts that
   the client's own plugin declares) and lets the team set a new count per row. It uses no read client and no website

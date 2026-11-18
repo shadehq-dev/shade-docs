@@ -17,8 +17,8 @@ The pages are written from the code and updated together with it.
 
 ## The dashboard
 
-The dashboard is a set of modules: core's greeting with quick actions, **Waiting for you** (unread form submissions and
-what waits for review), **Edited lately** (the ten entries changed last, by anyone, with who changed each and when;
+The dashboard is a set of modules: core's greeting with quick actions, **Waiting for you** (what waits for review, and what plugins add,
+such as unread form submissions), **Edited lately** (the ten entries changed last, by anyone, with who changed each and when;
 only entries you may open, never one in the trash) and **Waiting for review** (the review queue's first requests; added
 from the list), and the
 plugins' (the website's pages waiting to be published and its builds, the shop's orders to ship, the appointments
@@ -36,8 +36,8 @@ changes unsaved asks first.
 
 ![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
 
-The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with form submissions and
-reviews (with a count of what waits); the **Content**, its groups (**Content**, and **Website** with the website plugin's
+The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with reviews and, with the forms plugin, form submissions
+(with a count of what waits); the **Content**, its groups (**Content**, and **Website** with the website plugin's
 pages, menu, footer and posts), releases and media; then each plugin's screens under its own name (the website's look
 and builds under **Site**). Groups open and close; the browser remembers which are open, and the group of the screen
 being shown opens by itself. Reviews has two tabs, **Reviews** and **AI changes**: one queue.
@@ -140,7 +140,6 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
-| [Forms](5.services/2.forms.md) | The form builder and its submissions | Capability |
 | [Payments](5.services/3.payments.md) | Mollie checkout and refunds | Capability |
 | [Opening hours](5.services/4.scheduling.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
 
@@ -153,6 +152,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Plugin |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
 | [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Plugin |
+| [Forms](6.plugins/9.forms.md) | Forms built in the admin, their submissions and an inbox | Plugin |
 | [Programs](6.plugins/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
 ## AI

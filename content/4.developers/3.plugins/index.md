@@ -13,7 +13,7 @@ To build a client's own plugin from the first command to a server package, follo
 - [Routes](3.routes.md): its API routes, raw bodies for webhooks, and outside hosts.
 - [Admin screens and the site part](4.admin-and-site.md): where it appears in the admin, its site part, MCP tools.
 - [Content](5.content.md): its tables, collections, read models, paths, previews, rebuilds, media, accessibility,
-  content services and form submissions.
+  content services and the events other plugins raise.
 - [Background work and services](6.background-and-services.md): core's events, schedules, events between plugins, jobs, kv, webhooks, live
   updates, files, notifications, processes, health, retention, consent, personal data and client programs.
 - [Incoming webhooks](9.incoming-webhooks.md): verifying a provider's calls (Stripe, Standard Webhooks, plain HMAC,
@@ -69,8 +69,8 @@ word too (Open Graph's `og:type`, "the website" in a sentence), so it is flagged
 namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugins/website`). Core's own tests use neutral
 names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/test/testing/fixtures/plugins` (`package-probe`,
 a plugin with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
-content in a json field, a menu and posts with item pages and an address source, for the content tests now that the built-in
-collections are forms only).
+content in a json field, a menu and posts with item pages and an address source, for the content tests, since core has no built-in
+collections).
 `test/scripts/plugin-names.test.ts` tests the rule.
 
 ## Turning a plugin on and off
