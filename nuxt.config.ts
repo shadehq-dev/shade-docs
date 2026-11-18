@@ -2,8 +2,8 @@ import { prepareDocsMarkdown } from './markdown'
 
 /**
  * SHADE's documentation site: Docus (Nuxt + Nuxt UI + Nuxt Content) over the Markdown in `content/` (see
- * content.config.ts). A static build (`pnpm generate`) published as a Worker's static assets (wrangler.jsonc) behind
- * Cloudflare Access; content/6.contributing/2.docs-site.md describes the setup.
+ * content.config.ts). A static build (`pnpm generate`) published as a Worker's static assets (wrangler.jsonc), open to
+ * everyone since 18 November 2026; content/6.contributing/2.docs-site.md describes the setup.
  */
 export default defineNuxtConfig({
   extends: ['docus'],
@@ -20,12 +20,11 @@ export default defineNuxtConfig({
       ctx.file.body = prepareDocsMarkdown(ctx.file.body, ctx.file.id.slice(ctx.file.id.indexOf('/') + 1))
     }
   },
-  // Private documentation behind Cloudflare Access: no indexing, no MCP endpoint, no generated share images.
+  // Public: Docus's defaults let crawlers in, list every page in sitemap.xml and render a share image per page at
+  // build time. No MCP endpoint: it is a server route, and these docs are static files (llms.txt serves AI tools).
   llms: { domain: 'https://docs.shadehq.dev', title: 'SHADE', description: 'SHADE documentation' },
   mcp: { enabled: false },
-  ogImage: { enabled: false },
   // Always plain static files. On Cloudflare's build (WORKERS_CI) Nitro would otherwise pick its Workers preset,
   // switch Nuxt Content to a D1 database and redirect wrangler to a server entry that a static build never has.
-  nitro: { preset: 'static' },
-  robots: { groups: [{ userAgent: '*', disallow: ['/'] }] }
+  nitro: { preset: 'static' }
 })

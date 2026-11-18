@@ -4,7 +4,7 @@
 
 The documentation of [SHADE](https://github.com/shadehq-dev/shade), which runs underneath client systems,
 and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
-are built into a docs site (for now published behind Cloudflare Access, not yet open to everyone).
+are built into a docs site (published at https://docs.shadehq.dev).
 
 > **Status: pre-release.** SHADE is under active development and not ready for production use yet; the docs describe
 > it as it is on `main`.
