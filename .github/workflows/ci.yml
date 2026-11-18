@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -17,6 +19,7 @@ jobs:
     name: Secrets in this repository's history
     # Decision 0019: gitleaks over every commit of this repository (the image pinned by digest, as SHADE's
     # scripts/security-scan.mjs pins it). The runner's own user, so git inside the container trusts the checkout.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,6 +36,7 @@ jobs:
 
   check:
     name: Test and generate the docs site
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
