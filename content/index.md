@@ -1,71 +1,119 @@
 ---
 title: Home
-description: What SHADE can do, how it is built and how to run it.
+description: "How to run, use and build on SHADE: working in the admin, running an instance and writing plugins."
 ---
 
 ::u-page-hero
+---
+ui:
+  wrapper: text-left
+  headline: font-mono text-xs font-medium uppercase tracking-wider text-muted
+  title: max-w-3xl text-4xl sm:text-6xl tracking-tighter
+  description: max-w-2xl
+  links: w-full max-w-xl justify-start gap-y-4
+---
+#headline
+SHADE documentation
+
 #title
-SHADE
+How to run, use and build on SHADE.
 
 #description
-Self-Hosted Adaptive Data Engine. It runs underneath client systems: accounts, permissions, the admin, the API,
-the audit log and security are built in; each project adds a plugin and a frontend. Website editing is one optional
-plugin: pages are edited in the admin and rendered by a fully static Astro site. Each business gets an instance of its
-own and owns it outright: no licence keys, and any competent developer can take it over. SHADE needs no outside
-service to run; every outside call is the business's choice.
+Content, a website, bookings and a shop for a business, in one admin the business owns. SHADE is self-hosted. These
+pages cover working in the admin, running an instance and writing plugins.
 
 #links
-  :::u-button
-  ---
-  to: /guide
-  size: xl
-  trailing-icon: i-lucide-arrow-right
-  ---
-  For admins and editors
-  :::
+  :u-content-search-button{label="Search the docs" size="xl" :collapsed="false" class="w-full"}
 
-  :::u-button
-  ---
-  to: /start/try-it-locally
-  size: xl
-  color: neutral
-  variant: subtle
-  trailing-icon: i-lucide-arrow-right
-  ---
-  For developers and operators
+  :::div{class="flex flex-wrap items-center gap-2 text-sm text-muted"}
+  Often looked up:
+  :u-button{to="/start/try-it-locally" label="Try it locally" size="sm" variant="outline" color="neutral"}
+  :u-button{to="/guide/website/visual-editor" label="The visual editor" size="sm" variant="outline" color="neutral"}
+  :u-button{to="/run/updating-and-backups" label="Backups" size="sm" variant="outline" color="neutral"}
+  :u-button{to="/developers/plugins" label="Writing a plugin" size="sm" variant="outline" color="neutral"}
   :::
 ::
 
 ::u-page-section
 ---
-title: For admins and editors
-description: Working in the admin. No code, no servers.
+title: Where to start
+ui:
+  container: py-12 sm:py-16 lg:py-16
+  header: text-left
+  title: text-left text-2xl sm:text-3xl lg:text-4xl
+  description: text-left
+---
+  :::u-page-grid{class="lg:grid-cols-2"}
+    ::::u-page-card
+    ---
+    title: I work in the admin
+    description: "For admins and editors: pages, content, media, bookings and orders. No code, no servers."
+    ---
+    1. [Concepts](/start/concepts): plugins, the team, the website and its site.
+    2. [The visual editor](/guide/website/visual-editor): building a page from elements and components.
+    3. [Publishing](/guide/publishing/publishing): drafts, reviews and what goes live when.
+
+    [The full guide](/guide)
+    ::::
+
+    ::::u-page-card
+    ---
+    title: I build or run instances
+    description: "For developers and operators: running an instance for a business, frontends, plugins and the code itself."
+    variant: subtle
+    ---
+    1. [Try it locally](/start/try-it-locally): the admin and the API in about five minutes.
+    2. [Setting up an instance](/run/coolify): Coolify, its services and domains, and the first admin.
+    3. [Writing a plugin](/developers/plugins): tables, routes, admin screens and permissions.
+
+    [Architecture](/developers/architecture)
+    ::::
+  :::
+::
+
+::u-page-section
+---
+title: SHADE on your own machine
+orientation: horizontal
+ui:
+  container: py-12 sm:py-16 lg:py-16
+  header: text-left
+  title: text-left text-2xl sm:text-3xl lg:text-4xl
+  description: text-left
+---
+#description
+The admin and the API, with Postgres and Redis in Docker. It takes about five minutes and needs Node, pnpm and
+Docker, and no account anywhere. Then open `http://localhost:3000` and sign in with the account you just made.
+[The full walkthrough](/start/try-it-locally) says what each step does and what to do when one fails.
+
+#default
+  ```bash
+  git clone https://github.com/shadehq-dev/shade.git
+  cd shade
+  pnpm install
+  docker compose up -d --wait postgres redis
+  pnpm db:migrate
+  pnpm create-admin
+  pnpm dev
+  ```
+::
+
+::u-page-section
+---
+title: Common tasks
+ui:
+  container: py-12 sm:py-16 lg:py-16
+  header: text-left
+  title: text-left text-2xl sm:text-3xl lg:text-4xl
+  description: text-left
 ---
   :::u-page-grid
     ::::u-page-card
     ---
-    to: /start/concepts
-    icon: i-lucide-lightbulb
-    title: Concepts
-    description: "The ideas behind SHADE: plugins, the team and users, the website and its site, tokens."
-    ---
-    ::::
-
-    ::::u-page-card
-    ---
-    to: /guide
-    icon: i-lucide-book-open
-    title: Guide
-    description: "Every feature: what you can do, who may do it, the screens and the rules."
-    ---
-    ::::
-
-    ::::u-page-card
-    ---
-    to: /guide/website/visual-editor
-    icon: i-lucide-pen-tool
-    title: The visual editor
-    description: "Building pages from elements and components, styling and publishing them."
+    to: /guide/website/pages
+    icon: i-lucide-file-plus
+    title: Add a page
+    description: And put it in the site's navigation.
     ---
     ::::
 
@@ -73,25 +121,17 @@ description: Working in the admin. No code, no servers.
     ---
     to: /guide/ai/connecting
     icon: i-lucide-bot
-    title: Connecting an AI assistant
-    description: "Letting an AI assistant write drafts over MCP, with a person reviewing."
+    title: Connect an AI assistant
+    description: It writes drafts over MCP; a person reviews them.
     ---
     ::::
-  :::
-::
 
-::u-page-section
----
-title: For developers and operators
-description: Running instances, building frontends and plugins, and the code itself.
----
-  :::u-page-grid
     ::::u-page-card
     ---
-    to: /start/try-it-locally
-    icon: i-lucide-rocket
-    title: Try it locally
-    description: "SHADE on your own machine in a few minutes: the admin and the API, with Postgres and Redis in Docker."
+    to: /guide/content/languages
+    icon: i-lucide-languages
+    title: Add a language
+    description: Translate pages and content.
     ---
     ::::
 
@@ -99,17 +139,17 @@ description: Running instances, building frontends and plugins, and the code its
     ---
     to: /run/coolify
     icon: i-lucide-server
-    title: Setting up an instance
-    description: "Running a client instance on Coolify: services, domains, settings and the first admin."
+    title: Set up an instance
+    description: On Coolify or on a server of your own.
     ---
     ::::
 
     ::::u-page-card
     ---
-    to: /developers/architecture
-    icon: i-lucide-layers
-    title: Architecture
-    description: "The runtime picture, packages, dependency rules and how a request flows."
+    to: /run/updating-and-backups
+    icon: i-lucide-database-backup
+    title: Update and back up
+    description: Releases, backups and restoring one.
     ---
     ::::
 
@@ -117,8 +157,121 @@ description: Running instances, building frontends and plugins, and the code its
     ---
     to: /developers/plugins
     icon: i-lucide-puzzle
-    title: Writing a plugin
-    description: "Adding a switchable feature: tables, routes, admin screens, starter components and permissions."
+    title: Write a plugin
+    description: From the template to its admin screens.
+    ---
+    ::::
+  :::
+::
+
+::u-page-section
+---
+title: Official plugins
+ui:
+  container: py-12 sm:py-16 lg:py-16
+  header: text-left
+  title: text-left text-2xl sm:text-3xl lg:text-4xl
+  description: text-left
+---
+#description
+Each one is switched on per instance: [turning plugins on and off](/guide/plugins/managing).
+
+#default
+  :::u-page-grid{class="sm:grid-cols-2 lg:grid-cols-5"}
+    ::::u-page-card
+    ---
+    to: /guide/website/website
+    title: Website
+    description: Pages, the visual editor and a static site.
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /guide/plugins/shop
+    title: Shop
+    description: Products, orders, payments and VAT.
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /guide/plugins/appointments
+    title: Appointments
+    description: Services, free times and bookings.
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /guide/plugins/analytics
+    title: Analytics
+    description: Visits and goals, without cookies.
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /guide/plugins/error-forwarding
+    title: Error forwarding
+    description: Errors to an error server of your own.
+    ---
+    ::::
+  :::
+::
+
+::u-page-section
+---
+title: The project
+ui:
+  container: py-12 sm:py-16 lg:py-16
+  header: text-left
+  title: text-left text-2xl sm:text-3xl lg:text-4xl
+  description: text-left
+---
+  :::u-page-grid{class="sm:grid-cols-2 lg:grid-cols-5"}
+    ::::u-page-card
+    ---
+    to: /project/roadmap
+    title: Roadmap
+    description: What comes next.
+    variant: subtle
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /project/changelog
+    title: Changelog
+    description: What changed in each release.
+    variant: subtle
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /project/decisions
+    title: Decisions
+    description: Why SHADE is built the way it is.
+    variant: subtle
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /project/known-issues
+    title: Known issues
+    description: What doesn't work yet.
+    variant: subtle
+    ---
+    ::::
+
+    ::::u-page-card
+    ---
+    to: /security/reporting
+    title: Report a vulnerability
+    description: Privately, first.
+    variant: subtle
     ---
     ::::
   :::
