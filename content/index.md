@@ -10,8 +10,9 @@ SHADE
 #description
 Self-Hosted Adaptive Data Engine. It runs underneath client systems: accounts, permissions, the admin, the API,
 the audit log and security are built in; each project adds a plugin and a frontend. Website editing is one optional
-plugin: pages are edited in the admin and rendered by a fully static Astro site. Each client gets their own instance and
-owns it outright: no licence keys, no external services, and any competent developer can take it over.
+plugin: pages are edited in the admin and rendered by a fully static Astro site. Each business gets an instance of its
+own and owns it outright: no licence keys, and any competent developer can take it over. SHADE needs no outside
+service to run; every outside call is the business's choice.
 
 #links
   :::u-button
