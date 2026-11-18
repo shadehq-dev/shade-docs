@@ -226,7 +226,7 @@ content="no-referrer">` too), and never log the address. The content-site starte
 
 A page rendered per request already reads SHADE every time; the rebuild route is for what the framework keeps
 (Next.js's cache, Nuxt's cached routes). A prerendered or exported site, in any framework, needs a new build instead:
-point the build hook at the host's deploy hook (Vercel, Netlify and Cloudflare Pages each give one).
+point the build hook at the host's deploy hook (Vercel, Netlify and Cloudflare each give one).
 
 ## `@shadestack/astro`
 
@@ -250,23 +250,26 @@ export default defineConfig({ integrations: [shade()] })
   or `style` attribute anywhere else in the body is blocked, so a frontend's own inline code goes in the `<head>` or
   in a file). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
   their site parts in `astro dev`.
-- `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare-pages'` or
-  `'netlify'`, or `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and `SITE_SERVER_URL`). Last in the
-  build, after the Content-Security-Policy, it writes into the uploaded folder `_headers` (the Caddyfile's security
-  and cache headers, and the media library's SVG policy on `/media/*.svg`), `_redirects` (the site's redirects in the host's format; on Netlify also a not-found rule per
-  language), `<language>/404.html` beside each `<language>/404/index.html`, and on Cloudflare Pages `_worker.js` with
-  `_routes.json` for the two forwarded paths (`/api/v1/user/*`, `/_server-islands/*`); it removes `redirects*.caddy`.
-  On Netlify it writes the forwarding as an Edge Function in the site's root instead, outside the uploaded folder:
-  `.netlify/v1/edge-functions/shade-forward.js` (Netlify's Frameworks API folder), declared inline for the two paths.
-  Both are one fetch handler, `static-host/worker.js` in `@shadestack/astro`, copied into the host's wrapper with
-  the targets; each reads `SHADE_PROXY_SECRET` from the host's runtime environment (the worker's `env`,
-  `Netlify.env`) and takes the visitor's address from the host (`CF-Connecting-IP`, `context.ip`), never from a file
-  or a header the visitor sent. It reads the pages and redirects from SHADE (the website plugin's `/pages` and
+- `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare'` (Workers
+  with static assets) or `'netlify'`, or for Netlify `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and
+  `SITE_SERVER_URL`). Last in the build, after the Content-Security-Policy, it writes into the uploaded folder
+  `_headers` (the Caddyfile's security and cache headers, and the media library's SVG policy on `/media/*.svg`),
+  `_redirects` (the site's redirects in the host's format; on Netlify also a not-found rule per language) and
+  `<language>/404.html` beside each `<language>/404/index.html`; it removes `redirects*.caddy`. On Cloudflare the
+  Worker is `@shadestack/cloudflare`'s, set up in the site's `wrangler.jsonc`, not in the build; the build warns
+  without `SHADE_ISLAND_SECRET`. On Netlify it writes the forwarding as an Edge Function in the site's root,
+  outside the uploaded folder: `.netlify/v1/edge-functions/shade-forward.js` (Netlify's Frameworks API folder),
+  declared inline for the two paths (`/api/v1/user/*`, `/_server-islands/*`). The forwarding is one fetch handler,
+  `@shadestack/client/forward`, which the Cloudflare Worker imports and the Edge Function carries copied with its
+  targets; each reads `SHADE_PROXY_SECRET` from the host's runtime environment (the Worker's `env`, `Netlify.env`)
+  and takes the visitor's address from the host (`CF-Connecting-IP`, `context.ip`), never from a file or a header
+  the visitor sent. It reads the pages and redirects from SHADE (the website plugin's `/pages` and
   `/redirects`). Opt-in, not always on: the two hosts' files differ, and a build served by Caddy must not carry a
-  worker or files Caddy would serve. See [Hosting the site on Cloudflare Pages or
-  Netlify](../../2.run/3.static-hosts.md).
+  worker or files Caddy would serve. See [Hosting the site on a static
+  host](../../2.run/3.static-hosts.md).
 - `@shadestack/astro/redirects`: the redirects in each format, one filter for all (not a page's path, not the home
-  page, not the paths the site's server answers itself: `/api/`, `/_server-islands/`, `/_astro/` and `/preview`,
+  page, not the paths the site's server answers itself: `/api/`, `/_server-islands/`, `/shade-island`, `/_astro/` and
+  `/preview`,
   nothing the server could misread): `caddyRedirects` (the site's `redirects.caddy` page), `cloudflareRedirects` and
   `netlifyRedirects`. An old path with `*` is a pattern to each server, so it gets no rule (its meta-refresh page still
   works).
@@ -297,22 +300,33 @@ applyCacheHeaders(Astro, result)
 <Layout><ShadeTree result={result} /></Layout>
 ```
 
-**The Cloudflare Pages worker** (`packages/astro/src/static-host/worker.js`) is plain JavaScript with no imports,
-type-checked through JSDoc, and copied into the build as `_worker.js` with its two addresses (`workerFile`). Its
-`forward(request, targets, fetch, proxySecret)` is a fetch handler that returns null for paths it does not forward, so
-it is tested with `Request` and `Response` objects. `proxySecret` is the Pages project's `SHADE_PROXY_SECRET`, read
-from the module worker's `env` per request and never written into the file; it goes to the user API only, with
-`CF-Connecting-IP` as `X-Shade-Client-Ip`, and the worker drops both headers when a visitor sends them (`worker.test.ts`). Why a worker in the build (Pages' advanced mode) and not a `functions/`
-folder: Cloudflare compiles `functions/` from the project's root, next to the output, while `_worker.js` lives in
-the uploaded folder, so `wrangler pages deploy site/dist/client` takes everything in one step, and `_routes.json`
-keeps static requests away from it.
+**Server islands on a static host.** With `SHADE_ISLAND_SECRET` in the build's environment, a page's per-visitor
+parts are sealed (`deferServerIslands` of `@shadestack/client/islands`, as Next, Nuxt and SvelteKit do) instead of
+Astro's `server:defer`: `ShadeTree` writes their placeholders, and a page that has some loads
+`@shadestack/render/server-islands` in its own chunk, which fills them from the island route: at the address in the
+head's `<meta name="shade-island-url">` (`SHADE_ISLAND_URL`, the site's Node server on the instance, asked with
+`credentials: 'include'`), else on the page's own origin. The route is `serverIslandRoute(env, { siteOrigin })`:
+with `siteOrigin` it also answers that origin from another address of the same site (`Sec-Fetch-Site: same-site` and
+exactly that `Origin`), with CORS and credentials. SHADE's site seals in `src/lib/page.ts` and serves the route in
+`src/pages/shade-island.ts`, with Astro's `site` as `siteOrigin`.
+
+**The Cloudflare Worker** (`@shadestack/cloudflare`, `packages/cloudflare/src/worker.ts`) renders nothing personal:
+`/api/v1/user/*` is `forward` (`@shadestack/client/forward`) to `USER_API_URL` when it is set, `404` otherwise;
+everything else is the assets binding. Its answers get the site's security headers, which `_headers` doesn't reach.
+The template (`template/wrangler.jsonc`, `template/worker.ts`) runs it first for that path only (`run_worker_first`).
+`forward(request, targets, options)` returns null for paths it does not forward, so it is tested with `Request` and
+`Response` objects; `proxySecret` is read from the Worker's `env` per request and goes to the user API only, with
+`CF-Connecting-IP` as `X-Shade-Client-Ip`, and both headers are dropped when a visitor sends them.
 
 Starter: `starters/astro` (a Node server, `output: 'server'`).
 
 Code: `packages/astro/src/` (the integrations moved here from `site/src/integrations`; the static host's files in
-`static-host/`). Tests: `packages/astro/test/integration.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts`
-(the generated files, both `_redirects` formats, the proxy rules and the worker's forwarding, also as the generated
-module), and SHADE's site through `e2e/site-tests`.
+`static-host/`), `packages/cloudflare/`, and the forwarding in `packages/client/src/forward.js`. Tests:
+`packages/astro/test/integration.test.ts`, `integrations/*.test.ts`, `static-host/*.test.ts` (the generated files,
+both `_redirects` formats and the Edge Function as the generated module), `packages/client/test/forward.test.ts`,
+`packages/cloudflare/test/worker.test.ts`, the site's `test/worker.test.ts` (the Worker on workerd, with `wrangler
+dev`) and its browser tests on the Worker with the islands from its Node server (`pnpm test:e2e:cloudflare`), and
+SHADE's site through `e2e/site-tests`.
 
 ## The consent banner
 
