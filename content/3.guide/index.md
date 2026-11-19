@@ -69,8 +69,8 @@ show the exact moment. A date without a time (a date field) is the same day ever
 ## About SHADE
 
 **About SHADE** in the user menu (`/about`) shows, to everyone signed in:
-- the version that runs, and that it is free to use, change and host under the Apache License 2.0, while the name and
-  the logo stay RG Digital's ([Licence](../2.run/4.licence.md));
+- the version that runs, and that it is free to use, change and host under the Apache License 2.0, and that RG Digital
+  made the name and the logo ([Licence](../2.run/4.licence.md));
 - the `NOTICE` text, read from the running build, so a changed copy that keeps the file shows it too;
 - the open-source packages the build carries, each with its licence, with a search box. A development server has no
   such list: it comes with a built image.
