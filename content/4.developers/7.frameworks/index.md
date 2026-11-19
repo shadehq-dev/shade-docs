@@ -68,9 +68,10 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - preview of drafts and releases at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
 - **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
   plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
-  (`GET /api/v1/user/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
-  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms plugin's proof-of-work challenge with `solveChallenge`
-  (`@shadestack/client/challenge`), with `callUserRoute` to `POST /api/v1/user/forms/submit`, so SHADE's spam check and its limit per address count the
+  (`GET /api/v1/account/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
+  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms plugin's
+  proof-of-work challenge with `solveChallenge` (`@shadestack/client/challenge`), with
+  `callAccountRoute` to `POST /api/v1/account/forms/submit`, so SHADE's spam check and its limit per address count the
   visitor. A sent form lands in the forms inbox in the admin. The page says how it went in a live region; its README has the
   details.
 - **`internal-tool`**: not a website but a small app for the team, on Astro with the Node server. It is a stock view
@@ -81,14 +82,14 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - a page of items, 50 to a page: `GET /api/v1/data/collections/stock`;
   - a save per row, sent with `baseVersionId` and `baseUpdatedAt` from the item as the page read it. When someone saved
     in between, SHADE answers 409 and the page says so; it never overwrites;
-  - a password for the tool (`TOOL_PASSWORD`, HTTP Basic, any user name). Without one it answers nobody, except under
+  - a password for the tool (`TOOL_PASSWORD`, HTTP Basic, any account name). Without one it answers nobody, except under
     `astro dev`. Serve it over HTTPS;
   - who may do what: the token holds what both the token and its member's role allow. Take the stock away from the
     member's role and the tool can no longer save at its next request; a member whose custom role limits the stock to
     "Only their own" makes a token that changes only their own items.
 
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
-own: [users: sign-in and plugins' routes](1.users.md), [`@shadestack/tree`](2.tree.md),
+own: [accounts: sign-in and plugins' routes](1.accounts.md), [`@shadestack/tree`](2.tree.md),
 [expressions and styles](3.expressions-and-styles.md), [`@shadestack/render`](4.render.md) with the editor's canvas,
 [`@shadestack/interactions`](5.interactions.md) and [`@shadestack/a11y`](6.a11y.md).
 
@@ -126,10 +127,10 @@ site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), an
 Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
 page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
 item as `sourceItemValue` (`@shadestack/render`) makes it (its fields, `id` and `path`), with the items' `media` and `links` beside the
-page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and in Astro `ShadeTree` with `userApi`;
+page's. A prerendered page defers its server islands (`serverIslands: 'defer'`, and in Astro `ShadeTree` with `accountApi`;
 in Next, Nuxt and SvelteKit `deferServerIslands` and the island route: [deferred server islands](4.render.md#deferred-server-islands)), so
 they render per request for whoever is signed in; their bindings read `visitor.signedIn` (the core's `visitorValue`:
-`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`: it sends SHADE only the visitor's `shade_user.*`
+`{ signedIn: false }` for nobody) besides the projection's `name` and `email` (`visitorProjection`: it sends SHADE only the visitor's `shade_account.*`
 cookies, never the site's others, and renders the island as signed out when SHADE doesn't answer within 3 seconds).
 
 All of that is `@shadestack/client/render`'s, on the server, the same for every framework:
@@ -170,17 +171,17 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   page wrote itself (`scriptHashes`, `styleHashes`, `headOf`), on the server only; `@shadestack/astro` builds its
   policy on it too.
 
-- `callUserRoute(plugin, path, options)`: a plugin's route on the user API, with the user's cookie for its
-  user routes; see [Users: sign-in and plugins' routes](1.users.md).
-- `reportErrors({ userUrl, enabled?, maxPerPage?, release? })`: the site's browser errors to SHADE's error
+- `callAccountRoute(plugin, path, options)`: a plugin's route on the account API, with the account's cookie for its
+  account routes; see [Accounts: sign-in and plugins' routes](1.accounts.md).
+- `reportErrors({ accountUrl, enabled?, maxPerPage?, release? })`: the site's browser errors to SHADE's error
   log, where they show on the Errors screen as *Site*. Off until the site calls it, in the browser, once:
 
   ```ts
   import { reportErrors } from '@shadestack/client'
-  reportErrors({ userUrl: 'https://admin.example.com', enabled: import.meta.env.PROD })
+  reportErrors({ accountUrl: 'https://admin.example.com', enabled: import.meta.env.PROD })
   ```
 
-  It sends uncaught errors and unhandled promise rejections to `POST /api/v1/user/errors`: the name, message and
+  It sends uncaught errors and unhandled promise rejections to `POST /api/v1/account/errors`: the name, message and
   stack, the page's path without its query string or hash, and `release` when given: the site build the page came
   from (letters, digits and `._@+-`, at most 100), so a forwarded error points at the build that caused it. No cookies (`credentials: 'omit'`); a `text/plain`
   body with `keepalive`, so there is no preflight and a report still leaves while the page unloads. Each different
@@ -188,7 +189,7 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   Site URL's origin only (other frontends are refused), at most 16 KB each and 30 per visitor address per ten minutes.
   Framework packages leave it to the site: call it from the site's own client-side script.
 
-Tests: `packages/client/test/user.test.ts` (`callUserRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`,
+Tests: `packages/client/test/account.test.ts` (`callAccountRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`,
 `preview.test.ts`, `rebuild.test.ts`, `policy.test.ts`, `content-security.test.ts`; the canvas also through the
 website plugin's site tests (`e2e/site/canvas.spec.ts`).
 
@@ -206,7 +207,7 @@ token)`: SHADE checks the token) and renders it like any page:
   `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`), on the page and on any data the framework
   fetches for it;
 - outside development it has the site's Content-Security-Policy (`previewPolicyFromEnv`): the site's files, SHADE's
-  user API (`SHADE_USER_URL`, else `SHADE_API_URL`) and media (`SHADE_MEDIA_BASE_URL`, else `<SHADE_API_URL>/uploads`),
+  account API (`SHADE_ACCOUNT_URL`, else `SHADE_API_URL`) and media (`SHADE_MEDIA_BASE_URL`, else `<SHADE_API_URL>/uploads`),
   no `unsafe-inline`, and `frame-ancestors` with only the admin (`SHADE_API_URL`'s origin). The page's own inline
   scripts and styles are allowed the way its framework marks them (Next's nonce, the parts of the page Nuxt writes
   itself, SvelteKit's nonce and the head's hashes); a script or style in the rendered body, which only a bug could put
@@ -245,7 +246,7 @@ import { shade } from '@shadestack/astro/integration'
 export default defineConfig({ integrations: [shade()] })
 ```
 
-- `shade(options)`: declares `SHADE_API_URL`, `SHADE_API_TOKEN` and `SHADE_USER_URL` (read with
+- `shade(options)`: declares `SHADE_API_URL`, `SHADE_API_TOKEN` and `SHADE_ACCOUNT_URL` (read with
   `astro:env/server`), lets Vite compile SHADE's packages, fetches the site parts (their `head`) of the server packages
   installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
   `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
@@ -258,7 +259,7 @@ export default defineConfig({ integrations: [shade()] })
   in a file). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
   their site parts in `astro dev`.
 - `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare'` (Workers
-  with static assets) or `'netlify'`, or for Netlify `{ host, userApiUrl, siteServerUrl }` (default `USER_API_URL` and
+  with static assets) or `'netlify'`, or for Netlify `{ host, accountApiUrl, siteServerUrl }` (default `ACCOUNT_API_URL` and
   `SITE_SERVER_URL`). Last in the build, after the Content-Security-Policy, it writes into the uploaded folder
   `_headers` (the Caddyfile's security and cache headers, and the media library's SVG policy on `/media/*.svg`),
   `_redirects` (the site's redirects in the host's format; on Netlify also a not-found rule per language) and
@@ -266,7 +267,7 @@ export default defineConfig({ integrations: [shade()] })
   Worker is `@shadestack/cloudflare`'s, set up in the site's `wrangler.jsonc`, not in the build; the build warns
   without `SHADE_ISLAND_SECRET`. On Netlify it writes the forwarding as an Edge Function in the site's root,
   outside the uploaded folder: `.netlify/v1/edge-functions/shade-forward.js` (Netlify's Frameworks API folder),
-  declared inline for the two paths (`/api/v1/user/*`, `/_server-islands/*`). The forwarding is one fetch handler,
+  declared inline for the two paths (`/api/v1/account/*`, `/_server-islands/*`). The forwarding is one fetch handler,
   `@shadestack/client/forward`, which the Cloudflare Worker imports and the Edge Function carries copied with its
   targets; each reads `SHADE_PROXY_SECRET` from the host's runtime environment (the Worker's `env`, `Netlify.env`)
   and takes the visitor's address from the host (`CF-Connecting-IP`, `context.ip`), never from a file or a header
@@ -319,11 +320,11 @@ exactly that `Origin`), with CORS and credentials. SHADE's site seals in `src/li
 `src/pages/shade-island.ts`, with Astro's `site` as `siteOrigin`.
 
 **The Cloudflare Worker** (`@shadestack/cloudflare`, `packages/cloudflare/src/worker.ts`) renders nothing personal:
-`/api/v1/user/*` is `forward` (`@shadestack/client/forward`) to `USER_API_URL` when it is set, `404` otherwise;
+`/api/v1/account/*` is `forward` (`@shadestack/client/forward`) to `ACCOUNT_API_URL` when it is set, `404` otherwise;
 everything else is the assets binding. Its answers get the site's security headers, which `_headers` doesn't reach.
 The template (`template/wrangler.jsonc`, `template/worker.ts`) runs it first for that path only (`run_worker_first`).
 `forward(request, targets, options)` returns null for paths it does not forward, so it is tested with `Request` and
-`Response` objects; `proxySecret` is read from the Worker's `env` per request and goes to the user API only, with
+`Response` objects; `proxySecret` is read from the Worker's `env` per request and goes to the account API only, with
 `CF-Connecting-IP` as `X-Shade-Client-Ip`, and both headers are dropped when a visitor sends them.
 
 Starter: `starters/astro` (a Node server, `output: 'server'`).
@@ -362,10 +363,10 @@ the footer: a page without the link shows a floating *Privacy settings* button o
 
 | Framework | Banner | Footer link | Stylesheet |
 | --- | --- | --- | --- |
-| Astro | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/astro/site` | `<ConsentSettingsLink words={site.words.consent} />` | included |
-| Next | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} userApiUrl={userApiUrl} />` from `@shadestack/next` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
-| Nuxt | `<ShadeConsentBanner :categories="site.consent" :words="site.words.consent" :configuration="site.consentConfiguration" :user-api-url="userApiUrl" />` (the module registers it) | `<ShadeConsentSettingsLink :words="site.words.consent" />` | added by the module |
-| SvelteKit | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} {userApiUrl} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Astro | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} accountApiUrl={accountApiUrl} />` from `@shadestack/astro/site` | `<ConsentSettingsLink words={site.words.consent} />` | included |
+| Next | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} accountApiUrl={accountApiUrl} />` from `@shadestack/next` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
+| Nuxt | `<ShadeConsentBanner :categories="site.consent" :words="site.words.consent" :configuration="site.consentConfiguration" :account-api-url="accountApiUrl" />` (the module registers it) | `<ShadeConsentSettingsLink :words="site.words.consent" />` | added by the module |
+| SvelteKit | `<ConsentBanner categories={site.consent} words={site.words.consent} configuration={site.consentConfiguration} {accountApiUrl} />` from `@shadestack/sveltekit` | `<ConsentSettingsLink words={site.words.consent} />` | `import '@shadestack/client/consent.css'` in the root layout |
 
 The banner says the site data's words (`site.words.consent`) in the page's language: fetch the site data in that
 language (see [The site's words](#the-sites-words)).
@@ -373,8 +374,8 @@ language (see [The site's words](#the-sites-words)).
 - The three buttons look the same; each category shows why it is asked, where it loads from, its cookies and how long
   they live, and the outside party's privacy statement.
 - The choice is kept in the visitor's browser per category and version: a new or changed category asks again.
-- `configuration` (the site data's `consentConfiguration`) and `userApiUrl` (the user API's address, `USER_API_URL`)
-  let the banner send a receipt where a category needs proof, to `<userApiUrl>/api/v1/user/account/consent-receipt`
+- `configuration` (the site data's `consentConfiguration`) and `accountApiUrl` (the account API's address, `ACCOUNT_API_URL`)
+  let the banner send a receipt where a category needs proof, to `<accountApiUrl>/api/v1/account/consent-receipt`
   with the visitor's session, and show its reference in the settings. Without them no receipt is sent.
 - Taking a category back expires its declared first-party cookies and reloads the page.
 - Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.

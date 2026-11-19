@@ -123,24 +123,24 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [Team and roles](4.users-and-security/1.users.md) | Admins, editors and AI users; what each may do | Core |
-| [User accounts](4.users-and-security/2.user-accounts.md) | Users signing in on a site, their personal pages | Capability |
-| [Signing in](4.users-and-security/3.sign-in.md) | Passwords, two-factor, passkeys | Core |
-| [API tokens](4.users-and-security/4.api-tokens.md) | Tokens for site builds and AI clients | Core |
-| [Audit log](4.users-and-security/5.audit.md) | Who changed what, when | Core |
-| [Errors and security alerts](4.users-and-security/10.errors.md) | The error log, errors from sites, alert emails to admins | Core |
-| [Request protection](4.users-and-security/6.protection.md) | Rate limits, idempotency, webhook signatures | Core |
-| [Personal data](4.users-and-security/7.privacy.md) | One person's data: look up, export, delete | Core |
-| [Exporting an instance](4.users-and-security/11.exporting.md) | The whole instance as one readable file, to take it elsewhere | Core |
-| [Data retention](4.users-and-security/8.retention.md) | Personal data deleted after a period per kind | Core |
-| [Consent banner](4.users-and-security/9.consent.md) | Asks visitors before plugins load what needs consent | Core |
+| [Team and roles](4.people-and-security/1.team.md) | Admins, editors and AI users; what each may do | Core |
+| [Accounts](4.people-and-security/2.accounts.md) | Users signing in on a site, their personal pages | Capability |
+| [Signing in](4.people-and-security/3.sign-in.md) | Passwords, two-factor, passkeys | Core |
+| [API tokens](4.people-and-security/4.api-tokens.md) | Tokens for site builds and AI clients | Core |
+| [Audit log](4.people-and-security/5.audit.md) | Who changed what, when | Core |
+| [Errors and security alerts](4.people-and-security/10.errors.md) | The error log, errors from sites, alert emails to admins | Core |
+| [Request protection](4.people-and-security/6.protection.md) | Rate limits, idempotency, webhook signatures | Core |
+| [Personal data](4.people-and-security/7.privacy.md) | One person's data: look up, export, delete | Core |
+| [Exporting an instance](4.people-and-security/11.exporting.md) | The whole instance as one readable file, to take it elsewhere | Core |
+| [Data retention](4.people-and-security/8.retention.md) | Personal data deleted after a period per kind | Core |
+| [Consent banner](4.people-and-security/9.consent.md) | Asks visitors before plugins load what needs consent | Core |
 
 ## Services
 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
-| [Opening hours](5.services/4.scheduling.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
+| [Opening hours](5.services/4.opening-hours.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
 | [Channels](5.services/8.channels.md) | The team's chats (Slack, Discord, Matrix, a webhook) that plugins' messages go to | Capability |
 
 ## Plugins
