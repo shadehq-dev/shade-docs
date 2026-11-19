@@ -48,4 +48,4 @@ Issues and pull requests about the docs are welcome: see [CONTRIBUTING.md](CONTR
 
 The documentation is under the Apache License 2.0, like SHADE: see `LICENSE` and `NOTICE`.
 
-The name SHADE and its logo belong to RG Digital and are not covered by the licence: see [TRADEMARKS.md](https://github.com/shadehq-dev/shade/blob/main/TRADEMARKS.md).
+RG Digital made the name SHADE and its logo: see [TRADEMARKS.md](https://github.com/shadehq-dev/shade/blob/main/TRADEMARKS.md).
