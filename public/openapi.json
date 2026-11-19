@@ -537,7 +537,7 @@
         }
       }
     },
-    "/api/v1/user/session": {
+    "/api/v1/account/session": {
       "get": {
         "summary": "Who is signed in: a confirmed account's name and address, or null",
         "tags": [
@@ -545,7 +545,7 @@
         ],
         "security": [
           {
-            "userSession": []
+            "accountSession": []
           }
         ],
         "responses": {
@@ -608,7 +608,7 @@
         }
       }
     },
-    "/api/v1/user/sign-in": {
+    "/api/v1/account/sign-in": {
       "post": {
         "summary": "Signs a user in with their address and password, and sets the session cookie",
         "tags": [
@@ -700,7 +700,7 @@
         }
       }
     },
-    "/api/v1/user/sign-up": {
+    "/api/v1/account/sign-up": {
       "post": {
         "summary": "Signs a user up and sends the confirmation email; the same answer whether the address has an account or not",
         "tags": [
@@ -766,7 +766,7 @@
         }
       }
     },
-    "/api/v1/user/sign-out": {
+    "/api/v1/account/sign-out": {
       "post": {
         "summary": "Ends the user's session",
         "tags": [
@@ -774,7 +774,7 @@
         ],
         "security": [
           {
-            "userSession": []
+            "accountSession": []
           }
         ],
         "responses": {
@@ -801,7 +801,7 @@
         }
       }
     },
-    "/api/v1/user/password-reset": {
+    "/api/v1/account/password-reset": {
       "post": {
         "summary": "Sends a link to choose a password; the same answer whether the address has an account or not",
         "tags": [
@@ -855,7 +855,7 @@
         }
       }
     },
-    "/api/v1/user/password-reset/confirm": {
+    "/api/v1/account/password-reset/confirm": {
       "post": {
         "summary": "Chooses a new password with the token from the reset email; confirms the address and ends every session",
         "tags": [
@@ -912,7 +912,7 @@
         }
       }
     },
-    "/api/v1/user/account/delete": {
+    "/api/v1/account/delete": {
       "post": {
         "summary": "Deletes the signed-in user's own account, with the password",
         "tags": [
@@ -940,7 +940,7 @@
         },
         "security": [
           {
-            "userSession": []
+            "accountSession": []
           }
         ],
         "responses": {
@@ -967,7 +967,7 @@
         }
       }
     },
-    "/api/v1/user/email/events/{token}": {
+    "/api/v1/account/email/events/{token}": {
       "post": {
         "summary": "Brevo's webhook for bounces and complaints; a hint SHADE confirms with Brevo",
         "tags": [
@@ -1016,7 +1016,7 @@
         }
       }
     },
-    "/api/v1/user/errors": {
+    "/api/v1/account/errors": {
       "post": {
         "summary": "Reports a browser error from the site (no body, cookie or address is kept)",
         "tags": [
@@ -1086,7 +1086,7 @@
         }
       }
     },
-    "/api/v1/user/account/confirm": {
+    "/api/v1/account/confirm": {
       "post": {
         "summary": "Confirms a user's address with the token from the email and the account's password, and signs in",
         "tags": [
@@ -1143,7 +1143,7 @@
         }
       }
     },
-    "/api/v1/user/account/consent-receipt": {
+    "/api/v1/account/consent-receipt": {
       "post": {
         "summary": "Keeps a consent choice as a receipt (a random id, the categories and whether each was allowed; no address or browser)",
         "tags": [
@@ -1230,7 +1230,7 @@
         }
       }
     },
-    "/api/v1/user/account/data": {
+    "/api/v1/account/data": {
       "get": {
         "summary": "A user's own data, as JSON",
         "tags": [
@@ -1238,7 +1238,7 @@
         ],
         "security": [
           {
-            "userSession": []
+            "accountSession": []
           }
         ],
         "responses": {
@@ -1265,7 +1265,7 @@
         }
       }
     },
-    "/api/v1/user/links": {
+    "/api/v1/account/links": {
       "get": {
         "summary": "The page SHADE shows for a signed link: what it is for, with a button while it works (text/html)",
         "tags": [
@@ -1333,7 +1333,7 @@
         }
       }
     },
-    "/api/v1/user/links/peek": {
+    "/api/v1/account/links/peek": {
       "post": {
         "summary": "What a signed link shows, without using it, for a page of a frontend",
         "tags": [
@@ -1395,7 +1395,7 @@
         }
       }
     },
-    "/api/v1/user/links/redeem": {
+    "/api/v1/account/links/redeem": {
       "post": {
         "summary": "Uses a signed link from a page of a frontend, with the option chosen, and answers what it shows then",
         "tags": [
@@ -1999,10 +1999,10 @@
         "scheme": "bearer",
         "description": "A data token with its collections (Settings → API tokens)."
       },
-      "userSession": {
+      "accountSession": {
         "type": "apiKey",
         "in": "cookie",
-        "name": "shade_user.session_token",
+        "name": "shade_account.session_token",
         "description": "A user's session (decision 0006)."
       }
     }
