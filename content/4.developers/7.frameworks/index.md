@@ -69,7 +69,8 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
 - **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
   plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
   (`GET /api/v1/account/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
-  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser with
+  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms plugin's
+  proof-of-work challenge with `solveChallenge` (`@shadestack/client/challenge`), with
   `callAccountRoute` to `POST /api/v1/account/forms/submit`, so SHADE's spam check and its limit per address count the
   visitor. A sent form lands in the forms inbox in the admin. The page says how it went in a live region; its README has the
   details.
@@ -98,9 +99,8 @@ What a site needs from SHADE:
   website plugin `client.page(slug, locale)` (the site client, `createSiteClient`);
 - with the website plugin, its theme: `themeToCss(site.theme)` (or the plugin's
   `GET /api/v1/content/website/theme.css`), so the theme's CSS variables exist. The theme is the website plugin's: an
-  instance without it gives no `theme`, and the site styles itself. Write it after the site's styles (the website plugin's `styles.css`): those are the
-  last publish's, with their own copy of the theme's variables, so a theme saved since then only shows when the
-  theme's CSS comes last;
+  instance without it gives no `theme`, and the site styles itself. The site's styles (the website plugin's
+  `styles.css`) refer to the theme's variables but leave them out, so they are written once, from the current theme;
 - its address listed under *Settings → Other frontends* when its visitors use forms, page views or accounts.
 
 ## `@shadestack/client`
@@ -121,7 +121,7 @@ The website plugin's pages are built from elements: their content is `page.tree`
 Render the tree with `resolvePage` (`@shadestack/render`) and the package's
 `ShadeTree` (below), with the page's media as `media` (`mediaId` to its address, sizes and alt text) and its
 `localStyles` (the ids of the nodes with local styles) as `localStyles: { [page.id]: … }`, so those nodes get their
-`data-shade-style` key. Its bindings read `page.entry` (the page's own field values) as `entry`, the
+`data-s` key. Its bindings read `page.entry` (the page's own field values) as `entry`, the
 site as `site` (`{ name, url }`: `settings.siteName` and `settings.siteUrl`), and the items of the data sources its
 Each nodes loop over: fetch them first (`pageSources`, then `shade.data(source, parameters, locale, page)`, `page` the
 page's own address, `pageAddress(page)`, so a menu marks the page shown on every page of a static build) and give each
@@ -145,11 +145,11 @@ for a site that fetched the data itself. Options: `tree` (the editor's unsaved o
 (`page.components`): give them to `resolvePage` as `components`, each with `treeId: component-<name>`,
 and their `localStyles` under those tree ids; on the canvas, `page.component` previews a component alone (`resolvePage`'s
 `component`). The site's compiled styles are at
-`/api/v1/content/website/styles.css`. SHADE's own site writes them into its build as one file every page links to,
-named by their hash (`/styles/<hash>.css`, cached for good), and keeps them in the page only on the preview and edit
+`/api/v1/content/website/styles.css`. SHADE's own site writes them, after the theme's web fonts and variables, into its build as one file every page
+links to, so its pages hold no style block, named by their hash (`/styles/<hash>.css`, cached for good), and keeps them in the page only on the preview and edit
 routes. On the edit route, the editor sends its unsaved styles as CSS (the canvas protocol's `styles`), which
 `connectCanvas` puts in a constructed style sheet (`document.adoptedStyleSheets`) in place of the page's
-`<style data-shade-styles>`, which it removes; in edit mode every element carries its `data-shade-style` key.
+`<style data-shade-styles>`, which it removes; in edit mode every element carries its `data-s` key.
 
 - `createShadeClient` (the root entry): core's typed read client (`/api/v1/content`): the site data, media, data
   sources, collections, and any plugin's read model by its path (`read<T>(path, query)`). It knows no plugin.
@@ -411,7 +411,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   exist, and for a malformed segment such as a lone `%`: answer 404, never 500). All three framework packages take
   them from `@shadestack/client/render` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route
   parameters.
-- With the website plugin, put `themeToCss(site.theme)` in a `<style>` of the root layout, after the site's styles, and link
+- With the website plugin, put `themeToCss(site.theme)` in a `<style>` of the root layout, and link
   `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own (`ShadeTree` warns once
