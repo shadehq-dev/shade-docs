@@ -8,7 +8,7 @@ Use GitHub's private vulnerability reporting: open the **Security** tab of the r
 **Report a vulnerability**. For SHADE itself that is
 [`shadehq-dev/shade`](https://github.com/shadehq-dev/shade/security/advisories/new); for this repository (the documentation
 and its site) `https://github.com/shadehq-dev/shade-docs/security/advisories/new`. Only the maintainers see the report.
-Or email RG Digital at **security@rg-digital.dev**. Dutch or English, whichever you prefer. A running SHADE instance names
+Or email **security@shadehq.dev**. Dutch or English, whichever you prefer. A running SHADE instance names
 its own contact at `/.well-known/security.txt`.
 
 Please include what is affected, how to reproduce it, and what an attacker could do with it, as you see it. We will
