@@ -69,7 +69,8 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
 - **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
   plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
   (`GET /api/v1/account/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
-  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser with
+  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms plugin's
+  proof-of-work challenge with `solveChallenge` (`@shadestack/client/challenge`), with
   `callAccountRoute` to `POST /api/v1/account/forms/submit`, so SHADE's spam check and its limit per address count the
   visitor. A sent form lands in the forms inbox in the admin. The page says how it went in a live region; its README has the
   details.
