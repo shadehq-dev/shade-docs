@@ -65,7 +65,7 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
     consent;
   - rebuild on publish: reads kept for five minutes, cleared by the rebuild route (`/shade-rebuild`, below) that
     *Settings → Other frontends* calls;
-  - preview of drafts and releases at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
+  - preview of drafts and sets of versions (editorial releases) at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
 - **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
   plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
   (`GET /api/v1/account/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
@@ -220,7 +220,7 @@ in the browser) and then does what its framework does for new content. A build h
 the whole site is renewed. Set the hook to `https://<site>/shade-rebuild?token=<SHADE_REBUILD_TOKEN>`. The admin shows
 the build as *Sent to the builder*: these routes send no build report (only SHADE's own site runner does).
 
-**Previews of entries and releases** (C14). A site without the website plugin shows drafts too: list it under
+**Previews of entries and releases** (C14; a release is the editorial plugin's). A site without the website plugin shows drafts too: list it under
 *Settings → Other frontends* with its **Preview address** (`/preview`), and the admin's Preview button and share
 links of entries and releases go to `<site>/preview?token=…`. The route reads what the link shows with
 `readContentPreview(client, token)` from `@shadestack/client/preview` (`client.contentPreview(token)`: an entry's
