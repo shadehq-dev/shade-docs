@@ -492,7 +492,7 @@
     },
     "/api/v1/content/preview": {
       "get": {
-        "summary": "What a preview link shows: an entry's draft or a release, in the published shapes",
+        "summary": "What a preview link shows: an entry's draft or a version set, in the published shapes",
         "tags": [
           "Content"
         ],
@@ -3205,6 +3205,15 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 2
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 40000
             }
           }
         ],

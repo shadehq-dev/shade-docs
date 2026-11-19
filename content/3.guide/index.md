@@ -19,7 +19,7 @@ The pages are written from the code and updated together with it.
 
 The dashboard is a set of modules: core's greeting with quick actions, **Waiting for you** (what waits for review, and what plugins add,
 such as unread form submissions), **Edited lately** (the ten entries changed last, by anyone, with who changed each and when;
-only entries you may open, never one in the trash) and **Waiting for review** (the review queue's first requests; added
+only entries you may open, never one in the trash) and, with the editorial plugin, **Waiting for review** and **Scheduled and waiting** (added
 from the list), and the
 plugins' (the website's pages waiting to be published and its builds, the shop's orders to ship, the appointments
 coming up, the analytics' visits). Each module is small (a third of a wide screen), medium (half) or wide
@@ -36,11 +36,11 @@ changes unsaved asks first.
 
 ![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
 
-The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with reviews and, with the forms plugin, form submissions
+The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with the **AI changes** and, with the forms plugin, form submissions
 (with a count of what waits); the **Content**, its groups (**Content**, and **Website** with the website plugin's
-pages, menu, footer and posts), releases and media; then each plugin's screens under its own name (the website's look
+pages, menu, footer and posts) and media; then each plugin's screens under its own name (the website's look
 and builds under **Site**). Groups open and close; the browser remembers which are open, and the group of the screen
-being shown opens by itself. Reviews has two tabs, **Reviews** and **AI changes**: one queue.
+being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md), **Reviews** and **Releases** join them.
 
 **Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
 work** at its top, in five groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
@@ -153,6 +153,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Payments](6.plugins/8.payments.md) | Mollie checkout and refunds for the plugins that take money | Plugin |
 | [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Plugin |
 | [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Plugin |
+| [Editorial](6.plugins/11.editorial.md) | Scheduled publish, review requests, releases, translation state and comments | Plugin |
 | [Forms](6.plugins/9.forms.md) | Forms built in the admin, their submissions and an inbox | Plugin |
 | [Programs](6.plugins/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
