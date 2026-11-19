@@ -140,7 +140,8 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | Feature | What | Layer |
 | --- | --- | --- |
 | [Email](5.services/1.email.md) | SMTP or Brevo, test email, log | Capability |
-| [Opening hours](5.services/4.opening-hours.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
+| [Opening hours](5.services/4.scheduling.md) | A plugin's opening hours, closed days and repeating exceptions | Business |
+| [Channels](5.services/8.channels.md) | The team's chats (Slack, Discord, Matrix, a webhook) that plugins' messages go to | Capability |
 
 ## Plugins
 
