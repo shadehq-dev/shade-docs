@@ -3,7 +3,7 @@
   "info": {
     "title": "SHADE API",
     "version": "1",
-    "description": "The content API (for sites and other frontends, with a read token) and the user API (for browsers on the site). Breaking changes come as /api/v2."
+    "description": "The content API (for sites and other frontends, with a read token) and the account API (for browsers on the site). Breaking changes come as /api/v2."
   },
   "tags": [
     {
