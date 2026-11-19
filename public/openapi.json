@@ -2652,6 +2652,276 @@
         }
       }
     },
+    "/api/v1/account/organisations/{id}/roles": {
+      "get": {
+        "summary": "The roles per organisation an owner or manager may give there, and which members have them",
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Failed in a way SHADE did not expect: `{ error: { code: INTERNAL, message } }`; recorded in its error log"
+          },
+          "503": {
+            "description": "Not now: `{ error: { code: UNAVAILABLE, message } }` while starting, in maintenance mode, without Redis, too busy, or while an outside service it needs is failing. Try again after `Retry-After`",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "2XX": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "plugin": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "abilities": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "givenByRank": {
+                            "type": "string",
+                            "enum": [
+                              "owner",
+                              "manager"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "role",
+                          "plugin",
+                          "name",
+                          "abilities",
+                          "givenByRank"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "accountId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "roles": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "accountId",
+                          "roles"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "options",
+                    "members"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      },
+      "post": {
+        "summary": "Gives or takes a role per organisation to a member, as far as the Membership reaches (decision 0054)",
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "role": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "take": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "account",
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accountSession": []
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Failed in a way SHADE did not expect: `{ error: { code: INTERNAL, message } }`; recorded in its error log"
+          },
+          "503": {
+            "description": "Not now: `{ error: { code: UNAVAILABLE, message } }` while starting, in maintenance mode, without Redis, too busy, or while an outside service it needs is failing. Try again after `Retry-After`",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "2XX": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "plugin": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "abilities": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "givenByRank": {
+                            "type": "string",
+                            "enum": [
+                              "owner",
+                              "manager"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "role",
+                          "plugin",
+                          "name",
+                          "abilities",
+                          "givenByRank"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "accountId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "roles": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "accountId",
+                          "roles"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "options",
+                    "members"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      }
+    },
     "/api/v1/account/links": {
       "get": {
         "summary": "The page SHADE shows for a signed link: what it is for, with a button while it works (text/html)",
