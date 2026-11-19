@@ -2,7 +2,7 @@
 
 # shade-docs
 
-The documentation of [SHADE](https://github.com/shadehq-dev/shade), which runs underneath client systems,
+The documentation of [SHADE](https://github.com/shadehq-dev/shade), the base a small business runs its own systems on,
 and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
 are built into a docs site (published at https://docs.shadehq.dev).
 
