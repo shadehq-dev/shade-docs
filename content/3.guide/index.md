@@ -82,7 +82,7 @@ Every feature belongs to one of three layers:
 - **Core**: what every site needs, always there.
 - **Capability**: something core gives plugins to build on, such as email or webhooks, set up once on its own screen.
   It stays dormant until something uses it.
-- **Plugin**: an optional feature that an admin switches on and off per client.
+- **Plugin**: an optional feature that an admin switches on and off per instance.
 
 ## Content
 
