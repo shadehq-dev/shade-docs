@@ -153,6 +153,8 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 
 - `createShadeClient` (the root entry): core's typed read client (`/api/v1/content`): the site data, media, data
   sources, collections, and any plugin's read model by its path (`read<T>(path, query)`). It knows no plugin.
+  `shade-types`, the package's command, writes the instance's collection types for it
+  ([Collections](../2.collections.md#using-entries-on-the-site)).
 - `createSiteClient` (`@shadestack/client/render`): core's client with the site's pages, redirects, layout, preview and
   canvas from the website plugin's read models, and the site data with its theme (`SiteData`); `pagesPlugin` names
   another plugin that gives a site its pages. The pages' shapes (`PublishedPage`, `PublishedPart`, `PublishedLayout`,
