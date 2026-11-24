@@ -1,10 +1,18 @@
 name: CI
 
+# Test and generate the docs site.
+# A pull request and a push to main run lint-level checks only; the heavy runs are in full.yml (weekly, by hand) and
+# release.yml. `pnpm ci:check` in shade-workspace holds every workflow to the same rules. Off while the repository is
+# private.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/ISSUE_TEMPLATE/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - '.github/ISSUE_TEMPLATE/**'
   workflow_dispatch:
 
 concurrency:
@@ -19,7 +27,7 @@ jobs:
     name: Secrets in this repository's history
     # Decision 0019: gitleaks over every commit of this repository (the image pinned by digest, as SHADE's
     # scripts/security-scan.mjs pins it). The runner's own user, so git inside the container trusts the checkout.
-    if: ${{ !github.event.repository.private }}
+    if: ${{ !github.event.repository.private && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -36,7 +44,7 @@ jobs:
 
   check:
     name: Test and generate the docs site
-    if: ${{ !github.event.repository.private }}
+    if: ${{ !github.event.repository.private && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
