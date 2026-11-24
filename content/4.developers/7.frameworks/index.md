@@ -158,7 +158,8 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 - `createSiteClient` (`@shadestack/client/render`): core's client with the site's pages, redirects, layout, preview and
   canvas from the website plugin's read models, and the site data with its theme (`SiteData`); `pagesPlugin` names
   another plugin that gives a site its pages. The pages' shapes (`PublishedPage`, `PublishedPart`, `PublishedLayout`,
-  `PublishedTheme`) are `@shadestack/render`'s.
+  `PublishedTheme`) are `@shadestack/render`'s. It and every package's `shadeFromEnv` take the types `shade-types`
+  writes as well (`shadeFromEnv<ShadeCollections>()`).
 - In `@shadestack/client/render` too: `themeToCss`, `fontFacesCss` (`@shadestack/styles`' own), `findPage`,
   `shadeFromEnv` (a site client), `slugOfSegments`, `hasMainHeading(tree)` (whether a page has its own `h1` anywhere
   it shows nodes; without one, give it its title as a visually hidden `h1`). The root entry has the content types. `resolveLink`
