@@ -1,24 +1,34 @@
 # Sites in other frameworks
 
 SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
-few packages in `packages/`, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They are
-workspace packages for now, ready to publish to npm under `@shadestack` (`pnpm release:packages`,
-[Releases](../../6.contributing/3.releases.md)).
+few packages, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They live in their own
+repository, [`shade-frontend`](https://github.com/shadehq-dev/shade-frontend) (`frontend/` in the SHADE workspace),
+with the starter sites, since 24 November 2026 (decision 0020 point 5). They are workspace packages for now, ready to
+publish to npm under `@shadestack` from GitHub Actions ([Releases](../../6.contributing/3.releases.md)). The paths
+below, `packages/…` and `starters/…`, are in that repository.
+
+## Working on the kit
+
+The kit has one version line of its own, starting at 0.1.0. `@shadestack/client` depends on `@shadestack/core` within
+`^0.1.0`, and the kit's `CHANGELOG.md` names the SHADE range each release works with (SHADE `^0.1.0` to start).
+Until `@shadestack/core` is on npm, `shade-frontend` is installed and checked only inside the SHADE workspace: it has
+no lockfile and no CI of its own yet. Issues and pull requests for the kit and the starters go to `shade-frontend`;
+those for the API, the admin, core and the plugin SDK go to `shade`.
 
 ## Supported versions
 
-`@shadestack/astro` and `@shadestack/client` have SHADE's version. The Next.js, Nuxt and SvelteKit adapters have
-versions of their own: a new major of their framework comes as an adapter release, without a SHADE release. Each says
-in its peer dependencies which SHADE versions it supports (one range on `@shadestack/client`, `@shadestack/render` and
+`@shadestack/astro` and `@shadestack/client` have the kit's version. The Next.js, Nuxt and SvelteKit adapters keep
+their own lines inside the kit: a new major of their framework comes as an adapter release, without a kit release. Each
+says in its peer dependencies which kit versions it supports (one range on `@shadestack/client`, `@shadestack/render` and
 `@shadestack/interactions`) and which framework versions, and what each release changed in its own changelog
-(`packages/<adapter>/CHANGELOG.md`). Install the adapter with SHADE's packages of a version its range holds.
+(`packages/<adapter>/CHANGELOG.md`). Install the adapter with the kit's packages of a version its range holds.
 
 | Package | Its version | SHADE | Framework |
 | --- | --- | --- | --- |
 | `@shadestack/next` | its own (0.1.0) | `^0.1.0` | Next.js `^15.0.0 \|\| ^16.0.0`, React `^19.0.0` |
 | `@shadestack/nuxt` | its own (0.1.0) | `^0.1.0` | Nuxt and `@nuxt/kit` `^4.0.0`, Vue `^3.5.0` |
 | `@shadestack/sveltekit` | its own (0.1.0) | `^0.1.0` | SvelteKit `^2.26.0 \|\| ^3.0.0`, Svelte `^5.0.0` |
-| `@shadestack/astro` | SHADE's | the same version | Astro `^7.4.0` |
+| `@shadestack/astro` | the kit's | the same version | Astro `^7.4.0` |
 
 Every night the adapters' tests and the render bundles' browser tests run against the framework version SHADE is
 tested with, against the newest release of every older major an adapter's range still promises (Next.js 15), and
@@ -29,7 +39,7 @@ Svelte 6 have no version to test yet (7 November 2026). Next.js 15 stays in the 
 
 ## Starters
 
-SHADE's repository has a starter site per framework in `starters/`: `astro`, `next`, `nuxt` and `sveltekit`. Copy one
+The `shade-frontend` repository has a starter site per framework in `starters/`: `astro`, `next`, `nuxt` and `sveltekit`. Copy one
 to begin a site (Shade Desk's *New site* does). Each is a minimal site with:
 
 - pages written by hand on the read client: the home page from the site's settings, and a collection's published
@@ -40,9 +50,9 @@ to begin a site (Shade Desk's *New site* does). Each is a minimal site with:
 - a `.env.example` with `SHADE_API_URL` and `SHADE_API_TOKEN`.
 
 Every page renders on the server per request, so a publish shows at once and a build needs no SHADE; each README says
-how to prerender instead. In SHADE's repository the starters use the packages by `workspace:*`, and `pnpm
-test:starters` (on every CI run) typechecks and builds each, so they keep up with the packages. A copy elsewhere
-depends on the published packages, or links them from a SHADE checkout.
+how to prerender instead. In `shade-frontend` the starters use the packages by `workspace:*`, and `pnpm
+test:starters` (in CI once it runs) typechecks and builds each, so they keep up with the packages. A copy elsewhere
+depends on the published packages, or links them from a `shade-frontend` checkout.
 
 ### Use-case starters
 
