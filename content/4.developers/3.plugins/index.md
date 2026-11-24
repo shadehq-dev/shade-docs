@@ -22,6 +22,8 @@ To build a client's own plugin from the first command to a server package, follo
   example, and the events the plugin that offers the calls sends back.
 - [Connecting accounts with OAuth2](10.oauth.md): the manifest part `oauth`, an admin connecting an account, and
   calling the provider's API with tokens SHADE keeps, refreshes and revokes.
+- [Experimental parts](12.experimental-parts.md): every part that may still change in a minor version, what it is, and
+  the official plugins that use it.
 - [The website plugin's SDK](8.website-sdk.md): for a plugin that gives the website editor starter components, and how
   its data stays reachable without the website plugin.
 
