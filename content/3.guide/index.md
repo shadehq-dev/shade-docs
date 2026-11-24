@@ -126,6 +126,7 @@ The website plugin and the site it builds. The admin shows the plugin's screens 
 | [Team and roles](4.people-and-security/1.team.md) | Admins, editors and AI users; what each may do | Core |
 | [Accounts](4.people-and-security/2.accounts.md) | Users signing in on a site, their personal pages | Capability |
 | [Signing in](4.people-and-security/3.sign-in.md) | Passwords, two-factor, passkeys | Core |
+| [Identity providers](4.people-and-security/13.identity-providers.md) | The team signing in with Microsoft, Google or Keycloak | Core |
 | [API tokens](4.people-and-security/4.api-tokens.md) | Tokens for site builds and AI clients | Core |
 | [Audit log](4.people-and-security/5.audit.md) | Who changed what, when | Core |
 | [Errors and security alerts](4.people-and-security/10.errors.md) | The error log, errors from sites, alert emails to admins | Core |
