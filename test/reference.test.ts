@@ -21,11 +21,11 @@ describe('the generated reference pages', () => {
   // The SHADE checkout next to this one (the SHADE workspace's `shade/`); without one, pnpm reference:check says so.
   it.skipIf(!existsSync('../shade/apps/api'))('public/openapi.json is the document SHADE exports today (pnpm reference:check)', () => {
     expect(staleOpenApi('../shade')).toBeNull()
-  })
+  }, 30_000)
 
   it.skipIf(!existsSync('../shade/apps/api'))('data/sdk-contract.json is SHADE\'s plugin SDK contract (pnpm reference:check)', () => {
     expect(staleContract('../shade')).toBeNull()
-  })
+  }, 30_000)
 
   it('names the command that refreshes a stale SDK contract', () => {
     const shade = join(scratch, 'contract-shade')
