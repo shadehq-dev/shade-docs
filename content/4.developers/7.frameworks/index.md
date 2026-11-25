@@ -120,6 +120,10 @@ editor's packages; a site whose pages the website plugin keeps installs `@shades
 `@shadestack/interactions` too (the client's optional peer dependencies) for `@shadestack/client/render` and
 `@shadestack/client/canvas`.
 
+Each framework package gives its own API (the next sections), plus `createShadeClient`, `ShadeApiError` and the types of what
+the read client answers. The rest of the client's names (`createSiteClient`, `themeToCss`, `slugOfSegments` and the
+others below) come from `@shadestack/client` and `@shadestack/client/render`, never from a framework package.
+
 ```ts
 import { createSiteClient, themeToCss } from '@shadestack/client/render'
 
