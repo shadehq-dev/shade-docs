@@ -293,7 +293,7 @@ export default defineConfig({ integrations: [shade()] })
   nothing the server could misread): `caddyRedirects` (the site's `redirects.caddy` page), `cloudflareRedirects` and
   `netlifyRedirects`. An old path with `*` is a pattern to each server, so it gets no rule (its meta-refresh page still
   works).
-- `@shadestack/astro`: everything of `@shadestack/client`.
+- `@shadestack/astro` itself has no root entry; import the client's names from `@shadestack/client`.
 - `@shadestack/astro/site`: the consent banner (`ConsentBanner`, restyled by the site's `--consent-*` variables), its
   footer link (`ConsentSettingsLink`) and `ConsentGate` for a plugin's head part that waits for consent (see
   [The consent banner](#the-consent-banner)) and `Image`. The skip link in your frame says `site.words.skipLink`
