@@ -2,8 +2,8 @@
 
 # shade-docs
 
-The documentation of [SHADE](https://github.com/shadehq-dev/shade), the base a small business runs its own systems on,
-and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
+The documentation of [SHADE](https://github.com/shadehq-dev/shade), the system businesses and organisations run their
+website, shop and bookings on, and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
 are built into a docs site (published at https://docs.shadehq.dev).
 
 > **Status: pre-release.** SHADE is under active development and not ready for production use yet; the docs describe

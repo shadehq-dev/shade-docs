@@ -1,6 +1,6 @@
 ---
 title: Home
-description: "How to run, use and build on SHADE: working in the admin, running an instance and writing plugins."
+description: "SHADE is the system your website, your shop and your bookings run on, hosted by you or for you, and always yours. How to use it, set it up and build on it."
 ---
 
 ::u-page-hero
@@ -16,12 +16,12 @@ ui:
 SHADE documentation
 
 #title
-A free, open-source base for your business's own systems.
+Hosted by you or for you, shaped to fit, and always yours.
 
 #description
-Content, a website, bookings and a shop, in one admin your business owns. SHADE is open source under Apache-2.0, and
-you are never tied to anyone. SHADE is self-hosted. These pages cover working in the admin, running an instance and
-writing plugins; [our approach](/start/our-approach) says how the project works.
+Start with a website, a shop or bookings, and add what you need as you go. SHADE is open source, and whoever sets it
+up for you, your data and your setup stay yours. These pages cover working in the admin, setting SHADE up and building
+on it, and [our approach](/start/our-approach) explains why we made it.
 
 #links
   :u-content-search-button{label="Search the docs" size="xl" :collapsed="false" class="w-full"}
