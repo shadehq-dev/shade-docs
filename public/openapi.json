@@ -16,7 +16,7 @@
     },
     {
       "name": "Data",
-      "description": "Manage collections from other systems (decision 0017). Needs a data token: `Authorization: Bearer <token>`; it reaches only the collections it was given, read or write."
+      "description": "Manage collections from other systems (decision 0016). Needs a data token: `Authorization: Bearer <token>`; it reaches only the collections it was given, read or write."
     }
   ],
   "paths": {
@@ -2773,7 +2773,7 @@
         }
       },
       "post": {
-        "summary": "Gives or takes a role per organisation to a member, as far as the Membership reaches (decision 0054)",
+        "summary": "Gives or takes a role per organisation to a member, as far as the Membership reaches (decision 0009)",
         "tags": [
           "Account"
         ],
@@ -3669,7 +3669,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "shade_account.session_token",
-        "description": "A user's session (decision 0006)."
+        "description": "A user's session (decision 0010)."
       }
     }
   }

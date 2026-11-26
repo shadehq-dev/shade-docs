@@ -29,8 +29,8 @@ describe('absoluteDocsLinks', () => {
   })
 
   it('keeps only the text of links that leave content/', () => {
-    expect(absoluteDocsLinks('decision [0010](../../../docs/decisions/0010-services-shade-gives-plugins.md)', '2.guide/5.services/1.email.md'))
-      .toBe('decision 0010')
+    expect(absoluteDocsLinks('decision [0013](../../../docs/decisions/0013-capabilities-shade-gives-plugins.md)', '2.guide/5.services/1.email.md'))
+      .toBe('decision 0013')
     expect(absoluteDocsLinks('[readme](../../README.md)', '3.developers/1.architecture.md')).toBe('readme')
   })
 
