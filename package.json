@@ -18,13 +18,13 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxt/content": "3.16.2",
+    "@nuxt/content": "3.17.0",
     "docus": "5.15.0",
     "nuxt": "^4.6.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   }
 }
