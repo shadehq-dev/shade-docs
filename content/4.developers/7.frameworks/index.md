@@ -106,11 +106,11 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - Add to cart, the cart and checkout on `createCart()`, its id kept under `shade.kept.cart` like the editor's
     starter components keep it, so both kinds of page share one cart. Checkout sends one idempotency key per attempt
     and answers the payment page's address;
-  - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows a
-    pending payment until it comes in;
+  - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows an
+    order awaiting approval or payment until it settles;
   - booking on `createBooking({ live: true })`: free times a fortnight at a time, a time someone else takes going
     away while the page is open (with the appointments plugin's optional realtime capability on), SHADE's spam fields
-    and the consent text sent with the booking;
+    and the consent text sent with the booking, and a place on the waitlist of a full time;
   - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`, `createMyAppointments()`
     (with cancelling) and `createReminderChoice()`.
 
