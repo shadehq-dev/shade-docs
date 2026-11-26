@@ -176,9 +176,8 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   writes as well (`shadeFromEnv<ShadeCollections>()`).
 - In `@shadestack/client/render` too: `themeToCss`, `fontFacesCss` (`@shadestack/styles`' own), `findPage`,
   `shadeFromEnv` (a site client), `slugOfSegments`, `hasMainHeading(tree)` (whether a page has its own `h1` anywhere
-  it shows nodes; without one, give it its title as a visually hidden `h1`). The root entry has the content types. `resolveLink`
-  and `resolveImage` (a link or image field's value against a page's `links` and `media`) are in
-  `@shadestack/core/schema`.
+  it shows nodes; without one, give it its title as a visually hidden `h1`). The root entry has the content types.
+  `resolveImage` (an image field's value against a page's `media`) is in `@shadestack/core/schema`.
 - `@shadestack/client/canvas`: `connectCanvas`, the site side of [the website editor's canvas](4.render.md#the-website-editors-canvas).
 - `@shadestack/client/preview`: what every framework's preview route builds on (below): `readPreview(client,
   token)`, `previewHeaders()`, `previewPolicyFromEnv(env, { scripts, styles })` and `isPreviewPath`.
