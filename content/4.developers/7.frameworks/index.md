@@ -242,7 +242,9 @@ links of entries and releases go to `<site>/preview?token=…`. The route reads 
 `readContentPreview(client, token)` from `@shadestack/client/preview` (`client.contentPreview(token)`: an entry's
 version or a release, in the published shapes), with the same contract as the page preview above: 400 without a
 token, the expiry message for a link SHADE refuses (expired, revoked, or its maker may no longer read it), and
-`previewHeaders()` on the answer. The token is in the address: keep the page out of caches and search engines and
+`previewHeaders()` on the answer. A release that holds the website plugin's theme is shown in that theme:
+`previewTheme(preview)` gives the theme version's tokens and web font faces, or nothing when the preview has no theme
+(then the published theme stands); write them with `themeToCss` and `fontFacesCss`, as SHADE's own site does. The token is in the address: keep the page out of caches and search engines and
 send no referrer (the headers do; add `<meta name="robots" content="noindex">` and `<meta name="referrer"
 content="no-referrer">` too), and never log the address. The content-site starter does all of it
 (`starters/content-site/src/pages/preview.astro`).
