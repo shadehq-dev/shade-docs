@@ -26,7 +26,7 @@ Node 26 or later (`.node-version` has the one the site is built with) and pnpm (
 pnpm install
 pnpm dev        # http://localhost:3100, follows edits in content/
 pnpm generate   # the static site in .output/public
-pnpm test       # test/: markdown.test.ts, reference.test.ts, links.test.ts
+pnpm test       # test/: markdown.test.ts, reference.test.ts, links.test.ts, checks/diagrams.test.ts and more
 pnpm links      # every link leads to a page or a file (links.ts; in pnpm test too)
 pnpm reference:check  # public/openapi.json and data/sdk-contract.json are what ../shade has today (in pnpm test too)
 ```
