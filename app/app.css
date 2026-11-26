@@ -1,5 +1,5 @@
 /*
- * SHADE's theme (fonts, radius, colours for light and dark, the contrast shades of decision 0016), generated from
+ * SHADE's theme (fonts, radius, colours for light and dark, the contrast shades of decision 0015), generated from
  * shade-brand/tokens.json; the admin has the same copy (apps/admin/app/assets/css/shade-theme.css). Don't edit it:
  * `pnpm brand:check` in the workspace fails when it differs from the tokens.
  * Docus adds this file after Tailwind and Nuxt UI, so they aren't imported here.

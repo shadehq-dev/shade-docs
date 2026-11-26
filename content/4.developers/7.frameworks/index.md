@@ -3,7 +3,7 @@
 SHADE's own website is Astro (`site/`), but any site can show SHADE's content. The connection is a
 few packages, so a site in Next.js, SvelteKit, Nuxt or Astro uses SHADE the same way. They live in their own
 repository, [`shade-frontend`](https://github.com/shadehq-dev/shade-frontend) (`frontend/` in the SHADE workspace),
-with the starter sites, since 24 November 2026 (decision 0020 point 5). They are workspace packages for now, ready to
+with the starter sites, since 24 November 2026 (decision 0016 point 12). They are workspace packages for now, ready to
 publish to npm under `@shadestack` from GitHub Actions ([Releases](../../6.contributing/3.releases.md)). The paths
 below, `packages/…` and `starters/…`, are in that repository.
 
@@ -470,7 +470,7 @@ SHADE's site through `e2e/site-tests`.
 ## The site's words
 
 The few words SHADE's own parts on a site say themselves come with the site data, in its language: `site.words`
-(SHADE decision 0005 point 7). They are SHADE's language files' `site` texts, so a language is one more file in SHADE,
+(SHADE decision 0008 point 7). They are SHADE's language files' `site` texts, so a language is one more file in SHADE,
 and the packages show what they're given; none of them chooses a language.
 
 | Word | Where it shows |
@@ -486,7 +486,7 @@ the widgets that would need a word, with an issue that says so.
 
 ## The consent banner
 
-One banner for every framework (SHADE decision 0018 point 6): `@shadestack/client/consent` writes its markup and runs
+One banner for every framework (SHADE decision 0017 point 6): `@shadestack/client/consent` writes its markup and runs
 it in the browser, and each package gives a thin wrapper held to the same conformance fixture. Render it while
 `site.consent` has categories (it renders nothing otherwise), never on the preview page, and put the settings link in
 the footer: a page without the link shows a floating *Privacy settings* button once the visitor chose.
