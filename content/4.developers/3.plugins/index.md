@@ -40,20 +40,18 @@ never names a plugin: see [Core never knows a plugin](#core-never-knows-a-plugin
 
 The same parts as a core feature, plus the manifest and the plugin's own migrations:
 
-```
-plugins/appointments/
-  plugin.ts             definePlugin({ … }) — the manifest (default export)
-  plugin.test.ts        the manifest passes validatePlugin
-  drizzle.config.ts     own migrations, own history table (pnpm db:generate)
-  migrations/
-  shared/               browser-safe: action names (+ ActionRegistry augmentation), Zod schemas, collections
-  server/               appointments.sql.ts (tables, prefixed appointments_), service, routes, email
-  admin/                AppointmentsPage.vue (Nuxt UI components and admin composables are auto-imported, like in
-                        apps/admin), locales/{en,nl}.json, labels.nl.json and errors.nl.json (see Its texts)
-  site/                 index.ts (an optional head) and its Astro components
-  e2e/                  its browser tests against SHADE with it installed (see Its browser tests)
-  package.json, tsconfig.json, vitest.config.ts, README.md, LICENSE.md
-```
+| Path (in `plugins/appointments/`) | What it holds |
+| --- | --- |
+| `plugin.ts` | `definePlugin({ … })`, the manifest (default export) |
+| `plugin.test.ts` | The manifest passes `validatePlugin` |
+| `drizzle.config.ts` | Own migrations, own history table (`pnpm db:generate`) |
+| `migrations/` | |
+| `shared/` | Browser-safe: action names (+ `ActionRegistry` augmentation), Zod schemas, collections |
+| `server/` | `appointments.sql.ts` (tables, prefixed `appointments_`), service, routes, email |
+| `admin/` | `AppointmentsPage.vue` (Nuxt UI components and admin composables are auto-imported, like in `apps/admin`), `locales/{en,nl}.json`, `labels.nl.json` and `errors.nl.json` (see Its texts) |
+| `site/` | `index.ts` (an optional head) and its Astro components |
+| `e2e/` | Its browser tests against SHADE with it installed (see Its browser tests) |
+| `package.json`, `tsconfig.json`, `vitest.config.ts`, `README.md`, `LICENSE.md` | |
 
 Lint applies the feature rules: `shared/`, `admin/` and `site/` never import server code. Core never imports a
 plugin; plugins build on core.
