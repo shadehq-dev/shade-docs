@@ -97,6 +97,119 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - who may do what: the token holds what both the token and its member's role allow. Take the stock away from the
     member's role and the tool can no longer save at its next request; a member whose custom role limits the stock to
     "Only their own" makes a token that changes only their own items.
+- **`shop-and-booking`**: a site that sells things and takes appointments, on the commerce and appointments plugins'
+  client packages ([Shop](../../3.guide/6.plugins/3.shop.md#without-the-website-plugin),
+  [Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-plugin)) and SHADE's accounts. Each
+  page is plain HTML with one small script:
+  - the shop and product pages, read on the server: the products collection for the links, the shop's product list
+    (`shade.data('commerce.products')`) for today's prices, and `getProduct(slug)` for a product's variants;
+  - Add to cart, the cart and checkout on `createCart()`, its id kept under `shade.kept.cart` like the editor's
+    starter components keep it, so both kinds of page share one cart. Checkout sends one idempotency key per attempt
+    and answers the payment page's address;
+  - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows a
+    pending payment until it comes in;
+  - booking on `createBooking({ live: true })`: free times a fortnight at a time, a time someone else takes going
+    away while the page is open (with the appointments plugin's optional realtime capability on), SHADE's spam fields
+    and the consent text sent with the booking;
+  - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`, `createMyAppointments()`
+    (with cancelling) and `createReminderChoice()`.
+
+  Each status message is said in a live region, and a refused field is marked beside it and gets the focus. Its
+  browser tests run against SHADE's test instance in the SHADE workspace (`pnpm test:e2e:starters` in
+  `shade-frontend`).
+
+### The shop and bookings in other frameworks
+
+The client packages have no framework of their own. Every store has `subscribe` (which tells a new listener the state
+at once) and `getSnapshot`, so each framework reads it in a few lines; the stores are made per component, never at a
+module's top level, where a server would share one visitor's cart with the next. They call `/api/v1/account/*` on
+the site's own origin, which the framework's development proxy sends to SHADE
+([Accounts](1.accounts.md)); `baseUrl` is for SHADE on another address.
+
+A cart in Next.js, as a client component:
+
+```tsx
+'use client'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { createCart } from '@shadestack/commerce-client'
+
+export function Cart() {
+  const [cart] = useState(() => createCart({ locale: 'en' }))
+  const { data } = useSyncExternalStore(cart.store.subscribe, cart.store.getSnapshot, cart.store.getServerSnapshot)
+  useEffect(() => {
+    cart.load().catch(() => {})
+    return cart.stop
+  }, [cart])
+  if (!data.view) return <p role="status">Loading…</p>
+  return (
+    <table>
+      <caption>Your cart</caption>
+      <tbody>
+        {data.view.lines.map(line => (
+          <tr key={line.sku}>
+            <th scope="row">{line.title}</th>
+            <td>{line.amount}</td>
+            <td><button type="button" onClick={() => cart.remove(line.sku)}>Remove {line.title}</button></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+```
+
+Free times in Nuxt, the store wrapped in a `shallowRef`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, onScopeDispose, shallowRef } from 'vue'
+import { createBooking } from '@shadestack/appointments-client'
+
+const booking = createBooking({ locale: 'en', live: true })
+const state = shallowRef(booking.store.getSnapshot())
+onScopeDispose(booking.store.subscribe((next) => { state.value = next }))
+onScopeDispose(booking.close)
+onMounted(() => booking.load().catch(() => {}))
+const time = (start: string) => new Date(start).toLocaleTimeString('en-GB', { timeStyle: 'short', timeZone: state.value.data.slots?.timeZone })
+</script>
+
+<template>
+  <fieldset v-for="day in state.data.slots?.days ?? []" :key="day.id">
+    <legend>{{ day.date }}</legend>
+    <label v-for="slot in day.times" :key="slot.id">
+      <input type="radio" name="start" :value="slot.start" :checked="state.data.chosen === slot.start" @change="booking.choose(slot.start)">
+      {{ time(slot.start) }}
+    </label>
+  </fieldset>
+</template>
+```
+
+A visitor's own orders in SvelteKit, where the store is a Svelte store as it is:
+
+```svelte
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import { createMyOrders } from '@shadestack/commerce-client'
+
+  const orders = createMyOrders({ locale: 'en' })
+  const state = orders.store
+  onMount(() => {
+    orders.load().catch(() => {})
+  })
+</script>
+
+{#if $state.error?.status === 401}
+  <p><a href="/account">Sign in</a> to see your orders.</p>
+{:else}
+  <ul>
+    {#each $state.data.orders ?? [] as order (order.id)}
+      <li><a href="/order?order={order.id}">{order.number}</a>: {order.total}</li>
+    {/each}
+  </ul>
+{/if}
+```
+
+On a server the stores stay `idle` and open nothing, so these render on the server as empty and fill in the browser.
 
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
 own: [accounts: sign-in and plugins' routes](1.accounts.md), [`@shadestack/tree`](2.tree.md),
