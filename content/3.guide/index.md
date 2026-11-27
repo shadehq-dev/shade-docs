@@ -40,9 +40,12 @@ The admin has two places. **The sidebar** holds daily work: **Home** (the dashbo
 in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and **Insights**. A
 section shows only when it holds something you may open: **Customers** needs the right to read personal data, and a
 section nobody has put a screen in stays hidden. The section names are headings, and the screens are links directly
-under them. The **Inbox** holds what waits for you: the **AI changes**, the forms plugin's **Form submissions** with a
-count, and, with the [editorial plugin](6.plugins/11.editorial.md), **Reviews**. **Content** has **Media** and the
-collections that name no section, in groups. **Customers** has contacts, accounts and organisations. Official plugins
+under them. The **Inbox** is a single row, with the total of what waits for you. It opens one list, newest first, of
+the AI's changes nobody has reviewed yet, the forms plugin's unread submissions, the orders to ship of the commerce
+plugin and, with the [editorial plugin](6.plugins/11.editorial.md), the review requests you may decide. Each source is
+a filter with its own count, a row opens what it names, and **See all** opens the source's own screen.
+*Nothing waits for you.* means the list is empty. **Content** has **Media**, **AI changes**, **Form submissions**,
+**Reviews** and the collections that name no section, in groups. **Customers** has contacts, accounts and organisations. Official plugins
 place their own screens: **Orders** and **Products** in **Sales**, **Appointments** in **Bookings**, the pages, menu,
 footer, theme and builds of the website plugin in **Website**, and **Analytics** in **Insights**. A plugin that names
 no section stays under its own name after the sections. Only the groups in Content and those plugin groups open and
@@ -68,8 +71,9 @@ Every screen, core's and the plugins', starts with the same bar. On the left it 
 settings group, then the screen above this one as a link, so a contact reads *Customers › Contacts* above its address
 and **Contacts** takes you back to the list. On a phone, where that line has no room, it becomes one arrow, **Back to
 Contacts**. Then come the screen's title and its own buttons, and on the right three that never move: **Search** (the
-same as Ctrl+K), the bell, which lists what waits in the Inbox with a count on each (*Nothing waits for you.* when it's
-empty) and shows a dot while anything does, and **View site**, which opens the site's address from the general
+same as Ctrl+K), the bell, which lists the Inbox's sources that have something waiting, each with its count and
+opening the Inbox at it (*Nothing waits for you.* when none has), with a link to the whole Inbox, and shows a dot while
+anything waits, and **View site**, which opens the site's address from the general
 settings in a new tab. On a phone the bar keeps the bell and leaves the rest of its room to the screen's own
 buttons; search is at the top of the menu, and **View site** at its foot. A screen that fills the whole
 window, such as the website plugin's page editor, has a header of its own instead.
