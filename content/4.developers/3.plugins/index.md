@@ -72,7 +72,9 @@ namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugin
 names (`example`, `bookings`, `shop`) and the fixture plugins in `shade/test/testing/fixtures/plugins` (`package-probe`,
 a plugin with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
 content in a json field, a menu and posts with item pages and an address source, for the content tests, since core has no built-in
-collections).
+collections). Every capability a plugin can declare has a fixture there that uses it the way a planned plugin would,
+with a test: `cache-probe` keeps a booking plugin's free times, `queue-probe` sends a shop's invoice later, and so on.
+The folder's `README.md` lists which fixture and which test cover each capability.
 `test/scripts/plugin-names.test.ts` tests the rule.
 
 ## Turning a plugin on and off
