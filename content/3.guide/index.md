@@ -64,6 +64,12 @@ no Settings link. **Search** (Ctrl+K, below) finds every screen of both places.
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
 or settings), with the Trash, Settings, **View site** and your account at its foot.
 
+A bar along the bottom of a phone's screen keeps the places you use most under your thumb. **Home** and **Inbox**
+(with the number of what waits) open those screens, and **Content** opens a sheet from the bottom with what the
+Content section holds for you, such as your collections and **Media**. **Search** opens search, and **Menu** opens the
+whole menu. The tab of the place you are in is highlighted. Inbox and Content are left out when you have nothing
+there, and a screen that fills the whole window, such as the page editor, has no bottom bar.
+
 ## Search and keyboard shortcuts
 
 **Search** (Ctrl+K, or ⌘K on a Mac) finds screens and the things in them. Type a screen's name, or a word you would
