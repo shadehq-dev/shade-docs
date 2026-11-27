@@ -49,12 +49,14 @@ no section stays under its own name after the sections. Only the groups in Conte
 close; the browser remembers which are open, and the group of the screen being shown opens by itself.
 
 The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
-opens the settings area, whose menu takes the sidebar's place, with **Back to work** at its top, in five groups:
-**Site** (General: the site's settings, languages, SEO, other frontends, data retention and security alerts;
-locations, VAT rates), **Team** (team, roles, API tokens), **Connections** (email, webhooks, channels, client programs), **Plugins** (the
-Plugins screen, then the settings of each plugin that is on, and untrusted plugins' pages) and **Records** (personal
-data, audit log, errors, system status). Only what you may open is listed; with nothing to open, there is no
-Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
+opens the settings area at its home, **All settings**: every settings screen you may open as a card, with a filter
+field at the top, so typing "vat" or "tokens" leaves just that card. The settings menu takes the sidebar's place, with
+**Back to work** and **All settings** at its top, in five groups: **Your business** (General: the site's settings,
+languages, SEO, other frontends, data retention and security alerts; locations, VAT rates and email), **Team and
+access** (team, roles, API tokens), **Connections** (webhooks, channels, client programs), **Plugins** (the Plugins
+screen, then the settings of each plugin that is on, and untrusted plugins' pages) and **Records and safety**
+(personal data, audit log, errors, system status). Only what you may open is listed; with nothing to open, there is
+no Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
 (Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
 
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
