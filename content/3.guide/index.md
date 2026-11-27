@@ -60,7 +60,19 @@ no Settings link. **Search** (Ctrl+K) finds every screen of both places by name,
 (Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
 
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
-or settings), with the Trash, Settings and your account at its foot.
+or settings), with the Trash, Settings, **View site** and your account at its foot.
+
+## The top bar
+
+Every screen, core's and the plugins', starts with the same bar. On the left it says where you are: the section or
+settings group, then the screen above this one as a link, so a contact reads *Customers › Contacts* above its address
+and **Contacts** takes you back to the list. On a phone, where that line has no room, it becomes one arrow, **Back to
+Contacts**. Then come the screen's title and its own buttons, and on the right three that never move: **Search** (the
+same as Ctrl+K), the bell, which lists what waits in the Inbox with a count on each (*Nothing waits for you.* when it's
+empty) and shows a dot while anything does, and **View site**, which opens the site's address from the general
+settings in a new tab. On a phone the bar keeps the bell and leaves the rest of its room to the screen's own
+buttons; search is at the top of the menu, and **View site** at its foot. A screen that fills the whole
+window, such as the website plugin's page editor, has a header of its own instead.
 
 Your account's menu at the foot of the sidebar holds **Appearance**. The admin follows your device's light or dark
 setting (**System**) until you pick **Light** or **Dark**, and **System** takes you back to it. This browser keeps
