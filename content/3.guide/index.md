@@ -59,11 +59,29 @@ languages, SEO, other frontends, data retention and security alerts; locations, 
 access** (team, roles, API tokens), **Connections** (webhooks, channels, client programs), **Plugins** (the Plugins
 screen, then the settings of each plugin that is on, and untrusted plugins' pages) and **Records and safety**
 (personal data, audit log, errors, system status). Only what you may open is listed; with nothing to open, there is
-no Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
-(Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
+no Settings link. **Search** (Ctrl+K, below) finds every screen of both places.
 
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
 or settings), with the Trash, Settings, **View site** and your account at its foot.
+
+## Search and keyboard shortcuts
+
+**Search** (Ctrl+K, or ⌘K on a Mac) finds screens and the things in them. Type a screen's name, or a word you would
+use for it: *customer* (*klant* in Dutch) finds Contacts, *VAT* (*btw*) finds VAT rates and *invoice* finds the shop's
+orders. Each card of the site's settings (Languages, Default SEO, Other frontends, Data retention, Security alerts) is
+found too, and opens at its place.
+
+From two letters on, search also looks inside: entries (drafts too) by their title or text, contacts by their
+address, and what plugins find, such as the shop's orders by number, name or email. Each kind is a group of up to five
+results, and choosing one opens it. A plugin that takes too long to answer is left out rather than keeping you
+waiting, and one that fails says so in one line.
+
+Under **Create**, search offers what you may make: a new entry in each collection you may add to, **Add a team
+member** and **Upload media**. Each opens the screen where you do it; nothing is made from search itself.
+
+Press `?` to see the keyboard shortcuts, or choose **Keyboard shortcuts** in your account menu. `g` then `h` goes to
+Home, `g` then `m` to Media, `g` then `s` to the general settings and `g` then `u` to the team, each only when you may
+open that screen. Escape closes a dialog or search. Shortcuts don't fire while you type in a field.
 
 ## The top bar
 
