@@ -36,23 +36,28 @@ changes unsaved asks first.
 
 ![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
 
-The admin has two places. **The sidebar** holds daily work: the dashboard; the **Inbox** with the **AI changes** and, with the forms plugin, form submissions
-(with a count of what waits); the **Content**, its groups (**Content**, and **Website** with the website plugin's
-pages, menu, footer and posts) and media; then each plugin's screens under its own name (the website's look
-and builds under **Site**). Groups open and close; the browser remembers which are open, and the group of the screen
-being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md), **Reviews** and **Releases** join them.
+The admin has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections, always
+in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and **Insights**. A
+section shows only when it holds something you may open: **Customers** needs the right to read personal data, and
+Sales, Bookings, Website and Insights stay hidden until plugins place their screens there, a step still to come. The
+**Inbox** has the **AI changes**; **Content** has the collections in their groups (**Content**, and **Website** with
+the website plugin's pages, menu, footer and posts) and media; **Customers** has contacts, accounts and organisations.
+Each plugin's screens follow under its own name, such as the forms plugin's submissions with a count of what waits, and
+the website's look and builds under **Site**. Groups open and close; the browser remembers which
+are open, and the group of the screen being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md),
+**Reviews** and **Releases** join them.
 
-**Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
-work** at its top, in six groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
-retention and security alerts; locations, VAT rates), **Team** (team, roles, API tokens), **Accounts & contacts**
-(contacts, accounts, organisations), **Connections** (email, webhooks, channels, client programs), **Plugins** (the
+The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
+opens the settings area, whose menu takes the sidebar's place, with **Back to work** at its top, in five groups:
+**Site** (General: the site's settings, languages, SEO, other frontends, data retention and security alerts;
+locations, VAT rates), **Team** (team, roles, API tokens), **Connections** (email, webhooks, channels, client programs), **Plugins** (the
 Plugins screen, then the settings of each plugin that is on, and untrusted plugins' pages) and **Records** (personal
 data, audit log, errors, system status). Only what you may open is listed; with nothing to open, there is no
 Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
 (Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
 
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
-or settings), with Settings and your account at its foot.
+or settings), with the Trash, Settings and your account at its foot.
 
 Your account's menu at the foot of the sidebar holds **Appearance**. The admin follows your device's light or dark
 setting (**System**) until you pick **Light** or **Dark**, and **System** takes you back to it. This browser keeps
