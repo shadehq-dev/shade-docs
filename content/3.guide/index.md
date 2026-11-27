@@ -43,15 +43,20 @@ and builds under **Site**). Groups open and close; the browser remembers which a
 being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md), **Reviews** and **Releases** join them.
 
 **Settings**, at the foot of the sidebar, opens the settings area, whose menu takes the sidebar's place, with **Back to
-work** at its top, in five groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
-retention and security alerts), **People** (team, roles, users, API tokens), **Connections** (email,
-webhooks, client programs), **Plugins** (the Plugins screen, then each plugin's settings, and untrusted plugins' pages)
-and **Records** (personal data, audit log, errors). Only what you may open is listed; with nothing to open, there is no
+work** at its top, in six groups: **Site** (General: the site's settings, languages, SEO, other frontends, data
+retention and security alerts; locations, VAT rates), **Team** (team, roles, API tokens), **Accounts & contacts**
+(contacts, accounts, organisations), **Connections** (email, webhooks, channels, client programs), **Plugins** (the
+Plugins screen, then the settings of each plugin that is on, and untrusted plugins' pages) and **Records** (personal
+data, audit log, errors, system status). Only what you may open is listed; with nothing to open, there is no
 Settings link. **Search** (Ctrl+K) finds every screen of both places by name, and each card of the site's settings
 (Languages, Default SEO, Other frontends, Data retention, Security alerts), opened at its place.
 
 On a phone the menu button at the top left opens the menu from the left edge, full height: the place you are in (work
 or settings), with Settings and your account at its foot.
+
+Your account's menu at the foot of the sidebar holds **Appearance**. The admin follows your device's light or dark
+setting (**System**) until you pick **Light** or **Dark**, and **System** takes you back to it. This browser keeps
+the choice.
 
 With the keyboard, the first Tab on every screen reaches **Skip to content** (*Naar de inhoud*), which goes past the
 sidebar to the screen itself. After you move to another screen, a screen reader reads out its title, and focus stays
