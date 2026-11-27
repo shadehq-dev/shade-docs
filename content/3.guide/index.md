@@ -38,14 +38,15 @@ changes unsaved asks first.
 
 The admin has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections, always
 in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and **Insights**. A
-section shows only when it holds something you may open: **Customers** needs the right to read personal data, and
-Sales, Bookings, Website and Insights stay hidden until plugins place their screens there, a step still to come. The
-**Inbox** has the **AI changes**; **Content** has the collections in their groups (**Content**, and **Website** with
-the website plugin's pages, menu, footer and posts) and media; **Customers** has contacts, accounts and organisations.
-Each plugin's screens follow under its own name, such as the forms plugin's submissions with a count of what waits, and
-the website's look and builds under **Site**. Groups open and close; the browser remembers which
-are open, and the group of the screen being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md),
-**Reviews** and **Releases** join them.
+section shows only when it holds something you may open: **Customers** needs the right to read personal data, and a
+section nobody has put a screen in stays hidden. The section names are headings, and the screens are links directly
+under them. The **Inbox** holds what waits for you: the **AI changes**, the forms plugin's **Form submissions** with a
+count, and, with the [editorial plugin](6.plugins/11.editorial.md), **Reviews**. **Content** has **Media** and the
+collections that name no section, in groups. **Customers** has contacts, accounts and organisations. Official plugins
+place their own screens: **Orders** and **Products** in **Sales**, **Appointments** in **Bookings**, the pages, menu,
+footer, theme and builds of the website plugin in **Website**, and **Analytics** in **Insights**. A plugin that names
+no section stays under its own name after the sections. Only the groups in Content and those plugin groups open and
+close; the browser remembers which are open, and the group of the screen being shown opens by itself.
 
 The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
 opens the settings area, whose menu takes the sidebar's place, with **Back to work** at its top, in five groups:
