@@ -38,11 +38,12 @@ changes unsaved asks first.
 
 The admin has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections, always
 in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and **Insights**. A
-section shows only when it holds something you may open, so an instance with only a blog sees Home, Inbox and
-Content. The **Inbox** has the **AI changes** and, with the forms plugin, form submissions (with a count of what
-waits); **Content** has the collections in their groups (**Content**, and **Website** with the website plugin's pages,
-menu, footer and posts) and media; **Customers** has contacts, accounts and organisations. Each plugin's screens follow
-under its own name (the website's look and builds under **Site**). Groups open and close; the browser remembers which
+section shows only when it holds something you may open: **Customers** needs the right to read personal data, and
+Sales, Bookings, Website and Insights stay hidden until plugins place their screens there, a step still to come. The
+**Inbox** has the **AI changes**; **Content** has the collections in their groups (**Content**, and **Website** with
+the website plugin's pages, menu, footer and posts) and media; **Customers** has contacts, accounts and organisations.
+Each plugin's screens follow under its own name, such as the forms plugin's submissions with a count of what waits, and
+the website's look and builds under **Site**. Groups open and close; the browser remembers which
 are open, and the group of the screen being shown opens by itself. With the [editorial plugin](6.plugins/11.editorial.md),
 **Reviews** and **Releases** join them.
 
