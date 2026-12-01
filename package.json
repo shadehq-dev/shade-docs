@@ -19,13 +19,13 @@
   },
   "dependencies": {
     "@nuxt/content": "3.17.0",
-    "docus": "5.15.0",
-    "mermaid": "12.3.0",
-    "nuxt": "^4.6.4"
+    "docus": "5.15.1",
+    "mermaid": "12.4.0",
+    "nuxt": "^4.7.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
