@@ -48,8 +48,11 @@ a filter with its own count, a row opens what it names, and **See all** opens th
 **Reviews** and the collections that name no section, in groups. **Customers** has contacts, accounts and organisations. Official plugins
 place their own screens: **Orders** and **Products** in **Sales**, **Appointments** in **Bookings**, the pages, menu,
 footer, theme and builds of the website plugin in **Website**, and **Analytics** in **Insights**. A plugin that names
-no section stays under its own name after the sections. Only the groups in Content and those plugin groups open and
-close; the browser remembers which are open, and the group of the screen being shown opens by itself.
+no section stays under its own name after the sections. A group, such as the collections in Content or a plugin's
+pages, is one row with an arrow. Choosing it replaces the list with the group's own view: **Back** and the group's
+name at the top, then its links, while the search and the foot stay where they are. **Back** or Escape returns to the
+list. Open a screen inside a group and the sidebar shows that group's view; back at the list, the group's row is the
+current one. In the collapsed sidebar, which shows only icons, a group's icon opens its links beside it.
 
 The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
 opens the settings area at its home, **All settings**: every settings screen you may open as a card, with a filter
