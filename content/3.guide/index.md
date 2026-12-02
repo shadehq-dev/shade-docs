@@ -39,9 +39,9 @@ changes unsaved asks first.
 The admin has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections,
 always in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and
 **Insights**. A section shows only when it holds something you may open: **Customers** needs the right to read
-personal data, and a section nobody has put a screen in stays hidden. **Content** and **Customers** are one row each,
-with an arrow, and open a view of their own (see the views below); the other section names are headings, and their
-screens are links directly under them. The **Inbox** is a single row, with the total of what waits for you. It opens
+personal data, and a section nobody has put a screen in stays hidden. Every section is one row
+with an arrow and opens a view of its own (see the views below), so the sidebar's top level stays short: search,
+**Home**, the **Inbox**, a row per section and, last, **More**, above the foot. The **Inbox** is a single row, with the total of what waits for you. It opens
 one list, newest first, of the AI's changes nobody has reviewed yet, the forms plugin's unread submissions, the orders
 to ship of the commerce plugin and, with the [editorial plugin](6.plugins/11.editorial.md), the review requests you
 may decide. Each source is a filter with its own count, a row opens what it names, and **See all** opens the source's
@@ -49,15 +49,15 @@ own screen. *Nothing waits for you.* means the list is empty. **Content** has **
 submissions**, **Reviews** and the collections that name no section, each group of them a row with an arrow inside
 Content's view. **Customers** has contacts, accounts and organisations. Official plugins place their own screens:
 **Orders** and **Products** in **Sales**, **Appointments** in **Bookings**, the pages, menu, footer, theme and builds
-of the website plugin in **Website**, and **Analytics** in **Insights**. A plugin that names no section stays under
-its own name after the sections. Content, Customers and a group, such as a plugin's pages, are each one row with an
-arrow. Choosing it replaces the list with its own view: **Back** and its name at the top, then its links, while the
+of the website plugin in **Website**, and **Analytics** in **Insights**. A plugin that names no section has
+its screens in **More**, a row that opens a view with one heading per plugin (or per group the plugin names) over its
+links; it shows only when some plugin has such a screen. Choosing a row with an arrow replaces the list with its own view: **Back** and its name at the top, then its links, while the
 search and the foot stay where they are. Views nest: the collections of a plugin are a row inside Content, and
 choosing that row opens the group's view, with **Back** returning to Content. **Back** or Escape goes up one level at
-a time. Open a screen inside Content, Customers or a group and the sidebar shows the deepest view that holds it; back
+a time. Open a screen inside a section, **More** or a group and the sidebar shows the deepest view that holds it; back
 at the list, each row on the way is marked as current. A row shows a dot when something waits inside it; the number is
 on the link itself and on the Inbox. Search finds every screen. In the collapsed sidebar, which shows only icons, the
-icon of Content, Customers or a group opens its links beside it, with a group inside Content as a sub-heading over its
+icon of a section, **More** or a group opens its links beside it, with a group inside Content as a sub-heading over its
 own links.
 
 The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
