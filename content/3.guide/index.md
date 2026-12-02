@@ -60,6 +60,14 @@ on the link itself and on the Inbox. Search finds every screen. In the collapsed
 icon of a section, **More** or a group opens its links beside it, with a group inside Content as a sub-heading over its
 own links.
 
+Pages you open every day can sit right under the **Inbox**. On a page inside a section (**Organisations**, say), the
+pin button in the top bar is named **Pin Organisations**; press it and the page gets a row of its own at the top level,
+with its icon, in the order you pinned it. The button stays the same and shows as pressed, and pressing it again takes
+the row off. Pins are yours alone: nobody else sees them, and they follow you to another browser. You can pin up to
+eight pages. A pinned row also shows in the collapsed sidebar and in the phone's menu, and the page stays in its
+section and in search. If you can no longer open a pinned page, or its plugin is switched off, its row is left out. It
+keeps its place until you pin something new while the list is full; then the hidden pin gives up its place.
+
 The foot of the sidebar stays in place while the rest scrolls: **Trash**, **Settings** and your account. **Settings**
 opens the settings area at its home, **All settings**: every settings screen you may open as a card, with a filter
 field at the top, so typing "vat" or "tokens" leaves just that card. The settings menu takes the sidebar's place, with
