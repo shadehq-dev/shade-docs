@@ -17,16 +17,16 @@ The pages are written from the code and updated together with it.
 
 ## The dashboard
 
-The dashboard is a set of modules: core's greeting with quick actions, **Waiting for you** (what waits for review, and what plugins add,
+The dashboard is a set of cards: core's greeting with quick actions, **Waiting for you** (what waits for review, and what plugins add,
 such as unread form submissions), **Edited lately** (the ten entries changed last, by anyone, with who changed each and when;
 only entries you may open, never one in the trash) and, with the editorial plugin, **Waiting for review** and **Scheduled and waiting** (added
 from the list), and the
 plugins' (the website's pages waiting to be published and its builds, the shop's orders to ship, the appointments
-coming up, the analytics' visits). Each module is small (a third of a wide screen), medium (half) or wide
-(the whole width); on a phone each takes the whole width. Until someone arranges it, it shows every module the plugins
-put on it by default. A module you may not see, or of a plugin that is off, is left out (and kept, for when it is back).
+coming up, the analytics' visits). Each card is small (a third of a wide screen), medium (half) or wide
+(the whole width); on a phone each takes the whole width. Until someone arranges it, it shows every card the plugins
+put on it by default. A card you may not see, or of a plugin that is off, is left out (and kept, for when it is back).
 
-**Customize** (top right) arranges it: **Add a module** lists what you can add, each with what it shows; each module in
+**Customize** (top right) arranges it: **Add a card** lists what you can add, each with what it shows; each card in
 the list has its size (among those it allows), **Move up** and **Move down** (or drag it), its settings when it has any,
 and **Remove**. The dashboard below shows the result as you go. **Save** keeps it as yours; an admin can **Save as default
 for everyone**, the layout everyone without their own starts from; **Reset to the default** drops your own. Leaving with
