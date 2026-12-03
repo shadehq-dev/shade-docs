@@ -108,7 +108,7 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows an
     order awaiting approval or payment until it settles;
   - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`.
-- **`bookings`**: a site that takes appointments, on the appointments plugin's client package
+- **`bookings`**: a site that takes appointments, booking at `/` (the combined starter below uses `/book`), on the appointments plugin's client package
   ([Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-plugin)) and SHADE's accounts. It reads
   nothing from SHADE on the server:
   - booking on `createBooking({ live: true })`: free times a fortnight at a time, a time someone else takes going
