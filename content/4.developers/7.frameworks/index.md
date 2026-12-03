@@ -97,10 +97,9 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - who may do what: the token holds what both the token and its member's role allow. Take the stock away from the
     member's role and the tool can no longer save at its next request; a member whose custom role limits the stock to
     "Only their own" makes a token that changes only their own items.
-- **`shop-and-booking`**: a site that sells things and takes appointments, on the commerce and appointments plugins'
-  client packages ([Shop](../../3.guide/6.plugins/3.shop.md#without-the-website-plugin),
-  [Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-plugin)) and SHADE's accounts. Each
-  page is plain HTML with one small script:
+- **`shop`**: a site that sells things, on the commerce plugin's client package
+  ([Shop](../../3.guide/6.plugins/3.shop.md#without-the-website-plugin)) and SHADE's accounts. Each page is plain HTML
+  with one small script:
   - the shop and product pages, read on the server: the products collection for the links, the shop's product list
     (`shade.data('commerce.products')`) for today's prices, and `getProduct(slug)` for a product's variants;
   - Add to cart, the cart and checkout on `createCart()`, its id kept under `shade.kept.cart` like the editor's
@@ -108,15 +107,21 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
     and answers the payment page's address;
   - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows an
     order awaiting approval or payment until it settles;
+  - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`.
+- **`bookings`**: a site that takes appointments, on the appointments plugin's client package
+  ([Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-plugin)) and SHADE's accounts. It reads
+  nothing from SHADE on the server:
   - booking on `createBooking({ live: true })`: free times a fortnight at a time, a time someone else takes going
     away while the page is open (with the appointments plugin's optional realtime capability on), SHADE's spam fields
     and the consent text sent with the booking, and a place on the waitlist of a full time;
-  - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`, `createMyAppointments()`
-    (with cancelling) and `createReminderChoice()`.
+  - the account page: signing in with `/api/v1/account/sign-in`, then `createMyAppointments()` (with cancelling) and
+    `createReminderChoice()`.
+- **`shop-and-booking`**: the two on one site, for a business that sells things and takes appointments. The pages are
+  those of `shop` and `bookings`, with one account page that lists the orders, the appointments and the reminders choice.
 
-  Each status message is said in a live region, and a refused field is marked beside it and gets the focus. Its
-  browser tests run against SHADE's test instance in the SHADE workspace (`pnpm test:e2e:starters` in
-  `shade-frontend`).
+  In each of the three, every status message is said in a live region, and a refused field is marked beside it and gets
+  the focus. Their browser tests run against SHADE's test instance in the SHADE workspace (`pnpm test:e2e:starters` in
+  `shade-frontend`, or `pnpm test:e2e:starters shop` for one).
 
 ### The shop and bookings in other frameworks
 
