@@ -88,7 +88,7 @@ The folder's `README.md` lists which fixture and which test cover each capabilit
 
 ## Turning a module on and off
 
-Every server package (and, in development, every folder in `SHADE_DEV_PLUGINS`) loads on start: its migrations
+Every server package (and, in development, every folder in `SHADE_DEV_MODULES`) loads on start: its migrations
 run, its permissions, routes, admin pages and collections are registered. The `plugins` table says which are on; admins switch them on the
 Modules page (`packages.manage`). A module that is off is unreachable, enforced on the server:
 - its actions are refused by `can`/`assertCan`, for admins too, so its sidebar entries and collections disappear;
