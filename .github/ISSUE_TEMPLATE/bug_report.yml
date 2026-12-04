@@ -1,6 +1,6 @@
 name: Docs problem
 description: Something in the documentation is wrong, unclear, out of date or broken.
-labels: [bug]
+labels: [bug, needs triage]
 body:
   - type: markdown
     attributes:
