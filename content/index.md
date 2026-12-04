@@ -1,6 +1,6 @@
 ---
 title: Home
-description: "SHADE is the system your website, your shop and your bookings run on, hosted by you or for you, and always yours. How to use it, set it up and build on it."
+description: "SHADE is the source of truth for a business: its customers, bookings, orders and content, with sign-in, permissions and privacy built in. How to use it, set it up and build on it."
 ---
 
 ::u-page-hero
@@ -16,12 +16,15 @@ ui:
 SHADE documentation
 
 #title
-Hosted by you or for you, shaped to fit, and always yours.
+SHADE is the source of truth for a business.
 
 #description
-Start with a website, a shop or bookings, and add what you need as you go. SHADE is open source, and whoever sets it
-up for you, your data and your setup stay yours. These pages cover working in the admin, setting SHADE up and building
-on it, and [our approach](/start/our-approach) explains why we made it.
+Its customers, bookings, orders and content, with sign-in, permissions and privacy built in. Build its website, app or
+tools on top, and write only what's particular to that business. If you change developer or hosting, you take all of it
+with you. These pages cover working in the admin, setting SHADE up and building on it, and
+[our approach](/start/our-approach) explains why we made it.
+
+SHADE is young: 0.1.0 isn't published yet.
 
 #links
   :u-content-search-button{label="Search the docs" size="xl" :collapsed="false" class="w-full"}
