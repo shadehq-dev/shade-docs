@@ -90,7 +90,7 @@ The folder's `README.md` lists which fixture and which test cover each capabilit
 
 Every server package (and, in development, every folder in `SHADE_DEV_PLUGINS`) loads on start: its migrations
 run, its permissions, routes, admin pages and collections are registered. The `plugins` table says which are on; admins switch them on the
-Modules page (`plugins.manage`). A module that is off is unreachable, enforced on the server:
+Modules page (`packages.manage`). A module that is off is unreachable, enforced on the server:
 - its actions are refused by `can`/`assertCan`, for admins too, so its sidebar entries and collections disappear;
 - its routes answer 404; its schedules and MCP tools stop, and the events it hears wait; its site part's head is left out of the pages.
 
