@@ -43,7 +43,7 @@ personal data, and a section nobody has put a screen in stays hidden. Every sect
 with an arrow and opens a view of its own (see the views below), so the sidebar's top level stays short: search,
 **Home**, the **Inbox**, a row per section and, last, **More**, above the foot. The **Inbox** is a single row, with the total of what waits for you. It opens
 one list, newest first, of the AI's changes nobody has reviewed yet, the forms module's unread submissions, the orders
-to ship of the commerce module and, with the [editorial module](6.plugins/11.editorial.md), the review requests you
+to ship of the commerce module and, with the [editorial module](6.modules/11.editorial.md), the review requests you
 may decide. Each source is a filter with its own count, a row opens what it names, and **See all** opens the source's
 own screen. *Nothing waits for you.* means the list is empty. **Content** has **Media**, **AI changes**, **Form
 submissions**, **Reviews** and the collections that name no section, each group of them a row with an arrow inside
@@ -218,15 +218,15 @@ The website module and the site it builds. The admin shows the module's screens 
 
 | Feature | What | Layer |
 | --- | --- | --- |
-| [Modules](6.plugins/1.managing.md) | Switching modules on and off, settings, the guided turn-off, uninstall | Core |
-| [Appointments](6.plugins/2.appointments.md) | Visitors book a time | Module |
-| [Shop](6.plugins/3.shop.md) | Products, cart, checkout, orders | Module |
-| [Payments](6.plugins/8.payments.md) | Mollie checkout and refunds for the modules that take money | Module |
-| [Analytics](6.plugins/5.analytics.md) | Cookie-free page view counts | Module |
-| [Error forwarding](6.plugins/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Module |
-| [Editorial](6.plugins/11.editorial.md) | Scheduled publish, review requests, releases, translation state and comments | Module |
-| [Forms](6.plugins/9.forms.md) | Forms built in the admin, their submissions and an inbox | Module |
-| [Programs](6.plugins/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
+| [Modules](6.modules/1.managing.md) | Switching modules on and off, settings, the guided turn-off, uninstall | Core |
+| [Appointments](6.modules/2.appointments.md) | Visitors book a time | Module |
+| [Shop](6.modules/3.shop.md) | Products, cart, checkout, orders | Module |
+| [Payments](6.modules/8.payments.md) | Mollie checkout and refunds for the modules that take money | Module |
+| [Analytics](6.modules/5.analytics.md) | Cookie-free page view counts | Module |
+| [Error forwarding](6.modules/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Module |
+| [Editorial](6.modules/11.editorial.md) | Scheduled publish, review requests, releases, translation state and comments | Module |
+| [Forms](6.modules/9.forms.md) | Forms built in the admin, their submissions and an inbox | Module |
+| [Programs](6.modules/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
 ## AI
 

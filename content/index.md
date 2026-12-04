@@ -34,7 +34,7 @@ SHADE is young: 0.1.0 isn't published yet.
   :u-button{to="/start/try-it-locally" label="Try it locally" size="sm" variant="outline" color="neutral"}
   :u-button{to="/guide/website/visual-editor" label="The visual editor" size="sm" variant="outline" color="neutral"}
   :u-button{to="/run/updating-and-backups" label="Backups" size="sm" variant="outline" color="neutral"}
-  :u-button{to="/developers/plugins" label="Writing a module" size="sm" variant="outline" color="neutral"}
+  :u-button{to="/developers/modules" label="Writing a module" size="sm" variant="outline" color="neutral"}
   :::
 ::
 
@@ -68,7 +68,7 @@ ui:
     ---
     1. [Try it locally](/start/try-it-locally): the admin and the API in about five minutes.
     2. [Setting up an instance](/run/coolify): Coolify, its services and domains, and the first admin.
-    3. [Writing a module](/developers/plugins): tables, routes, admin screens and permissions.
+    3. [Writing a module](/developers/modules): tables, routes, admin screens and permissions.
 
     [Architecture](/developers/architecture)
     ::::
@@ -159,7 +159,7 @@ ui:
 
     ::::u-page-card
     ---
-    to: /developers/plugins
+    to: /developers/modules
     icon: i-lucide-puzzle
     title: Write a module
     description: From the template to its admin screens.
@@ -178,7 +178,7 @@ ui:
   description: text-left
 ---
 #description
-Each one is switched on per instance: [turning modules on and off](/guide/plugins/managing).
+Each one is switched on per instance: [turning modules on and off](/guide/modules/managing).
 
 #default
   :::u-page-grid{class="sm:grid-cols-2 lg:grid-cols-5"}
@@ -192,7 +192,7 @@ Each one is switched on per instance: [turning modules on and off](/guide/plugin
 
     ::::u-page-card
     ---
-    to: /guide/plugins/shop
+    to: /guide/modules/shop
     title: Shop
     description: Products, orders, payments and VAT.
     ---
@@ -200,7 +200,7 @@ Each one is switched on per instance: [turning modules on and off](/guide/plugin
 
     ::::u-page-card
     ---
-    to: /guide/plugins/appointments
+    to: /guide/modules/appointments
     title: Appointments
     description: Services, free times and bookings.
     ---
@@ -208,7 +208,7 @@ Each one is switched on per instance: [turning modules on and off](/guide/plugin
 
     ::::u-page-card
     ---
-    to: /guide/plugins/analytics
+    to: /guide/modules/analytics
     title: Analytics
     description: Visits and goals, without cookies.
     ---
@@ -216,7 +216,7 @@ Each one is switched on per instance: [turning modules on and off](/guide/plugin
 
     ::::u-page-card
     ---
-    to: /guide/plugins/error-forwarding
+    to: /guide/modules/error-forwarding
     title: Error forwarding
     description: Errors to an error server of your own.
     ---

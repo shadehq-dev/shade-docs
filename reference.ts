@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url'
 export const API_SOURCE = 'public/openapi.json'
 export const SDK_SOURCE = 'data/sdk-contract.json'
 export const API_PAGE = 'content/4.developers/6.api-reference.md'
-export const SDK_PAGE = 'content/4.developers/3.plugins/7.sdk-reference.md'
+export const SDK_PAGE = 'content/4.developers/3.modules/7.sdk-reference.md'
 
 interface Parameter { name: string, in: string, required?: boolean, schema?: Schema }
 interface Schema { type?: string | string[], enum?: unknown[], default?: unknown, minimum?: number, maximum?: number, maxLength?: number, format?: string }

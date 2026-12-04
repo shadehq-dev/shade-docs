@@ -4,7 +4,7 @@ These pages are about trusted modules, which run inside the API. Modules an admi
 in a sandbox and are written differently: see [Untrusted modules](../20.untrusted.md).
 
 To build a client's own module from the first command to a server package, follow
-[Build a client module](../9.client-plugin.md); these pages are the reference it links to:
+[Build a client module](../9.client-module.md); these pages are the reference it links to:
 
 - [Module SDK and tooling](1.sdk-and-tooling.md): the SDK and its versions, the SHADE workspace, starting a repository,
   texts, browser tests, development mode, packaging, signing and installing.
@@ -18,7 +18,7 @@ To build a client's own module from the first command to a server package, follo
   updates, files, notifications, processes, health, retention, consent, personal data and client programs.
 - [Incoming webhooks](9.incoming-webhooks.md): verifying a provider's calls (Stripe, Standard Webhooks, plain HMAC,
   fetching back), the replay window, rotating secrets and each delivery once.
-- [Calls between modules](11.calls-between-plugins.md): `provides` and `callModule`, with the payments module as the
+- [Calls between modules](11.calls-between-modules.md): `provides` and `callModule`, with the payments module as the
   example, and the events the module that offers the calls sends back.
 - [Connecting accounts with OAuth2](10.oauth.md): the manifest part `oauth`, an admin connecting an account, and
   calling the provider's API with tokens SHADE keeps, refreshes and revokes.
