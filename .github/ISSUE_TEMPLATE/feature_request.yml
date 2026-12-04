@@ -1,6 +1,6 @@
 name: Docs request
 description: A page or an explanation the documentation is missing.
-labels: [enhancement]
+labels: [enhancement, needs triage]
 body:
   - type: markdown
     attributes:

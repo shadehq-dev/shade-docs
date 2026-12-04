@@ -5,9 +5,9 @@ import { pathToFileURL } from 'node:url'
 
 /*
  * The two generated reference pages: the API's (from SHADE's OpenAPI document, public/openapi.json, which the site also
- * serves at /openapi.json) and the plugin SDK's (from its contract, data/sdk-contract.json). `pnpm reference` writes
+ * serves at /openapi.json) and the module SDK's (from its contract, data/sdk-contract.json). `pnpm reference` writes
  * both pages from those files; `pnpm reference --shade <checkout>` first takes the files from a SHADE checkout
- * (`pnpm openapi:export` and `shade/plugin-sdk/contract.json`). reference.test.ts fails while a page differs.
+ * (`pnpm openapi:export` and `shade/module-sdk/contract.json`). reference.test.ts fails while a page differs.
  * `pnpm reference:check` (`--check`) fails while public/openapi.json is not the document SHADE exports today, or
  * data/sdk-contract.json is not SHADE's contract, read from the SHADE checkout next to this one (`../shade`, or the one
  * `--shade` names); without one it says so and passes.
@@ -81,9 +81,9 @@ export function sdkReference(contract: Contract): string {
     '# SDK reference',
     '',
     'Every name the plugin SDK promises plugin authors, generated from its contract: the entry points of',
-    '`@shadestack/plugin-sdk`, the manifest\'s parts and what the admin host gives a plugin\'s screens. A name listed',
+    '`@shadestack/module-sdk`, the manifest\'s parts and what the admin host gives a plugin\'s screens. A name listed',
     'here keeps working within its major version; one that is deprecated names what to use instead and keeps working',
-    'for at least one more minor version. How the SDK is versioned is in [Plugin SDK and tooling](1.sdk-and-tooling.md).',
+    'for at least one more minor version. How the SDK is versioned is in [Module SDK and tooling](1.sdk-and-tooling.md).',
     ''
   ]
   for (const [entry, names] of Object.entries(contract.entries)) {
@@ -113,13 +113,13 @@ export function staleOpenApi(shade: string, file = API_SOURCE): string | null {
   return `${file} is not the OpenAPI document SHADE exports today: run \`pnpm reference --shade ${shade}\` and commit it with the API reference.`
 }
 
-/** SHADE's plugin SDK contract, with LF line endings as every file here. */
-export const shadeContract = (shade: string): string => readFileSync(join(shade, 'shade/plugin-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n')
+/** SHADE's module SDK contract, with LF line endings as every file here. */
+export const shadeContract = (shade: string): string => readFileSync(join(shade, 'shade/module-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n')
 
-/** Why `file` is not a SHADE checkout's plugin SDK contract, or null when it is (byte for byte, LF). */
+/** Why `file` is not a SHADE checkout's module SDK contract, or null when it is (byte for byte, LF). */
 export function staleContract(shade: string, file = SDK_SOURCE): string | null {
   if (readFileSync(file, 'utf8') === shadeContract(shade)) return null
-  return `${file} is not SHADE's plugin SDK contract (shade/plugin-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`
+  return `${file} is not SHADE's plugin SDK contract (shade/module-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`
 }
 
 export function main(argv: readonly string[]): void {
@@ -143,7 +143,7 @@ export function main(argv: readonly string[]): void {
     const shade = resolve(argv[at + 1] ?? '')
     writeFileSync(API_SOURCE, shadeOpenApi(shade))
     // LF, as every file here: SHADE keeps its copy byte for byte.
-    writeFileSync(SDK_SOURCE, readFileSync(join(shade, 'shade/plugin-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n'))
+    writeFileSync(SDK_SOURCE, readFileSync(join(shade, 'shade/module-sdk/contract.json'), 'utf8').replace(/\r\n?/g, '\n'))
   }
   writeFileSync(API_PAGE, apiReference(read<OpenApi>(API_SOURCE)))
   writeFileSync(SDK_PAGE, sdkReference(read<Contract>(SDK_SOURCE)))

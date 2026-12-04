@@ -3,14 +3,14 @@
 # shade-docs
 
 The documentation of [SHADE](https://github.com/shadehq-dev/shade), the system businesses and organisations run their
-website, shop and bookings on, and of its official plugins. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
+website, shop and bookings on, and of its official modules. Every page is Markdown in `content/` and reads fine on GitHub; the same pages
 are built into a docs site (published at https://docs.shadehq.dev).
 
 > **Status: pre-release.** SHADE is under active development and not ready for production use yet; the docs describe
 > it as it is on `main`.
 
 - `content/`: every page. Start (introduction, features, glossary), Run SHADE (with Coolify or without), the guide (one
-  page per feature), the developer pages (architecture, collections, plugins, frameworks), security, contributing
+  page per feature), the developer pages (architecture, collections, modules, frameworks), security, contributing
   (reading the code, these docs), and the project's roadmap, known issues and changelog.
 - The site itself: [Docus](https://docus.dev) (Nuxt, Nuxt UI and Nuxt Content) at the root: `nuxt.config.ts`,
   `content.config.ts`, `app/`, and `markdown.ts` (what the site changes in a page before parsing, with its tests).
@@ -36,7 +36,7 @@ How to write a page, and how the site is set up: `content/6.contributing/2.docs-
 ## Docs and code together
 
 A change to what users can do, or to a feature's code or tests, comes as two pull requests: one here and one in
-`shade` (or a plugin's repository), each linking the other, merged together. Ticking a roadmap step off is part of
+`shade` (or a module's repository), each linking the other, merged together. Ticking a roadmap step off is part of
 that step's pull request here. Check this repository out next to `shade`, as `../shade-docs`.
 
 ## Contributing and security

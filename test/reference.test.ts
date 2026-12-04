@@ -29,14 +29,14 @@ describe('the generated reference pages', () => {
 
   it('names the command that refreshes a stale SDK contract', () => {
     const shade = join(scratch, 'contract-shade')
-    mkdirSync(join(shade, 'shade/plugin-sdk'), { recursive: true })
+    mkdirSync(join(shade, 'shade/module-sdk'), { recursive: true })
     // SHADE's copy may have CRLF line endings on Windows; the docs' copy is LF.
-    writeFileSync(join(shade, 'shade/plugin-sdk/contract.json'), '{\r\n  "entries": {}\r\n}\r\n')
+    writeFileSync(join(shade, 'shade/module-sdk/contract.json'), '{\r\n  "entries": {}\r\n}\r\n')
     const file = join(scratch, 'sdk-contract.json')
     writeFileSync(file, '{\n  "entries": {}\n}\n')
     expect(staleContract(shade, file)).toBeNull()
     writeFileSync(file, '{\n  "entries": { "server": {} }\n}\n')
-    expect(staleContract(shade, file)).toBe(`${file} is not SHADE's plugin SDK contract (shade/plugin-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`)
+    expect(staleContract(shade, file)).toBe(`${file} is not SHADE's plugin SDK contract (shade/module-sdk/contract.json): run \`pnpm reference --shade ${shade}\` and commit it with the SDK reference.`)
   })
 
   it('names the command that refreshes a stale OpenAPI document', () => {
