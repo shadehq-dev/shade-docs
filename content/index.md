@@ -1,6 +1,6 @@
 ---
 title: Home
-description: "SHADE is the system your website, your shop and your bookings run on, hosted by you or for you, and always yours. How to use it, set it up and build on it."
+description: "SHADE is the source of truth for a business: its customers, bookings, orders and content, with sign-in, permissions and privacy built in. How to use it, set it up and build on it."
 ---
 
 ::u-page-hero
@@ -16,12 +16,15 @@ ui:
 SHADE documentation
 
 #title
-Hosted by you or for you, shaped to fit, and always yours.
+SHADE is the source of truth for a business.
 
 #description
-Start with a website, a shop or bookings, and add what you need as you go. SHADE is open source, and whoever sets it
-up for you, your data and your setup stay yours. These pages cover working in the admin, setting SHADE up and building
-on it, and [our approach](/start/our-approach) explains why we made it.
+Its customers, bookings, orders and content, with sign-in, permissions and privacy built in. Build its website, app or
+tools on top, and write only what's particular to that business. If you change developer or hosting, you take all of it
+with you. These pages cover working in the admin, setting SHADE up and building on it, and
+[our approach](/start/our-approach) explains why we made it.
+
+SHADE is young: 0.1.0 isn't published yet.
 
 #links
   :u-content-search-button{label="Search the docs" size="xl" :collapsed="false" class="w-full"}
@@ -31,7 +34,7 @@ on it, and [our approach](/start/our-approach) explains why we made it.
   :u-button{to="/start/try-it-locally" label="Try it locally" size="sm" variant="outline" color="neutral"}
   :u-button{to="/guide/website/visual-editor" label="The visual editor" size="sm" variant="outline" color="neutral"}
   :u-button{to="/run/updating-and-backups" label="Backups" size="sm" variant="outline" color="neutral"}
-  :u-button{to="/developers/plugins" label="Writing a plugin" size="sm" variant="outline" color="neutral"}
+  :u-button{to="/developers/plugins" label="Writing a module" size="sm" variant="outline" color="neutral"}
   :::
 ::
 
@@ -50,7 +53,7 @@ ui:
     title: I work in the admin
     description: "For admins and editors: pages, content, media, bookings and orders. No code, no servers."
     ---
-    1. [Concepts](/start/concepts): plugins, the team, the website and its site.
+    1. [Concepts](/start/concepts): modules, the team, the website and its site.
     2. [The visual editor](/guide/website/visual-editor): building a page from elements and components.
     3. [Publishing](/guide/publishing/publishing): drafts, reviews and what goes live when.
 
@@ -60,12 +63,12 @@ ui:
     ::::u-page-card
     ---
     title: I run or build on SHADE
-    description: "For whoever sets up a server for a business, or writes a plugin or a frontend: the code itself too."
+    description: "For whoever sets up a server for a business, or writes a module or a frontend: the code itself too."
     variant: subtle
     ---
     1. [Try it locally](/start/try-it-locally): the admin and the API in about five minutes.
     2. [Setting up an instance](/run/coolify): Coolify, its services and domains, and the first admin.
-    3. [Writing a plugin](/developers/plugins): tables, routes, admin screens and permissions.
+    3. [Writing a module](/developers/plugins): tables, routes, admin screens and permissions.
 
     [Architecture](/developers/architecture)
     ::::
@@ -158,7 +161,7 @@ ui:
     ---
     to: /developers/plugins
     icon: i-lucide-puzzle
-    title: Write a plugin
+    title: Write a module
     description: From the template to its admin screens.
     ---
     ::::
@@ -167,7 +170,7 @@ ui:
 
 ::u-page-section
 ---
-title: Official plugins
+title: Official modules
 ui:
   container: py-12 sm:py-16 lg:py-16
   header: text-left
@@ -175,7 +178,7 @@ ui:
   description: text-left
 ---
 #description
-Each one is switched on per instance: [turning plugins on and off](/guide/plugins/managing).
+Each one is switched on per instance: [turning modules on and off](/guide/plugins/managing).
 
 #default
   :::u-page-grid{class="sm:grid-cols-2 lg:grid-cols-5"}

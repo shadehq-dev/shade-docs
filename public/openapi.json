@@ -194,7 +194,7 @@
         }
       }
     },
-    "/api/v1/content/plugin-sites": {
+    "/api/v1/content/module-sites": {
       "get": {
         "summary": "The site parts of server packages (their site and shared sources), for the site build",
         "tags": [
