@@ -13,7 +13,7 @@ The kit has one version line of its own, starting at 0.1.0. `@shadestack/client`
 `^0.1.0`, and the kit's `CHANGELOG.md` names the SHADE range each release works with (SHADE `^0.1.0` to start).
 Until `@shadestack/core` is on npm, `shade-frontend` is installed and checked only inside the SHADE workspace: it has
 no lockfile and no CI of its own yet. Issues and pull requests for the kit and the starters go to `shade-frontend`;
-those for the API, the admin, core and the plugin SDK go to `shade`.
+those for the API, the admin, core and the module SDK go to `shade`.
 
 ## Supported versions
 
@@ -44,9 +44,9 @@ to begin a site (Shade Desk's *New site* does). Each is a minimal site with:
 
 - pages written by hand on the read client: the home page from the site's settings, and a collection's published
   entries at `/collections/<slug>`;
-- the website plugin's pages (a catch-all route), the editor's *Preview* (`/preview`) and the visual editor's canvas
+- the website module's pages (a catch-all route), the editor's *Preview* (`/preview`) and the visual editor's canvas
   (`/preview/canvas` and its render route), in files its README lists, to delete when the site doesn't use the website
-  plugin;
+  module;
 - a `.env.example` with `SHADE_API_URL` and `SHADE_API_TOKEN`.
 
 Every page renders on the server per request, so a publish shows at once and a build needs no SHADE; each README says
@@ -57,12 +57,12 @@ depends on the published packages, or links them from a `shade-frontend` checkou
 ### Use-case starters
 
 Beside the minimal starters, which stay in all four frameworks, SHADE has starters for real kinds of sites and tools.
-Each is written once, in Astro (the framework SHADE's own site uses), without the website plugin, and `pnpm
+Each is written once, in Astro (the framework SHADE's own site uses), without the website module, and `pnpm
 test:starters` runs its tests and builds it. The site starters use the read client's and the framework packages'
 shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in its own routes.
 
 - **`content-site`**: a blog or news site in the site's languages. Its articles are one public collection (`articles`,
-  from the client's own plugin; its README has the definition). Every page is under its language (`/nl/…`, `/en/…`):
+  from the client's own module; its README has the definition). Every page is under its language (`/nl/…`, `/en/…`):
   - lists, newest first, ten to a page: `client.collection('articles').list({ locale, page, perPage: 10, sort: '-date' })`;
   - an article by its slug in that language, with links to it in the others: `collection.get(slug, locale)`, then
     `collection.get(id, other)` per language;
@@ -71,23 +71,23 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - search: `client.search(q, { locale, collections: ['articles'] })`, each highlight's ranges marked and its text
     escaped;
   - a sitemap with `hreflang` alternates: `sitemapXml(entries)` from `@shadestack/render`, as a route of the framework;
-  - the consent banner and its footer link ([The consent banner](#the-consent-banner)), shown while a plugin asks for
+  - the consent banner and its footer link ([The consent banner](#the-consent-banner)), shown while a module asks for
     consent;
   - rebuild on publish: reads kept for five minutes, cleared by the rebuild route (`/shade-rebuild`, below) that
     *Settings → Other frontends* calls;
   - preview of drafts and sets of versions (editorial releases) at `/preview` (the frontend's *Preview address*): `readContentPreview` (below).
 - **`lead-site`**: a landing page with a contact form, for a business that wants leads. It does not use the website
-  plugin. The form is one of the [forms plugin](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
+  module. The form is one of the [forms module](../../3.guide/6.plugins/9.forms.md)'s, read on the server as published
   (`GET /api/v1/account/forms/published/<key>?language=<code>`: its fields by key with their purpose, so browsers fill
-  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms plugin's
+  them in, its consent box and its button; set the key in `LEAD_FORM_KEY`), and sent from the browser, after it solves the forms module's
   proof-of-work challenge with `solveChallenge` (`@shadestack/client/challenge`), with
   `callAccountRoute` to `POST /api/v1/account/forms/submit`, so SHADE's spam check and its limit per address count the
   visitor. A sent form lands in the forms inbox in the admin. The page says how it went in a live region; its README has the
   details.
 - **`internal-tool`**: not a website but a small app for the team, on Astro with the Node server. It is a stock view
   that lists one collection's items (`stock`, a title and a whole-number `quantity`, a collection without drafts that
-  the client's own plugin declares) and lets the team set a new count per row. It uses no read client and no website
-  plugin, and no SHADE package: it calls the data API (`/api/v1/data/collections/<slug>`, plain JSON over HTTP) on the
+  the client's own module declares) and lets the team set a new count per row. It uses no read client and no website
+  module, and no SHADE package: it calls the data API (`/api/v1/data/collections/<slug>`, plain JSON over HTTP) on the
   server only, with a data token (kind `data`, `write` on the collection):
   - a page of items, 50 to a page: `GET /api/v1/data/collections/stock`;
   - a save per row, sent with `baseVersionId` and `baseUpdatedAt` from the item as the page read it. When someone saved
@@ -97,22 +97,22 @@ shared parts, so the same site in Next, Nuxt or SvelteKit uses the same calls in
   - who may do what: the token holds what both the token and its member's role allow. Take the stock away from the
     member's role and the tool can no longer save at its next request; a member whose custom role limits the stock to
     "Only their own" makes a token that changes only their own items.
-- **`shop`**: a site that sells things, on the commerce plugin's client package
-  ([Shop](../../3.guide/6.plugins/3.shop.md#without-the-website-plugin)) and SHADE's accounts. Each page is plain HTML
+- **`shop`**: a site that sells things, on the commerce module's client package
+  ([Shop](../../3.guide/6.plugins/3.shop.md#without-the-website-module)) and SHADE's accounts. Each page is plain HTML
   with one small script:
   - the shop and product pages, read on the server: the products collection for the links, the shop's product list
     (`shade.data('commerce.products')`) for today's prices, and `getProduct(slug)` for a product's variants;
   - Add to cart, the cart and checkout on `createCart()`, its id kept under `shade.kept.cart` like the editor's
     starter components keep it, so both kinds of page share one cart. Checkout sends one idempotency key per attempt
     and answers the payment page's address;
-  - the order page at `/order` (set the commerce plugin's *Order page* to `order`): `createOrderStatus()` follows an
+  - the order page at `/order` (set the commerce module's *Order page* to `order`): `createOrderStatus()` follows an
     order awaiting approval or payment until it settles;
   - the account page: signing in with `/api/v1/account/sign-in`, then `createMyOrders()`.
-- **`bookings`**: a site that takes appointments, booking at `/` (the combined starter below uses `/book`), on the appointments plugin's client package
-  ([Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-plugin)) and SHADE's accounts. It reads
+- **`bookings`**: a site that takes appointments, booking at `/` (the combined starter below uses `/book`), on the appointments module's client package
+  ([Appointments](../../3.guide/6.plugins/2.appointments.md#without-the-website-module)) and SHADE's accounts. It reads
   nothing from SHADE on the server:
   - booking on `createBooking({ live: true })`: free times a fortnight at a time, a time someone else takes going
-    away while the page is open (with the appointments plugin's optional realtime capability on), SHADE's spam fields
+    away while the page is open (with the appointments module's optional realtime capability on), SHADE's spam fields
     and the consent text sent with the booking, and a place on the waitlist of a full time;
   - the account page: signing in with `/api/v1/account/sign-in`, then `createMyAppointments()` (with cancelling) and
     `createReminderChoice()`.
@@ -217,24 +217,24 @@ A visitor's own orders in SvelteKit, where the store is a Svelte store as it is:
 On a server the stores stay `idle` and open nothing, so these render on the server as empty and fill in the browser.
 
 This page covers the packages a site imports. The website editor's packages, which those build on, have pages of their
-own: [accounts: sign-in and plugins' routes](1.accounts.md), [`@shadestack/tree`](2.tree.md),
+own: [accounts: sign-in and modules' routes](1.accounts.md), [`@shadestack/tree`](2.tree.md),
 [expressions and styles](3.expressions-and-styles.md), [`@shadestack/render`](4.render.md) with the editor's canvas,
 [`@shadestack/interactions`](5.interactions.md) and [`@shadestack/a11y`](6.a11y.md).
 
 What a site needs from SHADE:
 - a read token (*API tokens*), and the API's address;
 - the content: `client.site()`, `client.collection(slug)` and the rest of [the API](../6.api.md), and with the
-  website plugin `client.page(slug, locale)` (the site client, `createSiteClient`);
-- with the website plugin, its theme: `themeToCss(site.theme)` (or the plugin's
-  `GET /api/v1/content/website/theme.css`), so the theme's CSS variables exist. The theme is the website plugin's: an
-  instance without it gives no `theme`, and the site styles itself. The site's styles (the website plugin's
+  website module `client.page(slug, locale)` (the site client, `createSiteClient`);
+- with the website module, its theme: `themeToCss(site.theme)` (or the module's
+  `GET /api/v1/content/website/theme.css`), so the theme's CSS variables exist. The theme is the website module's: an
+  instance without it gives no `theme`, and the site styles itself. The site's styles (the website module's
   `styles.css`) refer to the theme's variables but leave them out, so they are written once, from the current theme;
 - its address listed under *Settings → Other frontends* when its visitors use forms, page views or accounts.
 
 ## `@shadestack/client`
 
 Framework-free; the framework packages build on it. Its root entry is core's read client and needs none of the website
-editor's packages; a site whose pages the website plugin keeps installs `@shadestack/render`, `@shadestack/tree` and
+editor's packages; a site whose pages the website module keeps installs `@shadestack/render`, `@shadestack/tree` and
 `@shadestack/interactions` too (the client's optional peer dependencies) for `@shadestack/client/render` and
 `@shadestack/client/canvas`.
 
@@ -249,7 +249,7 @@ const shade = createSiteClient({ baseUrl: 'https://admin.example.com', token: pr
 const [site, page] = await Promise.all([shade.site(), shade.page('about')])
 ```
 
-The website plugin's pages are built from elements: their content is `page.tree`, a node tree.
+The website module's pages are built from elements: their content is `page.tree`, a node tree.
 Render the tree with `resolvePage` (`@shadestack/render`) and the package's
 `ShadeTree` (below), with the page's media as `media` (`mediaId` to its address, sizes and alt text) and its
 `localStyles` (the ids of the nodes with local styles) as `localStyles: { [page.id]: … }`, so those nodes get their
@@ -284,12 +284,12 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 `<style data-shade-styles>`, which it removes; in edit mode every element carries its `data-s` key.
 
 - `createShadeClient` (the root entry): core's typed read client (`/api/v1/content`): the site data, media, data
-  sources, collections, and any plugin's read model by its path (`read<T>(path, query)`). It knows no plugin.
+  sources, collections, and any module's read model by its path (`read<T>(path, query)`). It knows no module.
   `shade-types`, the package's command, writes the instance's collection types for it
   ([Collections](../2.collections.md#using-entries-on-the-site)).
 - `createSiteClient` (`@shadestack/client/render`): core's client with the site's pages, redirects, layout, preview and
-  canvas from the website plugin's read models, and the site data with its theme (`SiteData`); `pagesPlugin` names
-  another plugin that gives a site its pages. The pages' shapes (`PublishedPage`, `PublishedPart`, `PublishedLayout`,
+  canvas from the website module's read models, and the site data with its theme (`SiteData`); `pagesPlugin` names
+  another module that gives a site its pages. The pages' shapes (`PublishedPage`, `PublishedPart`, `PublishedLayout`,
   `PublishedTheme`) are `@shadestack/render`'s. It and every package's `shadeFromEnv` take the types `shade-types`
   writes as well (`shadeFromEnv<ShadeCollections>()`).
 - In `@shadestack/client/render` too: `themeToCss`, `fontFacesCss` (`@shadestack/styles`' own), `findPage`,
@@ -304,8 +304,8 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
   page wrote itself (`scriptHashes`, `styleHashes`, `headOf`), on the server only; `@shadestack/astro` builds its
   policy on it too.
 
-- `callAccountRoute(plugin, path, options)`: a plugin's route on the account API, with the account's cookie for its
-  account routes; see [Accounts: sign-in and plugins' routes](1.accounts.md).
+- `callAccountRoute(plugin, path, options)`: a module's route on the account API, with the account's cookie for its
+  account routes; see [Accounts: sign-in and modules' routes](1.accounts.md).
 - `reportErrors({ accountUrl, enabled?, maxPerPage?, release? })`: the site's browser errors to SHADE's error
   log, where they show on the Errors screen as *Site*. Off until the site calls it, in the browser, once:
 
@@ -324,13 +324,13 @@ routes. On the edit route, the editor sends its unsaved styles as CSS (the canva
 
 Tests: `packages/client/test/account.test.ts` (`callAccountRoute`), `errors.test.ts` (`reportErrors`), `canvas.test.ts`,
 `preview.test.ts`, `rebuild.test.ts`, `policy.test.ts`, `content-security.test.ts`; the canvas also through the
-website plugin's site tests (`e2e/site/canvas.spec.ts`).
+website module's site tests (`e2e/site/canvas.spec.ts`).
 
 ## Preview and rebuild
 
 Every framework package gives a site the two routes SHADE calls, with the contract SHADE's own Astro site keeps.
 
-**The preview route.** The website plugin's *Preview* links to `<Preview address>/preview?token=…` (a signed token of
+**The preview route.** The website module's *Preview* links to `<Preview address>/preview?token=…` (a signed token of
 ten minutes), and the admin shows it in a frame. The route reads the draft with the token (`readPreview(client,
 token)`: SHADE checks the token) and renders it like any page:
 - without a token it answers 400 (*Missing preview token*); for a token SHADE refuses, or a page that is gone, the
@@ -347,20 +347,20 @@ token)`: SHADE checks the token) and renders it like any page:
   there, never applies.
 
 **The rebuild route.** After a publish SHADE calls a build hook: a POST with no body to the address in the website
-plugin's *Build hook URL* or a frontend's (*Settings → Other frontends*), the secret in the address, within 10
+module's *Build hook URL* or a frontend's (*Settings → Other frontends*), the secret in the address, within 10
 seconds, never following a redirect. The route takes only the site's `SHADE_REBUILD_TOKEN` (`?token=…` or
 `Authorization: Bearer …`, compared in constant time, 401 otherwise and always while it is not set; never logged, never
 in the browser) and then does what its framework does for new content. A build hook says nothing of what changed, so
 the whole site is renewed. Set the hook to `https://<site>/shade-rebuild?token=<SHADE_REBUILD_TOKEN>`. The admin shows
 the build as *Sent to the builder*: these routes send no build report (only SHADE's own site runner does).
 
-**Previews of entries and releases** (C14; a release is the editorial plugin's). A site without the website plugin shows drafts too: list it under
+**Previews of entries and releases** (C14; a release is the editorial module's). A site without the website module shows drafts too: list it under
 *Settings → Other frontends* with its **Preview address** (`/preview`), and the admin's Preview button and share
 links of entries and releases go to `<site>/preview?token=…`. The route reads what the link shows with
 `readContentPreview(client, token)` from `@shadestack/client/preview` (`client.contentPreview(token)`: an entry's
 version or a release, in the published shapes), with the same contract as the page preview above: 400 without a
 token, the expiry message for a link SHADE refuses (expired, revoked, or its maker may no longer read it), and
-`previewHeaders()` on the answer. A release that holds the website plugin's theme is shown in that theme:
+`previewHeaders()` on the answer. A release that holds the website module's theme is shown in that theme:
 `previewTheme(preview)` gives the theme version's tokens and web font faces, or nothing when the preview has no theme
 (then the published theme stands); write them with `themeToCss` and `fontFacesCss`, as SHADE's own site does. The token is in the address: keep the page out of caches and search engines and
 send no referrer (the headers do; add `<meta name="robots" content="noindex">` and `<meta name="referrer"
@@ -384,14 +384,14 @@ export default defineConfig({ integrations: [shade()] })
 - `shade(options)`: declares `SHADE_API_URL`, `SHADE_API_TOKEN` and `SHADE_ACCOUNT_URL` (read with
   `astro:env/server`), lets Vite compile SHADE's packages, fetches the site parts (their `head`) of the server packages
   installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
-  `@shadestack/plugin-sdk` and `zod` as dependencies, see [Plugins](../3.plugins/index.md)), copies the pages' images into the
+  `@shadestack/module-sdk` and `zod` as dependencies, see [Modules](../3.plugins/index.md)), copies the pages' images into the
   build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
   in every page (`contentSecurity`: by hash, no `unsafe-inline`, only what the page wrote itself, never what its
   content holds: the inline scripts and `<style>` blocks in the `<head>`, Astro's own server island scripts in the
   body, held to the exact shape Astro writes, and an `Image`'s focal point with `unsafe-hashes`, only on a page that
   has one; the scripts Astro bundles from components are written as files, never into the page. A script, `<style>`
   or `style` attribute anywhere else in the body is blocked, so a frontend's own inline code goes in the `<head>` or
-  in a file). Each part can be switched off with `false`. `devPlugins` (plugin folders) adds
+  in a file). Each part can be switched off with `false`. `devModules` (module folders) adds
   their site parts in `astro dev`.
 - `staticHost` (default `SHADE_STATIC_HOST`; off, a build for Caddy, when neither is set): `'cloudflare'` (Workers
   with static assets) or `'netlify'`, or for Netlify `{ host, accountApiUrl, siteServerUrl }` (default `ACCOUNT_API_URL` and
@@ -406,7 +406,7 @@ export default defineConfig({ integrations: [shade()] })
   `@shadestack/client/forward`, which the Cloudflare Worker imports and the Edge Function carries copied with its
   targets; each reads `SHADE_PROXY_SECRET` from the host's runtime environment (the Worker's `env`, `Netlify.env`)
   and takes the visitor's address from the host (`CF-Connecting-IP`, `context.ip`), never from a file or a header
-  the visitor sent. It reads the pages and redirects from SHADE (the website plugin's `/pages` and
+  the visitor sent. It reads the pages and redirects from SHADE (the website module's `/pages` and
   `/redirects`). Opt-in, not always on: the two hosts' files differ, and a build served by Caddy must not carry a
   worker or files Caddy would serve. See [Hosting the site on a static
   host](../../2.run/3.static-hosts.md).
@@ -418,9 +418,9 @@ export default defineConfig({ integrations: [shade()] })
   works).
 - `@shadestack/astro` itself has no root entry; import the client's names from `@shadestack/client`.
 - `@shadestack/astro/site`: the consent banner (`ConsentBanner`, restyled by the site's `--consent-*` variables), its
-  footer link (`ConsentSettingsLink`) and `ConsentGate` for a plugin's head part that waits for consent (see
+  footer link (`ConsentSettingsLink`) and `ConsentGate` for a module's head part that waits for consent (see
   [The consent banner](#the-consent-banner)) and `Image`. The skip link in your frame says `site.words.skipLink`
-  (see [The site's words](#the-sites-words)). The header and footer are trees the website plugin gives with each page (`PublishedPage.header`,
+  (see [The site's words](#the-sites-words)). The header and footer are trees the website module gives with each page (`PublishedPage.header`,
   `.footer`), rendered with `ShadeTree` like the page.
 - `@shadestack/astro/content-security`: `previewPolicy` for a preview route's middleware: the site's policy (styles
   by hash too, no `unsafe-inline`) with `frame-ancestors` for the admin. Give it to the route with and without a
@@ -513,14 +513,14 @@ language (see [The site's words](#the-sites-words)).
   let the banner send a receipt where a category needs proof, to `<accountApiUrl>/api/v1/account/consent-receipt`
   with the visitor's session, and show its reference in the settings. Without them no receipt is sent.
 - Taking a category back expires its declared first-party cookies and reloads the page.
-- Plugins' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
+- Modules' scripts ask `window.shadeConsent.has('<plugin>.<key>')` and hear `shade:consent` on `document`.
 - **An outside video or map** waits behind a notice until the visitor allows its category: the website editor's
   `shade:embed` widget does this on its own, and a page written by hand uses
   `consentEmbedHtml({ category, url, title, ratio }, site.consent, site.words.embed)` from `@shadestack/client/consent` (empty when
   the address is not one of the category's hosts). *Load this one* makes that frame only; *Always allow* keeps the
   category in the visitor's choice (`window.shadeConsent.grant(key)`). The frame is lazy, named by the title, sandboxed
-  and from a host the category names; the site's `frame-src` comes from the plugin's site sources.
-- **A plugin's head part that waits for consent** (Astro): a plugin with categories names the category that gates its
+  and from a host the category names; the site's `frame-src` comes from the module's site sources.
+- **A module's head part that waits for consent** (Astro): a module with categories names the category that gates its
   head part (`consent.head`, published as the category's `head: true`). Render that head part inside
   `<ConsentGate category={key}>`: an inert `<template>` the banner clones into the head once the visitor allows it.
   Its inline scripts are hashed with the rest of the head, so they run under the page's policy.
@@ -547,7 +547,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   exist, and for a malformed segment such as a lone `%`: answer 404, never 500). All three framework packages take
   them from `@shadestack/client/render` (`shadeFromEnv`, `findPage`, `slugOfSegments`) and only adapt their route
   parameters.
-- With the website plugin, put `themeToCss(site.theme)` in a `<style>` of the root layout, and link
+- With the website module, put `themeToCss(site.theme)` in a `<style>` of the root layout, and link
   `@shadestack/render/render.css` once.
 - `ShadeTree` and `shadeMetadata` for the new editor's pages ([`@shadestack/render`](4.render.md)), `ShadeJsonLd` for
   their structured data, and `await shadeNoStore(result)` in a page that is the visitor's own (`ShadeTree` warns once
@@ -657,7 +657,7 @@ export async function load({ params }) {
 ```
 
 with `result` from `resolvePage` in the `load` function. Import the theme's CSS (`themeToCss(site.theme)`, with the
-website plugin) and
+website module) and
 `@shadestack/render/render.css` in the root layout.
 - `shadeFromEnv(env)` takes `$env/dynamic/private`; `findPage(client, params.slug)` returns null for a page that does
   not exist. SvelteKit 3 declares a site's variables in `src/env.ts` (`defineEnvVars`) and gives them as
@@ -831,7 +831,7 @@ export default defineEventHandler(async (event) => {
   with `serverIslands: 'defer'` and return `result: await deferServerIslands(result)`. The module adds the island
   route itself (`GET /shade-island`, under `app.baseURL`) and tells `ShadeTree` the base path; set
   `SHADE_ISLAND_SECRET` at build time and on the server.
-- The preview route ([preview and rebuild](#preview-and-rebuild)): the module's server plugin gives the page at
+- The preview route ([preview and rebuild](#preview-and-rebuild)): the module's server module gives the page at
   `/preview` (under `app.baseURL`) its headers and, outside development, its policy, from what Nuxt wrote itself:
   the head and what Nuxt appends to the body (its payload and config), never the rendered body. The preview is
   rendered as one answer: a preview with `streaming` on in `routeRules` is refused. The page reads the draft from a
