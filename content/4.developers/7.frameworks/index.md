@@ -383,7 +383,7 @@ export default defineConfig({ integrations: [shade()] })
 
 - `shade(options)`: declares `SHADE_API_URL`, `SHADE_API_TOKEN` and `SHADE_ACCOUNT_URL` (read with
   `astro:env/server`), lets Vite compile SHADE's packages, fetches the site parts (their `head`) of the server packages
-  installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/plugin-sites` and needs
+  installed on SHADE before the build (`plugins`; the site imports them from `virtual:shade/module-sites` and needs
   `@shadestack/module-sdk` and `zod` as dependencies, see [Modules](../3.plugins/index.md)), copies the pages' images into the
   build (`media`), indexes the pages for the site's search with Pagefind (`search`) and puts a Content-Security-Policy
   in every page (`contentSecurity`: by hash, no `unsafe-inline`, only what the page wrote itself, never what its

@@ -30,9 +30,9 @@ To build a client's own module from the first command to a server package, follo
 A module adds a self-contained feature to SHADE — tables, API routes, admin pages, permissions,
 collections, MCP tools, lifecycle hooks and schedules — without touching core. Each module lives in its own repository and
 reaches an instance as a signed package; the [SHADE workspace](1.sdk-and-tooling.md#the-shade-workspace) joins the repositories for work.
-The official modules are website (`shadehq-dev/shade-plugin-website`, in the workspace at `plugins/website`),
-appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collections) and analytics
-(`plugins/analytics`, with a head part on the site), error forwarding (`plugins/error-forwarding`, the `errorForwarding` part) payments (`plugins/payments`, calls to the modules that take money) and editorial (`shade-plugin-editorial`, `plugins/editorial`: scheduled publish, review requests, releases, translation state and comments, built on core's entry extension points). The website module's repository is public from the first stable
+The official modules are website (`shadehq-dev/shade-plugin-website`, in the workspace at `modules/website`),
+appointments (`modules/appointments`), commerce (`modules/commerce`, with collections) and analytics
+(`modules/analytics`, with a head part on the site), error forwarding (`modules/error-forwarding`, the `errorForwarding` part) payments (`modules/payments`, calls to the modules that take money) and editorial (`shade-plugin-editorial`, `modules/editorial`: scheduled publish, review requests, releases, translation state and comments, built on core's entry extension points). The website module's repository is public from the first stable
 release; the others stay private and reach an instance as signed packages. Core
 never names a module: see [Core never knows a module](#core-never-knows-a-module).
 
@@ -49,7 +49,7 @@ page about that part below. It is for reading: don't install it on a live instan
 
 The same parts as a core feature, plus the manifest and the module's own migrations:
 
-| Path (in `plugins/appointments/`) | What it holds |
+| Path (in `modules/appointments/`) | What it holds |
 | --- | --- |
 | `module.ts` | `defineModule({ … })`, the manifest (default export) |
 | `module.test.ts` | The manifest passes `validateModule` |
@@ -75,9 +75,9 @@ manifest parts any module fills, and a module brings everything of its own (its 
   name is an error; in a comment it is fine;
 - the same check over every other file (texts, SQL, CSS, Vue and Astro templates, configuration), comments left out.
 
-The names are the official modules' and those of every folder in the workspace's `plugins/`. `website` is an everyday
+The names are the official modules' and those of every folder in the workspace's `modules/`. `website` is an everyday
 word too (Open Graph's `og:type`, "the website" in a sentence), so it is flagged only as the module names itself: its
-namespaces (`website-…`, `website_…`, `website.…`) and its folder (`plugins/website`). Core's own tests use neutral
+namespaces (`website-…`, `website_…`, `website.…`) and its folder (`modules/website`). Core's own tests use neutral
 names (`example`, `bookings`, `shop`) and the fixture modules in `shade/test/testing/fixtures/modules` (`package-probe`,
 a module with a table, a collection, an admin page and a head part; `test-consent`; `entry-probe`, collections with
 content in a json field, a menu and posts with item pages and an address source, for the content tests, since core has no built-in
