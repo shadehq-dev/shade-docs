@@ -36,6 +36,15 @@ appointments (`plugins/appointments`), commerce (`plugins/commerce`, with collec
 release; the others stay private and reach an instance as signed packages. Core
 never names a plugin: see [Core never knows a plugin](#core-never-knows-a-plugin).
 
+## The complete example
+
+One plugin uses every part of the manifest once, in a repository of its own:
+[`shadehq-dev/shade-module-example`](https://github.com/shadehq-dev/shade-module-example). It has its own tables and
+collection, routes for the team, the public and accounts, an admin screen, a site part, settings, a job, a schedule,
+events and the rest, each as small as the part allows. Its README says which file holds which part. Its browser tests
+send the requests to a running SHADE, so they show what each part does there. Copy the piece you need, then read the
+page about that part below. It is for reading: don't install it on a live instance.
+
 ## Layout
 
 The same parts as a core feature, plus the manifest and the plugin's own migrations:
