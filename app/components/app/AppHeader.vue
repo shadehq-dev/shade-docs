@@ -5,7 +5,7 @@ import DocusAppHeader from 'docus/app/components/app/AppHeader.vue'
 
 <template>
   <p class="bg-elevated border-b border-default px-4 py-1.5 text-center text-sm text-toned">
-    SHADE is young: 0.1.0 isn't published yet.
+    SHADE is young: <NuxtLink to="/project/changelog" class="underline">0.1.0-next.2</NuxtLink> is a pre-release, and 0.1.0 isn't out yet.
   </p>
   <DocusAppHeader />
 </template>

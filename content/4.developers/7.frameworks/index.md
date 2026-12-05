@@ -4,7 +4,7 @@ SHADE's own website is Astro (`site/`), but any site can show SHADE's content. A
 
 ## Working on the kit
 
-The kit has one version line of its own, starting at 0.1.0. `@shadestack/client` depends on `@shadestack/core` within `^0.1.0`, and the kit's `CHANGELOG.md` names the SHADE range each release works with (SHADE `^0.1.0` to start). Until `@shadestack/core` is on npm, `shade-frontend` is installed and checked only inside the SHADE workspace: it has no lockfile and no CI of its own yet. Issues and pull requests for the kit and the starters go to `shade-frontend`; those for the API, the admin, core and the module SDK go to `shade`.
+The kit has one version line of its own, starting at 0.1.0. `@shadestack/client` depends on `@shadestack/core` within `^0.1.0`, and the kit's `CHANGELOG.md` names the SHADE range each release works with (SHADE `^0.1.0` to start). The kit is on npm as a pre-release under the `next` tag; the Next.js, Nuxt and SvelteKit adapters aren't published yet. Work on the kit itself happens inside the SHADE workspace, which holds its lockfile and is where its CI runs. Issues and pull requests for the kit and the starters go to `shade-frontend`; those for the API, the admin, core and the module SDK go to `shade`.
 
 ## Supported versions
 
