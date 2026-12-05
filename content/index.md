@@ -24,7 +24,7 @@ tools on top, and write only what's particular to that business. If you change d
 with you. These pages cover working in the admin, setting SHADE up and building on it, and
 [our approach](/start/our-approach) explains why we made it.
 
-SHADE is young: 0.1.0 isn't published yet.
+SHADE is young: [0.1.0-next.2](/project/changelog) is a pre-release, and 0.1.0 isn't out yet.
 
 #links
   :u-content-search-button{label="Search the docs" size="xl" :collapsed="false" class="w-full"}
