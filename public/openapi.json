@@ -1448,6 +1448,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -1494,6 +1499,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -1508,7 +1518,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -1621,6 +1633,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -1667,6 +1684,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -1681,7 +1703,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -1813,6 +1837,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -1859,6 +1888,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -1873,7 +1907,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -2141,6 +2177,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -2187,6 +2228,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -2201,7 +2247,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -2322,6 +2370,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -2368,6 +2421,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -2382,7 +2440,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -2527,6 +2587,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "membersTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "invites": {
                       "type": "array",
                       "items": {
@@ -2573,6 +2638,11 @@
                         "additionalProperties": false
                       }
                     },
+                    "invitesTotal": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "rank": {
                       "type": "string",
                       "enum": [
@@ -2587,7 +2657,9 @@
                     "name",
                     "createdAt",
                     "members",
+                    "membersTotal",
                     "invites",
+                    "invitesTotal",
                     "rank"
                   ],
                   "additionalProperties": false
@@ -3369,6 +3441,112 @@
       },
       "put": {
         "summary": "Saves an entry (write)",
+        "tags": [
+          "Data"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "baseVersionId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "baseUpdatedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "locale": {
+                    "type": "string",
+                    "maxLength": 10
+                  }
+                },
+                "required": [
+                  "data",
+                  "baseVersionId"
+                ]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "dataToken": []
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Failed in a way SHADE did not expect: `{ error: { code: INTERNAL, message } }`; recorded in its error log"
+          },
+          "503": {
+            "description": "Not now: `{ error: { code: UNAVAILABLE, message } }` while starting, in maintenance mode, without Redis, too busy, or while an outside service it needs is failing. Try again after `Retry-After`",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before trying again",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "2XX": {
+            "description": "Done; JSON unless said otherwise"
+          },
+          "4XX": {
+            "description": "Refused: `{ error: { code, message, issues? } }` (VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED)"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Patches an entry: only the fields sent change (write)",
         "tags": [
           "Data"
         ],
