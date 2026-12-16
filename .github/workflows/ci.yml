@@ -10,7 +10,7 @@ on:
     paths-ignore:
       - '.github/ISSUE_TEMPLATE/**'
   pull_request:
-    branches: [main]
+    branches: [main, restructure]
     paths-ignore:
       - '.github/ISSUE_TEMPLATE/**'
   workflow_dispatch:
