@@ -1,5 +1,5 @@
 // SHADE's component overrides, generated from shade-brand/tokens.json with the colours in shade-theme.css; the admin has
-// the same copy (apps/admin/app/shade-theme.app-config.ts).
+// the same copy (apps/dash/app/shade-theme.app-config.ts).
 import { shadeUi } from './shade-theme.app-config'
 
 // The reading type of a docs page in SHADE's design language (shade-brand/tokens.json, type.groups), over Docus's and
