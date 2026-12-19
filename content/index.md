@@ -21,7 +21,7 @@ SHADE is the source of truth for a business.
 #description
 Its customers, bookings, orders and content, with sign-in, permissions and privacy built in. Build its website, app or
 tools on top, and write only what's particular to that business. If you change developer or hosting, you take all of it
-with you. These pages cover working in the admin, setting SHADE up and building on it, and
+with you. These pages cover working in the dash, setting SHADE up and building on it, and
 [our approach](/start/our-approach) explains why we made it.
 
 SHADE is young: [0.1.0-next.2](/project/changelog) is a pre-release, and 0.1.0 isn't out yet.
@@ -50,7 +50,7 @@ ui:
   :::u-page-grid{class="lg:grid-cols-2"}
     ::::u-page-card
     ---
-    title: I work in the admin
+    title: I work in the dash
     description: "For admins and editors: pages, content, media, bookings and orders. No code, no servers."
     ---
     1. [Concepts](/start/concepts): modules, the team, the website and its site.
@@ -66,7 +66,7 @@ ui:
     description: "For whoever sets up a server for a business, or writes a module or a frontend: the code itself too."
     variant: subtle
     ---
-    1. [Try it locally](/start/try-it-locally): the admin and the API in about five minutes.
+    1. [Try it locally](/start/try-it-locally): the dash and the API in about five minutes.
     2. [Setting up an instance](/run/coolify): Coolify, its services and domains, and the first admin.
     3. [Writing a module](/developers/modules): tables, routes, admin screens and permissions.
 

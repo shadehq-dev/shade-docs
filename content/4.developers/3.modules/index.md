@@ -11,7 +11,7 @@ To build a client's own module from the first command to a server package, follo
 - [The manifest](2.manifest.md): what a module declares, its naming rules, permissions, settings, and modules that
   build on others.
 - [Routes](3.routes.md): its API routes, raw bodies for webhooks, and outside hosts.
-- [Admin screens and the site part](4.admin-and-site.md): where it appears in the admin, its site part, MCP tools.
+- [Admin screens and the site part](4.admin-and-site.md): where it appears in the dash, its site part, MCP tools.
 - [Content](5.content.md): its tables, collections, read models, paths, previews, rebuilds, media, accessibility,
   content services and the events other modules raise.
 - [Background work and services](6.background-and-services.md): core's events, schedules, events between modules, jobs, kv, webhooks, live
