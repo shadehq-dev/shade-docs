@@ -1,12 +1,12 @@
 # Guide
 
-Everything SHADE can do, feature by feature, for the people who work in the admin: admins and editors. It needs no
+Everything SHADE can do, feature by feature, for the people who work in the dash: admins and editors. It needs no
 code and no access to the server. Running an instance is in [Run SHADE](../2.run/1.coolify.md), and building on SHADE
 in [Developers](../4.developers/1.architecture.md).
 
 Every page follows the same outline:
 
-- *What users can do*, *Who may do it*, *In the admin* and *On the website*: the feature as editors, admins and
+- *What users can do*, *Who may do it*, *In the dash* and *On the website*: the feature as editors, admins and
   visitors meet it.
 - *Rules and limits*: the exact behaviour, such as sizes, what is refused and what happens in edge cases.
 - *For developers*: one line naming where the feature's code and tests are described, for developers.
@@ -128,11 +128,11 @@ sidebar to the screen itself. After you move to another screen, a screen reader 
 where it was. The admin's screens meet WCAG 2.1 AA, in light and dark mode; the browser tests check
 them.
 
-A screen that doesn't exist or that you may not open says so inside the admin, with the sidebar and **Back to the
+A screen that doesn't exist or that you may not open says so inside the dash, with the sidebar and **Back to the
 dashboard**. An empty list says why and what to do next (add the first one, show what a filter hides); a search or
 filter that finds nothing says what was searched, with **Clear the search** or **Clear the filters**.
 
-Dates are in the admin's language and the site's time zone (**Settings**), whatever the browser's. Lists say how long
+Dates are in the dash's language and the site's time zone (**Settings**), whatever the browser's. Lists say how long
 ago something happened ("3 hours ago"); hover over it for the exact date and time. Details, logs and scheduled times
 show the exact moment. A date without a time (a date field) is the same day everywhere.
 
@@ -161,7 +161,7 @@ Every feature belongs to one of three layers:
 | [Collections and entries](1.content/1.collections.md) | Content types (pages, posts, module collections), their lists and the entry editor | Core |
 | [Field types](1.content/2.fields.md) | The 18 kinds of field a collection is made of | Core |
 | [Drafts, publishing and history](1.content/3.versions.md) | Drafts, publish, versions, comparing and restoring | Core |
-| [Languages](1.content/4.languages.md) | Content in several languages; the admin in Dutch and English | Core |
+| [Languages](1.content/4.languages.md) | Content in several languages; the dash in Dutch and English | Core |
 | [Data sources](1.content/5.data-sources.md) | Lists of items on pages, and their sources | Core |
 | [Media](1.content/6.media.md) | Images, SVGs, fonts and documents, variants, focal point, storage | Core |
 | [Trash](1.content/8.trash.md) | Deleted entries and media: Undo, restore, delete forever, emptied after 30 days | Core |
@@ -225,7 +225,7 @@ The website module and the site it builds. The admin shows the module's screens 
 | [Analytics](6.modules/5.analytics.md) | Cookie-free page view counts | Module |
 | [Error forwarding](6.modules/6.error-forwarding.md) | Errors sent to a GlitchTip or Sentry, by rules | Module |
 | [Editorial](6.modules/11.editorial.md) | Scheduled publish, review requests, releases, translation state and comments | Module |
-| [Forms](6.modules/9.forms.md) | Forms built in the admin, their submissions and an inbox | Module |
+| [Forms](6.modules/9.forms.md) | Forms built in the dash, their submissions and an inbox | Module |
 | [Programs](6.modules/7.programs.md) | The client's own programs beside the instance, approved by an admin, each with a token of its own | Core |
 
 ## AI
