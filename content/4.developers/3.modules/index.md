@@ -57,7 +57,7 @@ The same parts as a core feature, plus the manifest and the module's own migrati
 | `migrations/` | |
 | `shared/` | Browser-safe: action names (+ `ActionRegistry` augmentation), Zod schemas, collections |
 | `server/` | `appointments.sql.ts` (tables, prefixed `appointments_`), service, routes, email |
-| `admin/` | `AppointmentsPage.vue` (Nuxt UI components and admin composables are auto-imported, like in `apps/admin`), `locales/{en,nl}.json`, `labels.nl.json` and `errors.nl.json` (see Its texts) |
+| `admin/` | `AppointmentsPage.vue` (Nuxt UI components and admin composables are auto-imported, like in `apps/dash`), `locales/{en,nl}.json`, `labels.nl.json` and `errors.nl.json` (see Its texts) |
 | `site/` | `index.ts` (an optional head) and its Astro components |
 | `e2e/` | Its browser tests against SHADE with it installed (see Its browser tests) |
 | `package.json`, `tsconfig.json`, `vitest.config.ts`, `README.md`, `LICENSE.md` | |
