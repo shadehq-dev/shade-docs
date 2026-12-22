@@ -34,9 +34,9 @@ changes unsaved asks first.
 
 ## The sidebar
 
-![The admin's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
+![The dash's dashboard: pages waiting to be published, recently edited pages and the site's last build, with the sidebar on the left](/screenshots/dashboard.png)
 
-The admin has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections,
+The dash has two places. **The sidebar** holds daily work: **Home** (the dashboard), then the work in sections,
 always in the same order: **Inbox**, **Content**, **Customers**, **Sales**, **Bookings**, **Website** and
 **Insights**. A section shows only when it holds something you may open: **Customers** needs the right to read
 personal data, and a section nobody has put a screen in stays hidden. Every section is one row
@@ -119,13 +119,13 @@ settings in a new tab. On a phone the bar keeps the bell and leaves the rest of 
 buttons; search is at the top of the menu, and **View site** at its foot. A screen that fills the whole
 window, such as the website module's page editor, has a header of its own instead.
 
-Your account's menu at the foot of the sidebar holds **Appearance**. The admin follows your device's light or dark
+Your account's menu at the foot of the sidebar holds **Appearance**. The dash follows your device's light or dark
 setting (**System**) until you pick **Light** or **Dark**, and **System** takes you back to it. This browser keeps
 the choice.
 
 With the keyboard, the first Tab on every screen reaches **Skip to content** (*Naar de inhoud*), which goes past the
 sidebar to the screen itself. After you move to another screen, a screen reader reads out its title, and focus stays
-where it was. The admin's screens meet WCAG 2.1 AA, in light and dark mode; the browser tests check
+where it was. The dash's screens meet WCAG 2.1 AA, in light and dark mode; the browser tests check
 them.
 
 A screen that doesn't exist or that you may not open says so inside the dash, with the sidebar and **Back to the
@@ -168,7 +168,7 @@ Every feature belongs to one of three layers:
 
 ## Website
 
-The website module and the site it builds. The admin shows the module's screens in its **Site** group.
+The website module and the site it builds. The dash shows the module's screens in its **Site** group.
 
 | Feature | What | Layer |
 | --- | --- | --- |
